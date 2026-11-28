@@ -1,0 +1,22 @@
+
+/* Small decorative motifs adapted from the oracle illustrations. */
+.oracle-detail{display:inline-block;width:64px;height:64px;flex-shrink:0;background-image:url('../images/oraculo-detalles.png');background-size:300% 200%;background-repeat:no-repeat;mix-blend-mode:multiply;vertical-align:middle;pointer-events:none}
+.oracle-0{background-position:0 0}.oracle-1{background-position:50% 0}.oracle-2{background-position:100% 0}.oracle-3{background-position:0 100%}.oracle-4{background-position:50% 100%}.oracle-5{background-position:100% 100%}
+.card-icon{width:56px;height:56px;flex-basis:56px}.card-icon .oracle-detail{width:56px;height:56px}
+.eyebrow-star .oracle-detail{width:34px;height:34px}.sun-doodle .oracle-detail,.offer-asterisk .oracle-detail{width:70px;height:70px}.cutout-note.note-two{background:transparent;box-shadow:none}.note-two .oracle-detail{width:60px;height:60px}
+.hero:not(.collage-hero)::after{display:none}.hero .oracle-detail{display:block;margin-bottom:8px;width:64px;height:64px}
+@media(max-width:780px){.card-icon,.card-icon .oracle-detail{width:46px;height:46px;flex-basis:46px}.hero .oracle-detail{width:52px;height:52px}.sun-doodle .oracle-detail{width:54px;height:54px}}
+
+/* Motivos de otras cartas: una única ilustración por cabecera. */
+.oracle-detail.oracle-new-0{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:0.000000% 0%}
+.oracle-detail.oracle-new-1{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:33.333333% 0%}
+.oracle-detail.oracle-new-2{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:66.666667% 0%}
+.oracle-detail.oracle-new-3{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:100.000000% 0%}
+.oracle-detail.oracle-new-4{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:0.000000% 50%}
+.oracle-detail.oracle-new-5{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:33.333333% 50%}
+.oracle-detail.oracle-new-6{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:66.666667% 50%}
+.oracle-detail.oracle-new-7{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:100.000000% 50%}
+.oracle-detail.oracle-new-8{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:0.000000% 100%}
+.oracle-detail.oracle-new-9{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:33.333333% 100%}
+.oracle-detail.oracle-new-10{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:66.666667% 100%}
+.oracle-detail.oracle-new-11{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:100.000000% 100%}
