@@ -20,3 +20,9 @@
 .oracle-detail.oracle-new-9{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:33.333333% 100%}
 .oracle-detail.oracle-new-10{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:66.666667% 100%}
 .oracle-detail.oracle-new-11{background-image:url("../images/oraculo-detalles-ampliados.png");background-size:400% 300%;background-position:100.000000% 100%}
+
+/* Más presencia en móvil, con espacio propio y sin ampliar los adornos del collage. */
+@media(max-width:780px){
+  .card-icon,.card-icon .oracle-detail{width:64px;height:64px;flex-basis:64px}
+  .hero .oracle-detail{width:76px;height:76px;margin-bottom:16px}
+}
