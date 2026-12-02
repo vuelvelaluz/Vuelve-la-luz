@@ -1,0 +1,45 @@
+:root {
+  --vll-papel: #fbf7f0;
+  --vll-cuaderno: #f3ede2;
+  --vll-tinta: #2f4547;
+  --vll-tinta-suave: #526361;
+  --vll-terracota: #8b5142;
+  --vll-rosa: #e7bdad;
+  --vll-salvia: #d7e2c9;
+  --vll-verde: #4f6645;
+  --vll-amarillo: #f3e4b5;
+}
+.vll-motivo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  flex: none;
+  background: url('herom-detalles.png') var(--vll-x, 0%) var(--vll-y, 0%) / 400% 300% no-repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.vll-motivo[data-motivo="ramo"] { --vll-x: 66.667%; }
+.vll-motivo[data-motivo="gatos"] { --vll-x: 100%; }
+.vll-motivo[data-motivo="flor"] { --vll-y: 50%; }
+.vll-motivo[data-motivo="copa"] { --vll-x: 33.333%; --vll-y: 50%; }
+.vll-motivo[data-motivo="buho"] { --vll-x: 66.667%; --vll-y: 50%; }
+.vll-motivo[data-motivo="tetera"] { --vll-x: 100%; --vll-y: 50%; }
+.vll-motivo[data-motivo="seta"] { --vll-y: 100%; }
+.vll-motivo[data-motivo="sol"] { --vll-x: 33.333%; --vll-y: 100%; }
+.vll-motivo[data-motivo="mariposa"] { --vll-x: 66.667%; --vll-y: 100%; }
+.vll-motivo[data-motivo="corona"] { --vll-x: 100%; --vll-y: 100%; }
+.vll-motivo[data-motivo="diario"] { background: url('diario-flor.png') center / contain no-repeat; }
+body {
+  --color-fondo: var(--vll-papel);
+  --color-fondo-alt: var(--vll-cuaderno);
+  --color-texto: var(--vll-tinta);
+  --color-texto-suave: var(--vll-tinta-suave);
+  --color-terracota: var(--vll-rosa);
+  --color-terracota-oscuro: var(--vll-terracota);
+  --color-salvia: var(--vll-salvia);
+  --color-salvia-oscuro: var(--vll-verde);
+  --color-arena: var(--vll-amarillo);
+}
+@media (max-width: 600px) {
+  .vll-motivo { width: 60px; height: 60px; }
+}
