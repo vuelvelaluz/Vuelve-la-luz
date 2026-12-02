@@ -42,21 +42,21 @@
     .links-hero h1 em { color:var(--link-orange); font-weight:600; }
     .links-hero .intro { max-width:460px; margin:0; color:var(--link-ink); font-size:1.12rem; line-height:1.55; }
     .link-art { position:relative; width:min(100%,330px); aspect-ratio:1; margin:0 auto; }
-    .link-sun { position:absolute; width:54%; aspect-ratio:1; top:7%; right:4%; border:2px solid var(--link-ink); border-radius:50%; background:var(--link-yellow); box-shadow:5px 5px 0 var(--link-ink); }
-    .link-sun:before,.link-sun:after { content:""; position:absolute; width:16px; height:16px; top:43%; border:2px solid var(--link-ink); border-radius:50%; background:var(--link-paper); }
-    .link-sun:before { left:27%; } .link-sun:after { right:27%; }
-    .link-sun span { position:absolute; left:35%; bottom:22%; width:30%; height:13%; border-bottom:2px solid var(--link-ink); border-radius:0 0 50% 50%; }
-    .link-card-art { position:absolute; display:grid; place-items:center; width:54%; aspect-ratio:.72; border:2px solid var(--link-ink); border-radius:12px; background:var(--link-cream); box-shadow:5px 5px 0 var(--link-ink); font-family:var(--fuente-titulos); color:var(--link-ink); font-size:3.5rem; }
-    .link-card-art.one { left:5%; bottom:8%; transform:rotate(-12deg); background:var(--link-lilac); }
-    .link-card-art.two { left:31%; bottom:0; transform:rotate(5deg); background:#f5d9c9; }
-    .link-card-art.three { right:1%; bottom:10%; transform:rotate(13deg); background:var(--link-blue); }
-    .link-card-art small { display:block; font-family:var(--fuente-texto); font-size:.7rem; line-height:1.1; text-align:center; letter-spacing:.08em; }
-    .link-doodle { position:absolute; z-index:2; top:36%; left:21%; color:var(--link-orange); font-size:2.4rem; transform:rotate(-17deg); }
+
+
+
+
+
+
+
+
+
+
     .links-section { margin-top:66px; }
     .links-heading { display:flex; align-items:end; justify-content:space-between; gap:18px; margin:0 0 20px; }
     .links-heading p { max-width:380px; margin:0; color:#6b6358; font-size:.96rem; }
     .links-heading h2 { margin:0; color:var(--link-ink); font-size:clamp(1.75rem,4vw,2.65rem); line-height:1.05; }
-    .links-heading .scribble { color:var(--link-orange); font-family:var(--fuente-titulos); font-size:1.05rem; font-style:italic; transform:rotate(-4deg); white-space:nowrap; }
+
     .links-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
     .link-tile { position:relative; display:flex; flex-direction:column; align-items:flex-start; min-height:205px; padding:20px; border:2px solid var(--link-ink); border-radius:17px; color:var(--link-ink); text-decoration:none; box-shadow:5px 5px 0 var(--link-ink); transition:transform .18s ease, box-shadow .18s ease; }
     .link-tile:hover,.link-tile:focus-visible { color:var(--link-ink); transform:translate(2px,2px) rotate(0deg) !important; box-shadow:2px 2px 0 var(--link-ink); outline:3px solid var(--link-orange); outline-offset:3px; }
@@ -67,7 +67,7 @@
     .link-tile:nth-child(5) { grid-column:span 2; background:#e6ead8; transform:rotate(-.5deg); }
     .tile-top { display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:auto; }
     .tile-num { font-size:.72rem; font-weight:800; letter-spacing:.12em; }
-    .tile-sticker { display:grid; width:45px; height:45px; place-items:center; border:1.5px solid var(--link-ink); border-radius:50%; background:var(--link-cream); font-size:1.45rem; transform:rotate(8deg); }
+
     .link-tile h3 { max-width:360px; margin:22px 0 7px; color:var(--link-ink); font-family:var(--fuente-titulos); font-size:clamp(1.28rem,2.3vw,1.8rem); line-height:1.06; }
     .link-tile p { max-width:400px; margin:0; color:#514b45; font-size:.94rem; line-height:1.45; }
     .tile-go { align-self:flex-end; margin-top:15px; font-size:.85rem; font-weight:800; text-decoration:underline; text-decoration-style:wavy; text-underline-offset:4px; }
@@ -93,13 +93,13 @@
       .links-section { margin-top:48px; }
       .links-heading { display:block; }
       .links-heading p { margin-top:8px; }
-      .links-heading .scribble { display:inline-block; margin-top:10px; }
+
       .links-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:13px; }
       .link-tile:nth-child(n) { grid-column:span 1; min-height:195px; padding:15px; }
       .link-tile:nth-child(1),.link-tile:nth-child(2) { grid-column:span 2; }
       .link-tile h3 { font-size:1.35rem; }
       .link-tile p { font-size:.87rem; }
-      .tile-sticker { width:39px; height:39px; font-size:1.25rem; }
+
       .services-row { grid-template-columns:1fr; }
       .service-link { min-height:130px; }
       .links-bottom { display:block; margin-top:50px; padding:23px; transform:none; }
@@ -107,6 +107,26 @@
       .links-footer { justify-content:center; text-align:center; }
     }
     @media(prefers-reduced-motion:reduce) { *,*:before,*:after { transition:none !important; } }
+    .link-art { min-height: 270px; }
+    .link-baraja { position: absolute; display: block; width: 52%; height: auto; box-shadow: 5px 8px 10px #2f45472e; }
+    .link-baraja-reverso { top: 5%; left: 10%; transform: rotate(-12deg); }
+    .link-baraja-anverso { z-index: 1; bottom: 1%; right: 5%; width: 47%; transform: rotate(9deg); }
+    .link-diario { position: absolute; z-index: 2; height: auto; pointer-events: none; }
+    .link-diario-corazon { top: 4%; right: 0; width: 24%; transform: rotate(16deg); }
+    .link-diario-trazo { bottom: 1%; left: 0; width: 41%; transform: rotate(-10deg); }
+    .links-grid .tile-motivo { width: 66px; height: 66px; }
+    .service-link .servicio-motivo { width: 60px; height: 60px; }
+    .vll-motivo[data-motivo="gato-alado"] {
+      background-image: url("images/oraculo-detalles.png");
+      background-size: 300% 200%;
+      background-position: 50% 100%;
+    }
+    .tile-top { gap: .4rem; }
+    @media (max-width: 700px) {
+      .link-art { width: min(100%, 290px); min-height: auto; margin: 18px auto 0; }
+      .links-grid .tile-motivo { width: 49px; height: 49px; }
+      .service-link .servicio-motivo { width: 50px; height: 50px; }
+    }
   </style>
 <link rel="stylesheet" href="css/oraculo-detalles.css?v=390bd4b">
 <link rel="stylesheet" href="identidad/identidad.css">
@@ -128,50 +148,49 @@
 <h1 id="links-title">Hola, soy Alejandra.<br>¿Por dónde te <em>apetece empezar?</em></h1>
         <p class="intro">Vuelve la Luz nació de mis viajes y de lo que fui aprendiendo al volver a empezar. De ahí salieron un oráculo y 21 días de pequeñas prácticas. Si vienes de Instagram, aquí puedes probar lo que te apetezca.</p><p><a class="underlined-link" href="/">Así nació Vuelve la Luz</a></p>
       </div>
-      <div class="link-art" aria-hidden="true">
-        <div class="link-sun"><span></span></div>
-        <div class="link-card-art one">☾</div>
-        <div class="link-card-art two"><small>UNA IDEA<br>QUE PIDE<br>ESPACIO</small></div>
-        <div class="link-card-art three">✦</div>
-        <span class="link-doodle">✳</span>
-      </div>
+      <figure class="link-art" aria-label="El reverso de la baraja Vuelve la Luz junto a la carta Un portal mágico">
+        <img class="link-baraja link-baraja-reverso" src="images/reverso-vuelve-la-luz.png" alt="Reverso de la baraja Vuelve la Luz" width="509" height="700">
+        <img class="link-baraja link-baraja-anverso" src="images/herom-un-portal-magico.jpg" alt="Un portal mágico, carta ilustrada por Herom Clinaz">
+        <img class="link-diario link-diario-corazon" src="identidad/diario-corazon.png" alt="" width="266" height="320">
+        <img class="link-diario link-diario-trazo" src="identidad/diario-trazo.png" alt="" width="480" height="160">
+      </figure>
     </section>
 
     <section class="links-section" aria-labelledby="first-steps">
       <div class="links-heading">
         <div><h2 id="first-steps">Por aquí se empieza.</h2><p>Unas cuantas formas de entrar en el universo Vuelve la Luz. Coge la que te apetezca hoy.</p></div>
-        <span class="scribble">sin manual de iluminación ✎</span>
+        
       </div>
       <div class="links-grid">
         <a class="link-tile" href="https://vuelve-la-luz-beta.vercel.app/">
-          <span class="tile-top"><span class="tile-num">01 / VOLVER A MÍ</span><span class="tile-sticker" aria-hidden="true">☼</span></span>
+          <span class="tile-top"><span class="tile-num">VOLVER A MÍ</span><span class="vll-motivo tile-motivo" data-motivo="mariposa" aria-hidden="true"></span></span>
           <h3>21 días para volver a ti</h3>
           <p>Un recorrido para salir del piloto automático, a tu ritmo. Gratis y sin tarjeta.</p>
-          <span class="tile-go">Abrir la app ↗</span>
+          <span class="tile-go">Abrir la app</span>
         </a>
         <a class="link-tile" href="https://taller.vuelvelaluz.com/primera-carta?lang=es">
-          <span class="tile-top"><span class="tile-num">02 / HACER ALGO TUYO</span><span class="tile-sticker" aria-hidden="true">✧</span></span>
+          <span class="tile-top"><span class="tile-num">HACER ALGO TUYO</span><span class="vll-motivo tile-motivo" data-motivo="ramo" aria-hidden="true"></span></span>
           <h3>Crea tu propio oráculo</h3>
           <p>Prueba a diseñar una carta gratis. Si te engancha, ahí también está el curso y la aplicación.</p>
-          <span class="tile-go">Hacer mi primera carta ↗</span>
+          <span class="tile-go">Hacer mi primera carta</span>
         </a>
         <a class="link-tile" href="recursos.html#spotify">
-          <span class="tile-top"><span class="tile-num">03 / UN RESPIRO</span><span class="tile-sticker" aria-hidden="true">〰</span></span>
+          <span class="tile-top"><span class="tile-num">UN RESPIRO</span><span class="vll-motivo tile-motivo" data-motivo="gatos" aria-hidden="true"></span></span>
           <h3>Escucha Vuelve la Luz</h3>
           <p>Listas de Spotify, meditaciones y audios para hacer una pausa.</p>
-          <span class="tile-go">Ver listas y audios ↗</span>
+          <span class="tile-go">Ver listas y audios</span>
         </a>
         <a class="link-tile" href="https://vuelve-la-luz-beta.vercel.app/oraculo/lectura">
-          <span class="tile-top"><span class="tile-num">04 / UNA CARTA</span><span class="tile-sticker" aria-hidden="true">☽</span></span>
+          <span class="tile-top"><span class="tile-num">UNA CARTA</span><span class="vll-motivo tile-motivo" data-motivo="copa" aria-hidden="true"></span></span>
           <h3>El oráculo Vuelve la Luz</h3>
           <p>Mira una carta y hazle sitio a una pregunta de tu vida.</p>
-          <span class="tile-go">Sacar una carta ↗</span>
+          <span class="tile-go">Sacar una carta</span>
         </a>
         <a class="link-tile" href="blog.html">
-          <span class="tile-top"><span class="tile-num">05 / LEER UN RATO</span><span class="tile-sticker" aria-hidden="true">✎</span></span>
+          <span class="tile-top"><span class="tile-num">LEER UN RATO</span><span class="vll-motivo tile-motivo" data-motivo="buho" aria-hidden="true"></span></span>
           <h3>Diario de viaje</h3>
           <p>Historias, preguntas y aprendizajes de una vida bastante terrenal y algo mágica.</p>
-          <span class="tile-go">Asomarme al diario ↗</span>
+          <span class="tile-go">Asomarme al diario</span>
         </a>
       </div>
     </section>
@@ -181,24 +200,24 @@
         <div><h2 id="servicios-title">Si quieres que lo miremos juntas.</h2><p>Un espacio para poner palabras a lo que estás viviendo y ver qué paso puede tener sentido para ti.</p></div>
       </div>
       <div class="services-row">
-        <a class="service-link" href="contacto.html#escribirme"><span aria-hidden="true">🃏</span><h3>Acompañamiento con Alejandra</h3><p>Una conversación online, con cartas si ayudan. 30 min · 33 € o 60 min · 44 €.</p></a>
-        <a class="service-link" href="mapa-de-tu-ano.html"><span aria-hidden="true">🌞</span><h3>El mapa de tu año: tarot y oráculo</h3><p>Una lectura para explorar el ciclo que empieza con tu cumpleaños.</p></a>
-        <a class="service-link" href="acompanamiento-continuado.html"><span aria-hidden="true">🪴</span><h3>Acompañamiento</h3><p>Un proceso a medida, con tiempo y espacio para integrar cambios.</p></a>
+        <a class="service-link" href="contacto.html#escribirme"><span class="vll-motivo servicio-motivo" data-motivo="flor" aria-hidden="true"></span><h3>Acompañamiento con Alejandra</h3><p>Una conversación online, con cartas si ayudan. 30 min · 33 € o 60 min · 44 €.</p></a>
+        <a class="service-link" href="mapa-de-tu-ano.html"><span class="vll-motivo servicio-motivo" data-motivo="corona" aria-hidden="true"></span><h3>El mapa de tu año: tarot y oráculo</h3><p>Una lectura para explorar el ciclo que empieza con tu cumpleaños.</p></a>
+        <a class="service-link" href="acompanamiento-continuado.html"><span class="vll-motivo servicio-motivo" data-motivo="seta" aria-hidden="true"></span><h3>Acompañamiento</h3><p>Un proceso a medida, con tiempo y espacio para integrar cambios.</p></a>
       </div>
     </section>
 
     <section class="links-section" aria-label="Más rincones de Vuelve la Luz">
-      <div class="links-heading"><div><h2>Y también hay...</h2></div><span class="scribble">la vida no cabe en un botón ✿</span></div>
+      <div class="links-heading"><div><h2>Y también hay...</h2></div></div>
       <div class="services-row">
-        <a class="service-link" href="recetas-magicas.html"><span aria-hidden="true">🍋</span><h3>Cocina alquímica</h3><p>Pequeños rituales comestibles para la vida de todos los días.</p></a>
-        <a class="service-link" href="https://www.instagram.com/vuelvelaluz/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span><h3>Volver a @vuelvelaluz en Instagram</h3><p>Nos encontramos por allí, entre cartas, ideas y cosas que voy probando.</p></a>
-        <a class="service-link" href="contacto.html"><span aria-hidden="true">💌</span><h3>Escríbeme</h3><p>¿No sabes qué elegir? Cuéntame qué andas buscando.</p></a>
+        <a class="service-link" href="recetas-magicas.html"><span class="vll-motivo servicio-motivo" data-motivo="tetera" aria-hidden="true"></span><h3>Cocina alquímica</h3><p>Pequeños rituales comestibles para la vida de todos los días.</p></a>
+        <a class="service-link" href="https://www.instagram.com/vuelvelaluz/" target="_blank" rel="noopener noreferrer"><span class="vll-motivo servicio-motivo" data-motivo="diario" aria-hidden="true"></span><h3>Volver a @vuelvelaluz en Instagram</h3><p>Nos encontramos por allí, entre cartas, ideas y cosas que voy probando.</p></a>
+        <a class="service-link" href="contacto.html"><span class="vll-motivo servicio-motivo" data-motivo="gato-alado" aria-hidden="true"></span><h3>Escríbeme</h3><p>¿No sabes qué elegir? Cuéntame qué andas buscando.</p></a>
       </div>
     </section>
 
     <section class="links-bottom" aria-label="Contacto">
       <div><h2>Elige una puerta. O ninguna todavía.</h2><p>Puedes mirar, probar y volver cuando quieras. No hace falta tenerlo todo claro para empezar.</p></div>
-      <a href="https://www.instagram.com/vuelvelaluz/" target="_blank" rel="noopener noreferrer">Hola, Alex ↗</a>
+      <a href="https://www.instagram.com/vuelvelaluz/" target="_blank" rel="noopener noreferrer">Hola, Alex</a>
     </section>
     <footer class="links-footer"><span>Vuelve la Luz · Alejandra Salama</span><span>Hecho con curiosidad y los pies en la tierra.</span><a href="/privacidad.html">Privacidad</a></footer>
   </main>
