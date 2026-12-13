@@ -16,12 +16,522 @@
   <meta property="og:image:alt" content="El oráculo Vuelve la Luz y las cartas de El Sol y La Luna">
   <meta property="og:url" content="https://vuelvelaluz.com/masterclass/">
   <title>Las cartas como compañeras de viaje · Vuelve la Luz</title>
-  <link rel="stylesheet" href="style.css?v=tinta-1">
-  <link rel="stylesheet" href="identidad/identidad.css">
-  <link rel="stylesheet" href="/masterclass/legal.css?v=tinta-2">
-  <link rel="stylesheet" href="/masterclass/maqueta.css?v=doble-1">
-  <script defer src="/masterclass/maqueta.js?v=30"></script>
-  <script defer src="/masterclass/preventa.js?v=doble-1"></script>
+  <style data-archivo="style.css" data-version="a435004266bb">
+@font-face {
+  font-family: Fraunces;
+  src: url(/fonts/fraunces-normal.woff2) format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(/fonts/fraunces-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url(/fonts/nunito-sans-normal.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #f7f3e9;
+  --cream: #fffdf7;
+  --ink: #17323b;
+  --muted: #425a5c;
+  --green: #a8c96a;
+  --ochre: #f4d64b;
+  --terracotta: #b04a31;
+  --line: #768382;
+  --serif: Fraunces, Georgia, serif;
+  --sans: "Nunito Sans", system-ui, sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.65 var(--sans)}
+a {color:inherit;text-underline-offset:.2em}
+a:focus-visible {outline:3px solid var(--terracotta);outline-offset:5px}
+img {display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {font-family:var(--serif);font-weight:600;line-height:1.05}
+h1 {font-size:clamp(3.2rem,7.8vw,7.2rem);line-height:.96;letter-spacing:-.07em}
+h1 em {display:block;color:var(--terracotta);font-weight:500}
+h2 {font-size:clamp(2.3rem,5vw,4.2rem);letter-spacing:-.045em;margin-bottom:1rem}
+h3 {font-size:1.65rem;margin-bottom:.6rem}
+p+p {margin-top:1rem}
+.wrap {width:min(100% - 3rem,72rem);margin-inline:auto}
+.top,footer {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem;font-size:.95rem;font-weight:700}
+.top {border-bottom:1px solid var(--ink)}
+.top>a {display:flex;align-items:center;gap:.55rem;text-decoration:none}
+.top img {width:2.55rem}
+.top nav {display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+.hero,.editorial,.presale {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,6vw,6rem)}
+.hero {padding-block:clamp(3rem,7vw,6rem)}
+.intro>*+* {margin-top:1.25rem}
+.eyebrow {color:var(--terracotta);font-size:.875rem;letter-spacing:.11em;font-weight:800}
+.lede {font-size:clamp(1.2rem,2.4vw,1.56rem);max-width:31ch;line-height:1.36}
+.button {display:inline-block;background:var(--ochre);color:var(--ink);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-decoration:none;padding:.63rem 1.05rem;font-size:1rem;font-weight:800}
+.button:hover {background:var(--green)}
+.collage {position:relative;padding:1.5rem 5% 2.75rem min(9%,3rem);isolation:isolate}
+.collage::before {content:"";position:absolute;inset:1% auto auto 2%;width:32%;aspect-ratio:1;border-radius:50%;background:var(--ochre);z-index:-1}
+.travel-photo,.travel-portrait {background:var(--cream);padding:.55rem;border:1px solid var(--ink);box-shadow:5px 6px 0 #17323b30}
+.travel-photo {width:75%;transform:rotate(-5deg);padding-bottom:1.6rem}
+.oracle-card {position:absolute;width:43%;inset:auto 2% 2% auto;transform:rotate(7deg)}
+.diary-mark {position:absolute;height:auto;pointer-events:none}
+.diary-heart {top:2%;right:9%;width:13%;max-width:4.5rem;transform:rotate(13deg)}
+.diary-flower {bottom:7%;left:0;width:17%;max-width:5.5rem;transform:rotate(-12deg)}
+.diary-stroke {bottom:0;left:22%;width:28%;transform:rotate(-7deg);opacity:.84}
+/* Keep the original framing of the approved oracle artwork. */
+.oracle-card img,.journey-card img {width:100%;object-fit:contain}
+figcaption {font:italic 500 .9rem var(--serif);padding:.4rem 0 .1rem;text-align:center}
+.why {background:var(--ochre);border-block:1px solid var(--ink)}
+.editorial,.presale,.journey {padding-block:clamp(3rem,7vw,6rem)}
+.travel-portrait {width:100%;aspect-ratio:4/3;transform:rotate(-3deg);box-shadow:6px 7px 0 var(--ink)}
+.travel-portrait img {width:100%;height:100%;object-fit:cover;filter:brightness(1.065) saturate(1.04)}
+.journey {display:grid;grid-template-columns:1fr minmax(7rem,15rem) 1fr;gap:clamp(1.75rem,4vw,4rem);align-items:center}
+.journey-card {transform:rotate(-5deg);justify-self:center}
+.lesson-status {background:#e2ebcc;border-block:1px solid var(--ink);padding-block:clamp(2.5rem,5vw,4rem)}
+.lesson-status p:last-child {max-width:60ch}
+.follow {background:var(--ink);color:var(--paper)}
+.presale .eyebrow {color:var(--ochre);margin-bottom:.75rem}
+.order {background:var(--cream);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--ochre);padding:clamp(1rem,3vw,2rem)}
+.order dl {margin:0 0 1rem}
+.order dl div {display:flex;justify-content:space-between;gap:.8rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.order dd {text-align:right;margin:0;font-weight:800}
+.order-note {font-size:1rem;color:var(--muted)}
+.order .button {margin:.7rem 0}
+[hidden] {display:none!important}
+@media (max-width:830px) {
+  .journey {grid-template-columns:1fr minmax(7rem,12rem)}
+  .mentoria {grid-column:1/-1}
+}
+@media (max-width:680px) {
+  .wrap {width:min(100% - 2rem,72rem)}
+  .hero,.editorial,.presale,.journey {grid-template-columns:1fr}
+  .collage {width:min(100%,29rem);justify-self:center}
+  .travel-portrait {order:1;width:min(100%,29rem);justify-self:center}
+  .journey-card {width:min(55%,12rem)}
+}
+
+.storm-photo img {
+  width: 100%;
+  border: .5rem solid var(--cream);
+  box-shadow: .35rem .4rem 0 #2f45474a;
+  transform: rotate(-2deg);
+}
+.storm-photo figcaption { margin-top: .8rem; }
+.text-link { font-weight: 800; }
+.practice-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 17rem); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+.practice-steps { padding-left: 1.35rem; margin-bottom: 0; max-width: 60ch; }
+.practice-steps li + li { margin-top: .65rem; }
+.practice-card { justify-self: center; width: min(100%, 16rem); transform: rotate(3deg); }
+.practice-card img { width: 100%; }
+.journey { grid-template-columns: minmax(0, 42rem); align-items: start; }
+.mentoria { grid-column: auto; }
+.order p:has(> a[hidden]) { display: none; }
+@media (max-width: 680px) {
+  .practice-layout, .journey { grid-template-columns: 1fr; }
+  .practice-card { width: min(66%, 13rem); }
+  .storm-photo { order: 1; }
+  .top { align-items: flex-start; }
+  .top nav { justify-content: flex-end; gap: .3rem .6rem; }
+}
+
+.class-video { padding-bottom: clamp(2rem, 5vw, 4rem); scroll-margin-top: 1rem; }
+.class-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #101010; }
+
+.vll-follow-links{display:flex;flex-wrap:wrap;gap:.7rem 1.35rem;list-style:none;padding:0;margin:1.55rem 0 0}.vll-follow-links a{display:inline-flex;align-items:center;gap:.5rem}.vll-follow-links svg{flex:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.68;cursor:progress}
+button:focus-visible,input:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
+#compra>.vll-motivo{float:right;width:3.7rem;height:3.7rem;margin:-.5rem 0 0 .4rem}
+.ficha{max-width:45rem;margin-inline:auto;scroll-margin:1rem}
+.ficha:not(:target):not(.abierta){display:none}
+.follow{padding-bottom:3rem}
+fieldset{border:0;padding:0;min-width:0;margin:1.5rem 0 1rem}
+legend,.datos label{font-size:1rem;font-weight:800}
+.elegir label,.politica{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-right:1rem;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--vll-verde);flex:none}
+.politica{font-size:1rem;align-items:flex-start;margin:1rem 0 .35rem}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1rem;margin:1.3rem 0}
+.ancho{grid-column:1/-1}
+.datos input{width:100%;display:block;padding:.6rem .65rem;background:white;border:1px solid var(--line);border-radius:.32rem;font-size:1.05rem;font-weight:400}
+.resumen{background:var(--vll-salvia);padding:.8rem 1rem;font-size:1.02rem}
+#error{color:#8e3228;font-weight:700;font-size:1.04rem}
+.ficha,.order,.presale>div{min-width:0;overflow-wrap:anywhere}
+.ficha .button,.order .button{max-width:100%;white-space:normal}
+#encabezado:focus{outline:none}
+#resultado{margin-top:1rem}
+@media(max-width:600px){.datos{grid-template-columns:1fr}.elegir label{display:flex}.ficha .button{width:100%}.order{box-shadow:4px 4px 0 var(--ochre)}}
+.para-marta{margin-top:1.75rem;background:var(--vll-papel);color:var(--ink);border-radius:1.3rem .3rem 1.3rem .3rem;padding:clamp(1.25rem,3vw,2rem);font-size:1.06rem}
+.para-marta h3{color:var(--terracotta);font-size:2rem;font-weight:500;font-style:italic}
+.para-marta .vll-motivo{width:5.25rem;height:5.25rem;float:right;margin:-.65rem -.4rem .1rem .75rem;transform:rotate(7deg)}
+.para-marta a,.historia-link a{color:var(--vll-verde);text-decoration-thickness:1px}
+.precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.75rem 0 .4rem}
+.precios legend{margin-bottom:.55rem}
+.precios label{display:flex;align-items:flex-start;gap:.45rem;border:1px solid var(--line);border-radius:.7rem;padding:.9rem .75rem;cursor:pointer;font-size:1rem;line-height:1.45}
+.precios label:has(input:checked){box-shadow:inset 0 0 0 1px var(--vll-verde);border-color:var(--vll-verde);background:#f0f5e9}
+.precios strong{display:block;font:600 1.15rem/1.3 var(--serif);margin-bottom:.25rem}
+.precios input{margin:.16rem .15rem 0 0}
+.historia-link{font-size:1rem;margin-top:.7rem}
+.pedidos-marta{padding:1.2rem;background:var(--vll-salvia);margin:1.5rem 0;font-size:1rem}
+.pedidos-marta strong{display:block;font:600 1.4rem var(--serif)}
+@media(max-width:640px){.precios{grid-template-columns:1fr;gap:.5rem}.precios label{padding:.75rem}.para-marta .vll-motivo{width:4.65rem;height:4.65rem}}
+.para-marta .gesto{font:500 clamp(1.3rem,2.1vw,1.58rem)/1.23 var(--serif);color:var(--vll-terracota);text-wrap:balance}
+
+#seguir-vuelve-la-luz {
+  margin-top:.6rem;max-width:23ch;line-height:1.08;text-wrap:balance;
+  font-size:clamp(2rem,4.2vw,3.55rem)
+}
+#seguir-vuelve-la-luz ~ p {max-width:60ch}
+#seguir-vuelve-la-luz ~ p .button {white-space:normal;max-width:100%;margin-top:.35rem}
+
+/* La ayuda de pago comparte el ancho y la paleta del formulario. */
+.ficha [hidden]{display:none!important}
+.ayuda-pago{padding:.8rem 1rem;margin:1.15rem 0 .45rem;border-left:3px solid var(--vll-terracota);background:var(--vll-papel);border-radius:0 .7rem .7rem 0}
+.order .ayuda-pago p,#seguimiento p{font-size:1rem;line-height:1.5;margin:.35rem 0}
+.ficha .accion-pago{display:block;min-height:44px;background:transparent;border:0;text-align:left;text-decoration:underline;text-underline-offset:.2em;color:var(--vll-verde);font-weight:800;line-height:1.45;padding:.55rem .1rem}
+#seguimiento{margin:.8rem 0}
+#seguimiento #ayuda-correo{margin-top:1rem}
+#aviso-estado:empty{display:none}
+#copia-aviso{font-size:1rem;overflow-wrap:anywhere}
+
+.regalo-marta{display:flow-root;margin-top:1.15rem;border-radius:1rem .25rem 1rem .25rem;padding:clamp(.85rem,2.4vw,1.3rem);background:var(--vll-papel);font-size:1.04rem;line-height:1.48}
+.regalo-marta h4{font:600 clamp(1.24rem,4vw,1.48rem)/1.16 var(--serif);color:var(--vll-terracota);margin:.1rem 0 .75rem;letter-spacing:-.02em;text-wrap:balance}
+.regalo-marta .vll-motivo{float:right;width:clamp(50px,13vw,73px);height:auto;aspect-ratio:1;margin:0 0 .25rem .4rem}
+.regalo-marta p{margin:0}
+.regalo-marta p+p{margin-top:.65rem}
+.regalo-marta em{font-family:var(--serif);font-weight:500}
+.regalo-marta .enlace-historia{display:inline-block;margin:.6rem 0 0;padding:.25rem 0;color:var(--vll-verde);font-size:1rem}
+@media(max-width:480px){.regalo-marta{font-size:1rem}.regalo-marta+.cantidad{flex-wrap:wrap}.regalo-marta+.cantidad label{flex:1;min-width:8rem}.regalo-marta+.cantidad .contador{margin-left:auto}}
+
+.envio-rapido legend{font:600 1.38rem/1.26 var(--serif);margin-bottom:.55rem}
+.envio-rapido .order-note,.opciones-pago{line-height:1.45;font-size:1rem}
+.envio-rapido .datos{margin-top:1rem;margin-bottom:.6rem}
+#ayuda-cp:empty{display:none}
+.envio-rapido .datos input:focus{outline:2px solid var(--vll-verde);outline-offset:2px}
+.opciones-pago{margin:1rem 0 .45rem}
+.opciones-pago strong{white-space:nowrap}
+
+/* Identidad de Vuelve la Luz */
+.top {padding-block:6px;align-items:center}
+.top img.marca-tinta {width:clamp(166px,22vw,205px);height:auto;flex:none}
+.top>a:first-child {flex-shrink:0}
+@media (max-width:680px) {
+  .top {gap:8px;justify-content:space-between}
+  .top img.marca-tinta {width:clamp(125px,39vw,158px)}
+  .top nav {margin-left:auto;justify-content:flex-end;column-gap:12px}
+  .top nav a {white-space:nowrap}
+  .top>a:nth-child(2) {flex:1;justify-content:flex-end;text-align:right}
+}
+@media (max-width:370px) {
+  .top.wrap {width:calc(100% - 24px)}
+}
+@media(max-width:600px){
+  header.wrap.top {flex-wrap:nowrap}
+  .top nav {min-width:0;flex:1}
+}
+
+</style>
+  <style data-archivo="identidad/identidad.css" data-version="49f23e4cf523">
+:root {
+  --vll-papel: #fbf7f0;
+  --vll-cuaderno: #f3ede2;
+  --vll-tinta: #2f4547;
+  --vll-tinta-suave: #526361;
+  --vll-terracota: #8b5142;
+  --vll-rosa: #e7bdad;
+  --vll-salvia: #d7e2c9;
+  --vll-verde: #4f6645;
+  --vll-amarillo: #f3e4b5;
+}
+.vll-motivo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  flex: none;
+  background: url('/identidad/herom-detalles.png') var(--vll-x, 0%) var(--vll-y, 0%) / 400% 300% no-repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.vll-motivo[data-motivo="ramo"] { --vll-x: 66.667%; }
+.vll-motivo[data-motivo="gatos"] { --vll-x: 100%; }
+.vll-motivo[data-motivo="flor"] { --vll-y: 50%; }
+.vll-motivo[data-motivo="copa"] { --vll-x: 33.333%; --vll-y: 50%; }
+.vll-motivo[data-motivo="buho"] { --vll-x: 66.667%; --vll-y: 50%; }
+.vll-motivo[data-motivo="tetera"] { --vll-x: 100%; --vll-y: 50%; }
+.vll-motivo[data-motivo="seta"] { --vll-y: 100%; }
+.vll-motivo[data-motivo="sol"] { --vll-x: 33.333%; --vll-y: 100%; }
+.vll-motivo[data-motivo="mariposa"] { --vll-x: 66.667%; --vll-y: 100%; }
+.vll-motivo[data-motivo="corona"] { --vll-x: 100%; --vll-y: 100%; }
+.vll-motivo[data-motivo="diario"] { background: url('/identidad/diario-flor.png') center / contain no-repeat; }
+body {
+  --paper: var(--vll-papel);
+  --ink: var(--vll-tinta);
+  --muted: var(--vll-tinta-suave);
+  --terracotta: var(--vll-terracota);
+  --ochre: var(--vll-amarillo);
+}
+
+</style>
+  <style data-archivo="legal.css" data-version="ff979ae1c122">
+.legal,.legal-pie,.atajos,.datos,.venta{overflow-wrap:anywhere}
+.legal{max-width:45rem;padding-block:clamp(2rem,4vw,4rem);font-size:1.07rem}
+.legal h1{font-size:clamp(2rem,6.3vw,4rem);color:var(--terracotta);line-height:1.05;letter-spacing:-.04em;margin-bottom:1.35rem}
+.legal h2{font-size:clamp(1.55rem,4vw,2.1rem);margin:2.2rem 0 1rem;letter-spacing:-.02em}
+.legal .vll-motivo{float:right;width:3.3rem;height:3.3rem}
+.legal .button,.atajos button{white-space:normal;max-width:100%;margin-block:.5rem}
+.atajos,.legal-pie{display:flex;gap:.8rem 1.45rem;align-items:center;flex-wrap:wrap}
+.legal-pie{border-top:1px solid var(--vll-tinta);padding-block:1.2rem 2rem}
+.atajos{margin-block:1rem;font-weight:700}
+.legal-pie a,.atajos a{min-height:2.75rem;display:inline-flex;align-items:center}
+#editar{background:transparent;color:inherit;text-decoration:underline;border:0;padding:.6rem 0}
+#reserva .politica{display:flex;min-height:2.6rem;line-height:1.45}
+#reserva .politica input{margin:.12rem .45rem 0 0}
+#reserva .resumen,#decision,#acuse{margin-block:1.35rem 1rem;border-radius:.45rem}
+#reserva .resumen{font-size:1.03rem;line-height:1.55}
+#reserva .resumen strong{display:block;font:600 1.48rem/1.26 var(--serif);margin-bottom:.55rem}
+#reserva .resumen p+p{margin-top:.55rem}
+#aviso{white-space:pre-line}
+#reserva .datos input{min-width:0}
+.venta{padding-top:1rem;font-size:1rem}
+.venta a{color:inherit}
+.pedido-final{padding-top:1.4rem;font-size:1rem}
+.campana{display:inline-block;font-weight:800;margin-top:1rem}
+#retirar,.campana,.politica a,.legal-pie a,#baja a,#reserva a,#compra a,.para-marta a{ text-underline-offset:.18em }
+#pedido .order-note,#compra .order-note{font-size:1rem}
+#pedido .button{margin-top:.3rem}
+#reserva .politica:has(input:focus-visible){outline:1px dashed var(--terracotta)}
+#preventa .presale{align-items:start}
+@media(max-width:600px){.top{flex-wrap:wrap}.atajos .button{width:100%}.legal-pie{gap:.15rem 1rem}.legal .vll-motivo{width:2.5rem;height:2.5rem}}
+@media print{.top,.legal-pie,.atajos,.vll-motivo{display:none}.legal{padding-block:0;max-width:none}.legal h2{break-after:avoid}}
+.invitaciones{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.65rem}
+.reserva-inicio{display:inline-flex;align-items:center;min-height:44px;color:var(--vll-terracota);font-size:1.04rem;line-height:1.3;font-weight:800;text-decoration-thickness:1.5px;text-underline-offset:.32em}
+.reserva-inicio:hover{color:var(--vll-verde);text-decoration-thickness:2px}
+.pedido-inicio{font-size:1rem;margin:1.3rem 0 1rem;display:flex;align-items:flex-start;gap:1.15rem;line-height:1.46}
+.pedido-inicio p{margin:.25rem 0 .45rem}
+.pedido-inicio a{color:var(--vll-verde);font-weight:700}
+#link-tarjeta{margin:.45rem 0 0}
+@media(max-width:680px){
+ .hero{padding-block:clamp(1.7rem,7vw,2.7rem) 2.2rem;gap:1.1rem}
+ .intro>*+*{margin-top:1rem}
+ .invitaciones{gap:.65rem 1.2rem}
+ .reserva-inicio{font-size:1rem}
+ .hero .lede{max-width:34ch;font-size:1.13rem;line-height:1.4}
+ .hero h1{font-size:clamp(2.48rem,12.6vw,3.8rem)}
+ .pedido-inicio{gap:.85rem}
+}
+@media(max-width:430px){.invitaciones{flex-direction:column;align-items:flex-start;gap:.5rem}.top{padding-block:.8rem;gap:.55rem}}
+@media(min-width:681px){
+ .hero{padding-block:clamp(2rem,5.75vh,4.75rem);gap:clamp(2rem,5vw,5rem)}
+ .hero .intro{min-width:0}
+ .hero h1{font-size:clamp(2.56rem,min(5.76vw,10.2vh),5.08rem);line-height:1;letter-spacing:-.057em}
+ .hero .lede{max-width:36ch;font-size:clamp(1.1rem,1.77vw,1.46rem);line-height:1.39}
+ .intro>*+*{margin-top:clamp(.85rem,2.1vh,1.35rem)}
+ .hero .collage{max-width:min(100%,74vh);justify-self:center}
+}
+@media(min-width:681px) and (max-width:960px){
+ .invitaciones{gap:.65rem 1rem}
+ .hero{grid-template-columns:1.1fr 1fr}
+ .hero h1{font-size:5.82vw}
+}
+@media(min-width:681px) and (max-height:680px){
+ .hero{padding-block:1.5rem}
+ .intro>*+*{margin-top:.7rem}
+ .hero .lede{font-size:1.15rem;max-width:42ch}
+}
+.video-pie{text-align:right;font-size:.92rem;margin-top:.5rem}
+#compra .order-note{font-size:.94rem;line-height:1.55}
+#compra .order-note+.order-note{margin-top:.65rem}
+
+.cantidades{margin:1rem 0 .75rem}
+.cantidad{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.92rem 0;border-bottom:1px solid #d5d9cd}
+.cantidad label{font-weight:800;line-height:1.3}
+.cantidad small{display:block;color:var(--muted);font-weight:500;margin-top:.22rem}
+.cantidades .order-note{line-height:1.5;margin-top:1rem}
+.contador{display:flex;align-items:center;flex:none;gap:.24rem}
+.contador button{border:1px solid var(--vll-verde);border-radius:50%;width:44px;height:44px;padding:0;background:#f1f5e9;font:600 1.4rem/1 var(--sans)}
+.contador button:hover{background:var(--vll-salvia)}
+.contador button:disabled{opacity:.5;cursor:default}
+.contador input{background:var(--cream);font-weight:800;width:4.2rem;text-align:center;border:0;border-bottom:1px solid var(--line);appearance:textfield;-moz-appearance:textfield;border-radius:0;height:44px}
+.contador input::-webkit-outer-spin-button,.contador input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#aviso{font-weight:800}
+@media(max-width:480px){.cantidad label{font-size:1rem}.cantidad small{font-size:.92rem}.contador input{width:3.1rem}.contador{gap:.13rem}}
+@media(max-width:355px){.cantidad{align-items:flex-start;flex-direction:column}.contador{align-self:flex-end}}
+
+.historia-marta{margin-top:1.2rem;scroll-margin-top:1.5rem;font-size:1rem}
+.historia-marta summary{cursor:pointer;display:flex;align-items:center;gap:.55rem;width:fit-content;max-width:100%;padding:.55rem 0;list-style:none;line-height:1.4;min-height:44px;color:var(--vll-amarillo)}
+.historia-marta summary::-webkit-details-marker{display:none}
+.historia-marta summary span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+.historia-marta summary::after{content:"+";font:400 1.32rem/1 var(--sans)}
+.historia-marta[open] summary::after{content:"−"}
+.historia-marta summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.carta-marta{margin-top:.65rem;background:var(--vll-papel);color:var(--ink);padding:clamp(1.05rem,3vw,1.55rem);border-radius:1.15rem .25rem 1.15rem .25rem;line-height:1.55}
+.carta-marta .vll-motivo{float:right;width:3.75rem;height:3.75rem;margin:0 0 .4rem .8rem}
+.carta-marta em{color:var(--terracotta);font-family:var(--serif)}
+.carta-marta a{display:block;width:fit-content;margin-top:.9rem;color:var(--vll-verde);text-underline-offset:.2em;font-weight:700}
+.cantidades .enlace-historia{display:flex;width:fit-content;max-width:100%;align-items:center;min-height:44px;font-size:.95rem;line-height:1.35;color:var(--vll-verde)}
+
+/* Cierre de la masterclass y de los documentos de compra. */
+@media screen {
+  footer.legal-pie { align-items:center; gap:16px 36px; padding-block:28px; }
+  .legal-pie .firma-pie { width:min(278px,100%); flex:none; }
+  .legal-pie .firma-pie img { width:100%; height:auto; display:block; }
+  .legal-pie nav { display:grid; grid-template-columns:repeat(2,auto); column-gap:clamp(1.5rem,4vw,4rem); }
+  @media (max-width:940px) {
+    footer.legal-pie { flex-direction:column; align-items:flex-start; }
+    .legal-pie nav { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 22px; }
+  }
+  @media (max-width:520px) {
+    .legal-pie nav { grid-template-columns:1fr; gap:0; }
+  }
+}
+
+</style>
+  <style data-archivo="maqueta.css" data-version="0fb353fb96b8">
+/* La presentación y el acceso rápido muestran la misma maqueta sin recortar. */
+#preventa .presale {
+  grid-template-columns:minmax(0, 1.5fr) minmax(21rem, 1fr);
+  column-gap:clamp(1.75rem,4vw,4rem);
+  row-gap:clamp(1.35rem,2.7vw,2.25rem);
+  padding-block:clamp(2rem,4vw,3.8rem);
+}
+.presentacion-oraculo,.detalle-oraculo {grid-column:1/-1}
+.presentacion-oraculo h2 {margin-bottom:.65rem}
+.presentacion-oraculo p:last-child {max-width:83ch}
+.maqueta {min-width:0;align-self:center}
+.maqueta a,.pedido-inicio .ver-maqueta {cursor:zoom-in}
+.maqueta>a {display:block;background:var(--cream);padding:clamp(.3rem,.65vw,.55rem)}
+.ver-maqueta img {display:block;width:100%;height:auto;object-fit:contain}
+.maqueta figcaption {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem .75rem;
+  padding:.2rem 0 0;font-size:1rem;text-align:left
+}
+.maqueta figcaption a {color:var(--ochre);font:700 .95rem/1.35 var(--sans);padding:.65rem 0}
+#preventa #compra {align-self:center}
+.detalle-oraculo {border-top:1px solid #ffffff47}
+.detalle-oraculo .venta {display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;line-height:1.55}
+.detalle-oraculo .venta p {margin:0}
+.detalle-oraculo .historia-marta {margin-top:.7rem}
+.pedido-inicio .ver-maqueta {display:block;flex:0 0 32%;text-align:center;line-height:1.45;font-size:.95rem}
+.pedido-inicio .ver-maqueta span {display:inline-block;padding-top:.35rem;text-decoration:underline}
+#vista-maqueta {
+  margin:auto;max-width:none;max-height:96vh;max-height:96dvh;
+  width:min(96vw, 1536px, calc((96dvh - 5.2rem) * 1.5));
+  min-width:min(96vw,20rem);padding:0;border:0;background:var(--cream);color:var(--ink)
+}
+#vista-maqueta::backdrop {background:rgb(18 35 36 / .84)}
+#vista-maqueta img {width:100%;height:auto;object-fit:contain}
+.barra-maqueta {display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.45rem .8rem;font-size:1rem;line-height:1.3}
+.barra-maqueta button {background:none;border:0;padding:.6rem;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+html:has(#vista-maqueta[open]) {overflow:hidden}
+@media (max-width:900px) {
+  #preventa .presale {grid-template-columns:1fr;max-width:43rem;row-gap:1.05rem}
+  .detalle-oraculo .venta {grid-template-columns:1fr;gap:.75rem}
+  .maqueta figcaption {font-size:.92rem}
+  .maqueta figcaption a {font-size:.9rem}
+  .presentacion-oraculo p:last-child {font-size:1.03rem;line-height:1.5}
+  #preventa #compra {margin-bottom:.55rem}
+}
+@media (max-width:510px) {
+  .pedido-inicio {flex-direction:column;gap:.55rem}
+  .pedido-inicio .ver-maqueta {width:100%;flex:auto}
+  .pedido-inicio .ver-maqueta img {width:min(100%,21rem);margin-inline:auto}
+  .pedido-inicio .ver-maqueta span {padding-bottom:.25rem}
+  .barra-maqueta {font-size:.92rem}
+}
+.presentacion-oraculo h2 {text-wrap:balance}
+#compra .button + p {margin-top:.65rem}
+#compra .button {margin-top:1.2rem}
+.barra-maqueta strong {margin-right:auto}
+#zoom-maqueta {font-weight:700;color:var(--vll-verde)}
+#detalle-maqueta {overflow:auto;max-height:calc(96vh - 5rem);max-height:calc(96dvh - 5rem);overscroll-behavior:contain}
+#detalle-maqueta:focus-visible {outline:3px solid var(--terracotta);outline-offset:-3px}
+#vista-maqueta.acercada {width:min(96vw, 1536px)}
+#vista-maqueta.acercada img {width:min(240%,1536px);max-width:none}
+@media (max-width:510px) {
+  .barra-maqueta {gap:.4rem;padding:.2rem .55rem}
+  .barra-maqueta button {padding:.45rem}
+  #compra .button {width:100%;text-align:center}
+}
+
+/* El vídeo y la reserva tienen dos accesos independientes, también al desplazarse. */
+.cabecera-doble {background:var(--paper);position:sticky;top:0;z-index:5}
+.cabecera-doble .top {padding-block:.25rem;flex-wrap:nowrap}
+.cabecera-doble .top .marca-tinta {width:clamp(7.5rem,15vw,9rem)}
+.cabecera-doble nav {gap:clamp(.8rem,3vw,2.1rem);align-items:center}
+.cabecera-doble nav a {display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:1rem;font-weight:800;white-space:nowrap}
+.cabecera-doble nav a:hover,.acerca:hover {color:var(--terracotta);text-decoration:underline}
+.cabecera-doble svg {margin-right:.45rem}
+.cabecera-doble nav a span {margin-left:.27em}
+html:has(.cabecera-doble) {scroll-padding-top:5.25rem}
+.portada {text-align:center;padding-block:clamp(1.5rem,4.1vh,3rem) clamp(2.4rem,5vh,4rem)}
+.portada h1 {font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.04;letter-spacing:-.05em}
+.portada h1 em {display:inline}
+.caminos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.15rem,4.7vw,3.75rem);max-width:60rem;max-width:min(60rem,114vh + 8rem);margin:clamp(1.55rem,4.1vh,2.9rem) auto 0}
+.opcion {text-decoration:none;display:block}
+.opcion .foto {display:block;position:relative;background:var(--cream);padding:clamp(.32rem,.65vw,.55rem);border:1px solid #2f454748;box-shadow:2px 4px 10px #4930151a;transform:rotate(-1.6deg)}
+#reservar-inicio .foto {transform:rotate(1.6deg)}
+.opcion img {aspect-ratio:3/2;width:100%;height:auto;object-fit:cover}
+.opcion .button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.22rem;width:95%;margin:-.68rem auto 0;position:relative;padding:.82rem .4rem;line-height:1.25;color:var(--ink);background:var(--ochre);border-radius:.18rem}
+.opcion strong {font:600 clamp(1.32rem,2.55vw,1.8rem)/1.1 var(--serif);letter-spacing:-.035em}
+.opcion:hover .button,.opcion:focus-visible .button {background:var(--green)}
+.caminos p {font-size:1.05rem;line-height:1.45;margin:1.4rem auto 0;max-width:32ch;text-wrap:balance}
+.acerca {display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:var(--vll-terracota);font-weight:800;line-height:1.35}
+.class-video h2 {font-size:clamp(1.65rem,3.5vw,2.65rem);text-align:center;margin:0 0 1.25rem}
+.class-video .indicacion {max-width:64ch;margin:1rem auto 0;line-height:1.5;text-align:center;text-wrap:balance}
+@media (max-width:740px) {
+  .portada,.cabecera-doble .top {width:calc(100% - 2rem)}
+  .cabecera-doble .top .marca-tinta {width:clamp(6.4rem,29vw,7.6rem)}
+  .cabecera-doble nav a {font-size:.92rem}
+  .cabecera-doble .top nav {gap:.92rem;justify-content:flex-end}
+  .cabecera-doble nav a span {display:none}
+  .cabecera-doble svg {margin-right:.28rem;width:17px}
+  html:has(.cabecera-doble) {scroll-padding-top:4.5rem}
+  .portada h1 {font-size:clamp(1.82rem,9vw,2.95rem)}
+  .portada h1 em {display:block}
+  .caminos {margin-top:1.5rem;gap:clamp(.9rem,4vw,1.8rem)}
+  .opcion .button {width:100%;margin:.65rem auto 0;padding:.7rem .16rem;gap:.35rem;font-size:.94rem;box-shadow:3px 3px 0 var(--ink)}
+  .opcion strong {font-size:clamp(1.16rem,5.25vw,1.45rem)}
+  .opcion strong span {display:block}
+  .caminos p {margin-top:1.12rem;font-size:1rem;line-height:1.37}
+  .acerca {font-size:.94rem;margin-top:.35rem}
+  .class-video .indicacion {text-align:left;font-size:1rem}
+}
+@media (max-width:374px) {
+  .cabecera-doble nav svg {display:none}
+  .opcion .button {font-size:.875rem}
+  .cabecera-doble .top,.portada {width:calc(100% - 1.5rem)}
+}
+@media (max-height:460px) {
+  .cabecera-doble {position:static}
+  html:has(.cabecera-doble) {scroll-padding-top:0}
+  .portada {padding-top:.75rem}
+  .portada h1 {font-size:1.75rem}
+  .portada h1 em {display:inline}
+  .caminos {max-width:29rem;margin-top:1rem}
+  .opcion .button {margin-top:0;padding:.38rem .2rem}
+  .opcion strong {font-size:1.12rem}
+  .opcion strong span {display:inline}
+}
+.caminos>div {display:grid;grid-template-rows:auto 1fr auto;justify-items:stretch}
+.caminos .acerca {justify-content:center}
+@media (min-width:741px) and (min-height:461px) {
+  .class-video iframe {max-width:calc((100vh - 12rem) * 16 / 9);margin-inline:auto}
+}
+@media (max-width:510px) {
+  #pedido .pedido-inicio {display:block;margin:.9rem 0;line-height:1.4}
+  #pedido .pedido-inicio .ver-maqueta {float:left;width:39%;margin:0 .9rem .35rem 0}
+  #pedido .pedido-inicio .ver-maqueta span {font-size:.875rem}
+  #pedido .cantidades {clear:both}
+}
+
+</style>
+  
+  
 </head>
 <body>
   <header class="cabecera-doble">
@@ -280,5 +790,322 @@
     </div>
   </dialog>
   <footer class="wrap legal-pie"><a class="firma-pie" href="https://vuelvelaluz.com/"><img src="/masterclass/assets/tinta-pie.webp" alt="Vuelve la Luz" width="1110" height="300"></a><nav aria-label="Información legal"><a href="/masterclass/condiciones.html">Condiciones de compra y aviso legal</a><a href="/masterclass/desistir.html">Desistir del contrato aquí</a><a href="/masterclass/privacidad.html">Privacidad y cookies</a><a href="mailto:hola@vuelvelaluz.com">hola@vuelvelaluz.com</a></nav></footer>
+<script data-archivo="maqueta.js" data-version="ed01b7dacad7">
+/* El enlace original sigue funcionando si no hay soporte para dialog. */
+const vistaMaqueta = document.getElementById("vista-maqueta");
+if (vistaMaqueta && typeof vistaMaqueta.showModal === "function") {
+  const imagen = vistaMaqueta.querySelector("img");
+  const detalle = document.getElementById("detalle-maqueta");
+  const zoom = document.getElementById("zoom-maqueta");
+  const cerrar = document.getElementById("cerrar-maqueta");
+  for (const enlace of document.querySelectorAll(".ver-maqueta")) {
+    enlace.setAttribute("aria-haspopup", "dialog");
+    enlace.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (!imagen.hasAttribute("src")) imagen.src = enlace.href;
+      vistaMaqueta.showModal();
+    });
+  }
+  function ampliar(activo) {
+    vistaMaqueta.classList.toggle("acercada", activo);
+    zoom.textContent = activo ? "Ver entera" : "Acercar";
+    detalle.scrollLeft = activo ? (detalle.scrollWidth - detalle.clientWidth) / 2 : 0;
+    detalle.scrollTop = 0;
+  }
+  zoom.addEventListener("click", () => ampliar(!vistaMaqueta.classList.contains("acercada")));
+  cerrar.addEventListener("click", () => vistaMaqueta.close());
+  vistaMaqueta.addEventListener("close", () => ampliar(false));
+  vistaMaqueta.addEventListener("click", event => {
+    if (event.target === vistaMaqueta) vistaMaqueta.close();
+  });
+}
+
+</script>
+<script data-archivo="preventa.js" data-version="ed0b7c687db4">
+const el=id=>document.getElementById(id);
+const form=el('reserva'),fields=form.elements,box=el('pedido'),submit=el('comprar');
+let clave=crypto.randomUUID(),last="";
+function show(){
+ box.classList.add('abierta');
+ box.scrollIntoView({block:'start'});
+ el('encabezado').focus({preventScroll:true});
+}
+function selection(){
+ const n=fields.unidades.valueAsNumber,g=fields.regalos.valueAsNumber,total=22*n+11*g;
+ return {n,g,total,valid:Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(g)&&g>=0&&total*100<=99999999};
+}
+function summary(){
+ const {n,g,total,valid}=selection(),other=fields.zona.value==="otros";
+ const fuera=!other&&!!provinciaPostal(fields.cp.value)?.presupuesto;
+ submit.hidden=fuera;
+ el("opciones-pago").hidden=el("ayuda-banco").hidden=other||fuera;
+ el("pasarela").textContent=fuera?"Elige «Otro destino» junto al código postal para pedir presupuesto.":other?"Solicitud sin compromiso.":"Revisa tus datos arriba. Al pulsar «Pagar» en Stripe confirmas la compra con obligación de pago.";
+ el("etiqueta-envio").textContent=other?"Datos para tu presupuesto":"¿Dónde te envío "+(n>1?"las barajas":"la baraja")+"?";
+ for(const button of form.querySelectorAll("[data-paso]")){
+  const f=fields[button.dataset.campo];
+  button.disabled=button.dataset.paso==="-1"&&f.valueAsNumber<=Number(f.min);
+ }
+ el("aviso").textContent=valid?(n+" × 22 €"+(g?" + "+g+" × 11 € para Marta":"")+" = "+total+" €"+(other||fuera?" más envío por calcular":" · Envío incluido")):"Revisa las cantidades. Para un pedido de gran volumen, escríbeme.";
+ el("total").textContent=!valid?"Revisa las cantidades":other||fuera?"Presupuesto · 0 € ahora":"Total a pagar · "+total+" €";
+ const article=(n===1?"1 baraja":n+" barajas")+" × 22 €"+(g?" + "+g+(g===1?" aportación":" aportaciones")+" × 11 €":"")+".";
+ el("articulo").textContent=valid?article+(g?" Vuelve la Luz aportará "+g*11+" € a Marta.":"")+(other||fuera?" Subtotal de "+total+" €. Te escribiré con el coste de envío y la entrega.":" Impuestos y envío peninsular incluidos. Entrega del 1 de febrero al 31 de marzo de 2027."):"";
+ submit.textContent=other?"Pedir presupuesto sin pagar":valid?"Continuar al pago de "+total+" €":"Revisar cantidades";
+}
+// El código postal identifica la provincia, pero no siempre una localidad única.
+// La identificación se hace en esta página, sin enviar la dirección a un buscador.
+const provincias=["","Álava","Albacete","Alicante","Almería","Ávila","Badajoz","Illes Balears","Barcelona","Burgos",
+ "Cáceres","Cádiz","Castellón","Ciudad Real","Córdoba","A Coruña","Cuenca","Girona","Granada","Guadalajara",
+ "Gipuzkoa","Huelva","Huesca","Jaén","León","Lleida","La Rioja","Lugo","Madrid","Málaga",
+ "Murcia","Navarra","Ourense","Asturias","Palencia","Las Palmas","Pontevedra","Salamanca","Santa Cruz de Tenerife","Cantabria",
+ "Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Bizkaia","Zamora","Zaragoza","Ceuta","Melilla"];
+function provinciaPostal(cp){
+ if(!/^\d{5}$/.test(cp))return null;
+ const n=Number(cp.slice(0,2));
+ return provincias[n]?{nombre:provincias[n],presupuesto:[7,35,38,51,52].includes(n)}:null;
+}
+let sugerida="";
+function completarProvincia(){
+ const campo=fields.provincia,cp=fields.cp,otro=fields.zona.value==="otros";
+ const zona=otro?null:provinciaPostal(cp.value.trim());
+ const necesita=!!zona?.presupuesto;
+ const aviso=necesita?"Para "+zona.nombre+" te preparo primero un presupuesto sin cobrarte nada. Elige «Otro destino».":"";
+ const error=aviso||(!otro&&cp.value.length===5&&!zona?"Comprueba el código postal de cinco cifras.":"");
+ cp.setCustomValidity(error);
+ el("presupuesto-cp").hidden=!necesita;
+ if(campo.value!==sugerida)sugerida="";
+ if(!otro&&(!campo.value||sugerida)){
+  sugerida=zona&&!necesita?zona.nombre:"";
+  campo.value=sugerida;
+ }
+ const texto=error||(sugerida&&!otro?"He completado la provincia con tu código postal. Puedes cambiarla.":"");
+ if(el("ayuda-cp").textContent!==texto)el("ayuda-cp").textContent=texto;
+}
+el("presupuesto-cp").onclick=()=>{
+ if(!provinciaPostal(fields.cp.value)?.presupuesto)return;
+ fields.zona.value="otros";
+ if(!fields.pais.value)fields.pais.value="España";
+ destination();
+ fields.pais.focus();
+};
+function destination(){
+ const other=fields.zona.value==="otros";
+ for(const [id,name,hide] of [['dir','direccion',other],['prov','provincia',other],['pais','pais',!other]]){
+   el(id).hidden=hide;fields[name].disabled=hide;fields[name].required=!hide;
+ }
+ fields.cp.required=!other;
+ fields.cp.inputMode=other?"text":"numeric";
+ fields.cp.maxLength=other?14:5;
+ if(other)fields.cp.removeAttribute("pattern");else fields.cp.pattern="[0-9]{5}";
+ el("ayuda-autorrelleno").hidden=other;
+ completarProvincia();
+ el('opcional').hidden=!other;
+ el('acuerdo').hidden=other;
+ for(const f of [fields.condiciones,fields.entrega]){
+   f.required=!other;f.disabled=other;if(other)f.checked=false;
+ }
+ summary();
+ el('error').textContent='';
+ address();
+}
+function address(){
+ const keys=fields.zona.value==="otros"?["nombre","email","localidad","cp","pais"]:["nombre","email","direccion","cp","localidad","provincia"];
+ const parts=keys.map(k=>fields[k].value.trim()).filter(Boolean);
+ el("destino").textContent=parts.length?"Para "+parts.join(" · "):"";
+}
+function confirmed(j){
+ const gift=j.gifts?(" Gracias por sumarte al regalo de Navidad. Aportaré "+j.gifts*11+" € a la campaña de Marta."):"";
+ result(j.units===1?"Tu baraja ya está reservada":"Tus "+j.units+" barajas ya están reservadas","He recibido los "+j.amount/100+" €. Gracias por ayudarme a imprimir la primera tirada."+gift+" Tu referencia es "+j.reference+". Recibirás mi carta por correo. Entrega entre febrero y marzo de 2027.");
+ el("gracias").hidden=!!j.gifts;
+}
+async function post(path,data){
+ const r=await fetch("https://masterclass-vuelve-la-luz.asalamamonsalve.chatgpt.site"+path,{credentials:"omit",redirect:"error",method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const j=await r.json();
+ if(!r.ok){if(path==='/api/pedidos'&&r.status===409)clave=crypto.randomUUID();throw new Error((j.error||"Revisa los datos.")+(j.reference?" Referencia "+j.reference:""))}
+ return j;
+}
+function result(title,body){
+ el('navegador').hidden=el('seguimiento').hidden=true;
+ el("gracias").hidden=true;form.hidden=true;el('encabezado').textContent=title;
+ el('resultado').hidden=false;el('resultado').textContent=body;show();
+}
+function reset(){
+ el('seguimiento').hidden=true;
+ el('navegador').hidden=!inApp;
+ el("gracias").hidden=true;form.hidden=false;el('resultado').hidden=true;el('encabezado').textContent="Reserva tu oráculo";
+}
+const inApp=/Instagram|FBAN|FBAV|WhatsApp|; wv\)/i.test(navigator.userAgent);
+el("copiar-compra").onclick=async()=>{
+ const url=location.origin+"/masterclass/#pedido";
+ try{
+  await navigator.clipboard.writeText(url);
+  el("copia-aviso").textContent="Ya lo tienes. Pégalo en Safari o Chrome.";
+ }catch{el("copia-aviso").textContent="Copia este enlace y ábrelo en Safari o Chrome. "+url}
+};
+for(const id of ['reservar-inicio','comprar-cabecera','abrir'])el(id).addEventListener('click',openOrder);
+// Algunos navegadores rellenan varios campos y solo emiten un evento de cambio.
+function revisarEnvio(e){
+ if(e.target===fields.provincia&&fields.provincia.value!==sugerida)sugerida="";
+ if(e.target!==fields.provincia)completarProvincia();
+ else if(!sugerida)el("ayuda-cp").textContent=fields.cp.validationMessage;
+ if(submit.hidden===el("presupuesto-cp").hidden)summary();
+ address();
+}
+form.addEventListener("change",revisarEnvio);
+form.addEventListener("focusout",e=>{if(e.target.closest(".datos"))revisarEnvio(e)});
+form.addEventListener("input",e=>{revisarEnvio(e);if(e.target.closest(".cantidades")){summary();el("error").textContent="";}});
+form.querySelectorAll("[data-paso]").forEach(b=>b.onclick=()=>{
+ const f=fields[b.dataset.campo],step=Number(b.dataset.paso);
+ f.value=String(Math.max(Number(f.min),(Number.isSafeInteger(f.valueAsNumber)?f.valueAsNumber:Number(f.min))+step));
+ el("error").textContent="";summary();
+});
+form.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",destination));
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(submit.disabled||submit.hidden||form.hidden)return;
+ if(active||savedOrder()){openOrder();return}
+ const data=Object.fromEntries(new FormData(form));data.privacidad=fields.privacidad.checked;
+ const {n,g,total:euros,valid}=selection();
+ if(!valid){el("error").textContent="Revisa el número de barajas y de regalos.";return}
+ const total=euros*100;data.unidades=n;data.regalos=g;
+ Object.assign(data,{version:"2026-12-13-b",cartas:fields.cartas.checked,condiciones:fields.condiciones.checked,entrega:fields.entrega.checked?"2027-03-31":null,total:data.zona==="peninsula"?total:null});
+ const signature=JSON.stringify(data);
+ if(last&&signature!==last)clave=crypto.randomUUID();
+ last=signature;const label=submit.textContent;form.querySelectorAll("fieldset").forEach(f=>f.disabled=true);submit.disabled=true;submit.textContent="Un momento…";el('error').textContent="";
+ try{
+  const j=await post("/api/pedidos",{...data,clave});
+  if(j.state==="presupuesto"){result("Ya tengo tu solicitud","Tu referencia es "+j.reference+". Te escribiré con el presupuesto de envío para "+n+(n===1?" baraja.":" barajas.")+" De momento no tienes que pagar nada. Gracias por querer llevarte las cartas a casa.");clave=crypto.randomUUID();form.reset();destination()}
+  else if(j.state==="pagado"){active={reference:j.reference};settled(j)}
+  else if(j.amount===total&&data.zona==="peninsula"&&validRef(j.reference)&&stripeUrl(j.url)){
+   active={reference:j.reference,clave,started:Date.now()};
+   try{sessionStorage.setItem(storageKey,JSON.stringify(active))}catch{}
+   history.replaceState(null,"","/masterclass/#pedido");
+   location.assign(j.url);return
+  }
+  else throw Error("No hemos podido abrir Stripe. Escríbenos a hola@vuelvelaluz.com.");
+ }catch(ex){el('error').textContent=ex instanceof TypeError?"Comprueba tu conexión y pulsa de nuevo. Si ya pagaste, escríbenos antes de repetir el pedido.":ex.message}
+ form.querySelectorAll("fieldset").forEach(f=>f.disabled=false);submit.disabled=false;if(form.hidden)destination();else submit.textContent=label;
+});
+// La referencia pública sola no permite recuperar una sesión de pago.
+const storageKey="vll-pedido";
+const validRef=ref=>/^VLL-[0-9A-F]{12}$/.test(ref);
+const stripeUrl=url=>typeof url==="string"&&url.startsWith("https://checkout.stripe.com/");
+let active=null,checking=false,finished=false;
+function savedOrder(){
+ try{
+  const s=JSON.parse(sessionStorage.getItem(storageKey));
+  if(!s)return null;
+  const age=Date.now()-s.started;
+  if(validRef(s.reference)&&/^[0-9a-f-]{36}$/.test(s.clave)&&age>=0&&age<86400000)
+   return {reference:s.reference,clave:s.clave,started:s.started};
+  sessionStorage.removeItem(storageKey);
+ }catch{}
+ return null;
+}
+function controls({check=false,resume=false,fresh=false,mail=false}={}){
+ el('seguimiento').hidden=false;
+ el("comprobar").hidden=!check;
+ el("retomar").hidden=!resume;
+ el("otra-compra").hidden=!fresh;
+ el("ayuda-correo").hidden=!mail;
+}
+function settled(j){
+ finished=true;
+ if(j.state==="pagado")confirmed(j);
+ else{
+  const title={caducado:"El enlace de pago ha caducado",desistido:"Ya tengo tu desistimiento",reembolsado:"He registrado tu reembolso"}[j.state];
+  const message=j.state==="caducado"?"Si ves un cargo en tu banco, escríbeme antes de hacer otro pedido.":"No vuelvas a pagar este pedido.";
+  result(title,message+" Tu referencia es "+j.reference+". Si tienes dudas, escríbeme a hola@vuelvelaluz.com.");
+ }
+ controls({fresh:true});
+}
+async function checkOrder(resume=false){
+ if(!active||checking||finished)return;
+ const {reference,clave,session}=active;
+ if(!clave&&!session){
+  result("Has vuelto de Stripe","Tu referencia es "+reference+". No puedo comprobar el pago en esta pestaña. Revisa tu correo antes de volver a pagar.");
+  controls({mail:true});
+  return;
+ }
+ checking=true;
+ el("retomar").hidden=true;
+ el("comprobar").disabled=true;
+ el("aviso-estado").textContent="Consultando el pago…";
+ try{
+  const j=session?await post("/api/estado",{reference,session}):await post("/api/retomar",{reference,clave});
+  if(j.reference!==reference)throw Error();
+  if(["pagado","caducado","desistido","reembolsado"].includes(j.state)){settled(j);return}
+  if(j.state!=="pendiente")throw Error();
+  const open=!session&&stripeUrl(j.url);
+  // Incluso al pulsar «Volver» se comprueba de nuevo el pago original.
+  if(resume&&open){location.assign(j.url);return}
+  result("Tu pago sigue pendiente","Tu pedido de "+j.amount/100+" € tiene la referencia "+reference+". Si ya lo autorizaste en el banco, espera un momento y pulsa «Comprobar mi pago». "+
+   (open?"Si aún no lo has autorizado, puedes volver al mismo pago en Stripe.":"Espera a que te llegue la confirmación antes de volver a pagar."));
+  controls({check:true,resume:open,mail:!open&&!session});
+ }catch{
+  result("Aún no he podido comprobar tu pago","Conserva la referencia "+reference+". Si ya lo autorizaste, no vuelvas a pagar. Comprueba tu conexión e inténtalo de nuevo aquí o escríbeme a hola@vuelvelaluz.com.");
+  controls({check:true});
+ }finally{
+  checking=false;
+  el("comprobar").disabled=false;
+  el("aviso-estado").textContent="";
+ }
+}
+function openOrder(){
+ if(!active)active=savedOrder();
+ if(!active){reset();show();return}
+ if(finished||checking){show();return}
+ result("Comprobando el pago…","Espera un momento antes de cerrar esta página.");
+ checkOrder();
+}
+el("comprobar").onclick=()=>checkOrder();
+el("retomar").onclick=()=>checkOrder(true);
+el("otra-compra").onclick=()=>{
+ if(!finished)return;
+ if(savedOrder()?.reference===active.reference)try{sessionStorage.removeItem(storageKey)}catch{}
+ active=null;finished=false;clave=crypto.randomUUID();last="";
+ form.reset();reset();destination();show();
+};
+addEventListener("pageshow",e=>{
+ if(!e.persisted)return;
+ form.querySelectorAll("fieldset").forEach(f=>f.disabled=false);
+ submit.disabled=false;destination();
+ if(location.hash==="#pedido"||active)openOrder();
+});
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&!el('seguimiento').hidden&&!finished&&location.hash==="#pedido")checkOrder();
+});
+destination();reset();
+const params=new URLSearchParams(location.search);
+const reference=params.get("pedido"),session=params.get("sesion"),back=params.get("volver");
+if(validRef(reference)&&/^cs_live_[0-9A-Za-z_]{8,180}$/.test(session)){
+ active={reference,session};
+}else if(validRef(back)){
+ const saved=savedOrder();
+ active=saved?.reference===back?saved:{reference:back};
+}
+if(active)history.replaceState(null,"","/masterclass/#pedido");
+if(location.hash==="#pedido")openOrder();
+
+// La historia solo se abre por petición expresa. Conservamos la selección de compra.
+const historiaMarta=el('marta');
+function abrirHistoria(desdePedido){
+ historiaMarta.open=true;
+ el('volver-pedido').hidden=!desdePedido;
+ historiaMarta.scrollIntoView({block:"start"});
+ historiaMarta.querySelector("summary").focus({preventScroll:true});
+}
+document.querySelectorAll('a[href="#marta"]').forEach(a=>a.addEventListener("click",()=>{
+ abrirHistoria(!!a.closest('#reserva'));
+}));
+if(location.hash==="#marta")abrirHistoria(false);
+window.addEventListener("hashchange",()=>{
+ if(location.hash==="#marta"&&!historiaMarta.open)abrirHistoria(false);
+});
+el("volver-pedido").addEventListener("click",()=>{
+ historiaMarta.open=false;
+ show();
+});
+
+</script>
 </body>
 </html>
