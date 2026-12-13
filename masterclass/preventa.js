@@ -117,7 +117,7 @@ el("copiar-compra").onclick=async()=>{
   el("copia-aviso").textContent="Ya lo tienes. Pégalo en Safari o Chrome.";
  }catch{el("copia-aviso").textContent="Copia este enlace y ábrelo en Safari o Chrome. "+url}
 };
-for(const id of ['reservar-inicio','abrir'])el(id).addEventListener('click',openOrder);
+for(const id of ['reservar-inicio','comprar-cabecera','abrir'])el(id).addEventListener('click',openOrder);
 // Algunos navegadores rellenan varios campos y solo emiten un evento de cambio.
 function revisarEnvio(e){
  if(e.target===fields.provincia&&fields.provincia.value!==sugerida)sugerida="";
