@@ -6,47 +6,6 @@
   const video = document.querySelector('.video-podcast');
   const inicioVideo = video.querySelector('a');
   const avisoVideo = video.querySelector('small');
-  const apple = document.getElementById('apple-podcasts');
-  const accesoApple = document.querySelector('.en-apple');
-  const copiar = apple.querySelector('button');
-  const rss = apple.querySelector('input');
-  const estadoCopia = apple.querySelector('[role="status"]');
-  // Hasta disponer de una ficha de catálogo, la app admite seguir el canal por URL.
-  const puedeAbrirApp = /Mac|iPhone|iPad|iPod/.test(navigator.platform);
-  if (puedeAbrirApp) {
-    accesoApple.href = apple.querySelector('.abrir-apple').href;
-    accesoApple.querySelector('span').textContent = '↗';
-  }
-
-  function mostrarApple(abierto) {
-    apple.classList.toggle('abierta', abierto);
-    accesoApple.setAttribute('aria-expanded', String(abierto));
-  }
-  accesoApple.addEventListener('click', evento => {
-    if (evento.ctrlKey || evento.metaKey || evento.altKey || evento.shiftKey) return;
-    if (!puedeAbrirApp) evento.preventDefault();
-    const abrir = puedeAbrirApp || !apple.classList.contains('abierta');
-    if (!abrir && location.hash === '#apple-podcasts') history.replaceState(history.state, '', '#podcast');
-    mostrarApple(abrir);
-    if (abrir && !puedeAbrirApp) apple.focus({ preventScroll: true });
-  });
-  copiar.hidden = false;
-  apple.querySelector('.cerrar-apple').addEventListener('click', evento => {
-    evento.preventDefault();
-    if (location.hash === '#apple-podcasts') history.replaceState(history.state, '', '#podcast');
-    mostrarApple(false);
-    accesoApple.focus();
-  });
-  copiar.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(rss.value);
-      estadoCopia.textContent = 'Enlace copiado. Ya puedes pegarlo en Apple Podcasts.';
-    } catch {
-      rss.select();
-      estadoCopia.textContent = 'Selecciona «Copiar» para guardar el enlace.';
-    }
-  });
-
   // Las listas y los controles nativos siguen accesibles si no se ejecuta JavaScript.
   function detenerVideo() {
     video.querySelector('iframe')?.remove();
@@ -216,7 +175,6 @@
   });
   function destino() {
     const elemento = document.getElementById(location.hash.slice(1));
-    mostrarApple(elemento === apple);
     const indice = secciones.findIndex(seccion => seccion.contains(elemento));
     elegir(Math.max(0, indice));
     const detalle = elemento?.closest('details');
