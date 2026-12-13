@@ -77,7 +77,7 @@
     imagen.hidden = false;
     recargarImagen.hidden = true;
     imagen.alt = carta.titulo + ', carta del oráculo Vuelve la Luz';
-    imagen.src = origen + carta.imagen;
+    imagen.src = carta.imagen;
     lectura.querySelector('.cartita-mensaje').replaceChildren(mensajeDeCarta(carta.mensaje));
     lectura.querySelector('.cartita-apoyo').hidden = !apoyo.has(carta.numero);
     espera.hidden = true;
@@ -107,11 +107,13 @@
       if (!respuesta.ok) throw new Error();
       const carta = await respuesta.json();
       if (intento !== solicitud || !dialogo.open) return;
+      // La edición de las ilustraciones puede cambiar independientemente de la portada.
+      const arte = new URL(carta.imagen, origen);
       if (!Number.isInteger(carta.numero) || !carta.titulo?.trim() || !carta.mensaje?.trim()
-        || carta.imagen !== '/images/oraculo/herom/' + String(carta.numero).padStart(2, '0') + '.webp') {
+        || arte.origin !== origen || !arte.pathname.startsWith('/images/oraculo/herom/')) {
         throw new Error();
       }
-      mostrar(carta, fecha);
+      mostrar({ ...carta, imagen: arte.href }, fecha);
     } catch {
       if (intento !== solicitud || !dialogo.open) return;
       estado.textContent = 'No se ha podido abrir tu carta. Comprueba tu conexión e inténtalo de nuevo.';
