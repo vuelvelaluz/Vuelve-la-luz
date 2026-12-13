@@ -1,0 +1,65 @@
+/* La presentación y el acceso rápido muestran la misma maqueta sin recortar. */
+#preventa .presale {
+  grid-template-columns:minmax(0, 1.5fr) minmax(21rem, 1fr);
+  column-gap:clamp(1.75rem,4vw,4rem);
+  row-gap:clamp(1.35rem,2.7vw,2.25rem);
+  padding-block:clamp(2rem,4vw,3.8rem);
+}
+.presentacion-oraculo,.detalle-oraculo {grid-column:1/-1}
+.presentacion-oraculo h2 {margin-bottom:.65rem}
+.presentacion-oraculo p:last-child {max-width:83ch}
+.maqueta {min-width:0;align-self:center}
+.maqueta a,.pedido-inicio .ver-maqueta {cursor:zoom-in}
+.maqueta>a {display:block;background:var(--cream);padding:clamp(.3rem,.65vw,.55rem)}
+.ver-maqueta img {display:block;width:100%;height:auto;object-fit:contain}
+.maqueta figcaption {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem .75rem;
+  padding:.2rem 0 0;font-size:1rem;text-align:left
+}
+.maqueta figcaption a {color:var(--ochre);font:700 .95rem/1.35 var(--sans);padding:.65rem 0}
+#preventa #compra {align-self:center}
+.detalle-oraculo {border-top:1px solid #ffffff47}
+.detalle-oraculo .venta {display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;line-height:1.55}
+.detalle-oraculo .venta p {margin:0}
+.detalle-oraculo .historia-marta {margin-top:.7rem}
+.pedido-inicio .ver-maqueta {display:block;flex:0 0 32%;text-align:center;line-height:1.45;font-size:.95rem}
+.pedido-inicio .ver-maqueta span {display:inline-block;padding-top:.35rem;text-decoration:underline}
+#vista-maqueta {
+  margin:auto;max-width:none;max-height:96vh;max-height:96dvh;
+  width:min(96vw, 1536px, calc((96dvh - 5.2rem) * 1.5));
+  min-width:min(96vw,20rem);padding:0;border:0;background:var(--cream);color:var(--ink)
+}
+#vista-maqueta::backdrop {background:rgb(18 35 36 / .84)}
+#vista-maqueta img {width:100%;height:auto;object-fit:contain}
+.barra-maqueta {display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.45rem .8rem;font-size:1rem;line-height:1.3}
+.barra-maqueta button {background:none;border:0;padding:.6rem;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+html:has(#vista-maqueta[open]) {overflow:hidden}
+@media (max-width:900px) {
+  #preventa .presale {grid-template-columns:1fr;max-width:43rem;row-gap:1.05rem}
+  .detalle-oraculo .venta {grid-template-columns:1fr;gap:.75rem}
+  .maqueta figcaption {font-size:.92rem}
+  .maqueta figcaption a {font-size:.9rem}
+  .presentacion-oraculo p:last-child {font-size:1.03rem;line-height:1.5}
+  #preventa #compra {margin-bottom:.55rem}
+}
+@media (max-width:510px) {
+  .pedido-inicio {flex-direction:column;gap:.55rem}
+  .pedido-inicio .ver-maqueta {width:100%;flex:auto}
+  .pedido-inicio .ver-maqueta img {width:min(100%,21rem);margin-inline:auto}
+  .pedido-inicio .ver-maqueta span {padding-bottom:.25rem}
+  .barra-maqueta {font-size:.92rem}
+}
+.presentacion-oraculo h2 {text-wrap:balance}
+#compra .button + p {margin-top:.65rem}
+#compra .button {margin-top:1.2rem}
+.barra-maqueta strong {margin-right:auto}
+#zoom-maqueta {font-weight:700;color:var(--vll-verde)}
+#detalle-maqueta {overflow:auto;max-height:calc(96vh - 5rem);max-height:calc(96dvh - 5rem);overscroll-behavior:contain}
+#detalle-maqueta:focus-visible {outline:3px solid var(--terracotta);outline-offset:-3px}
+#vista-maqueta.acercada {width:min(96vw, 1536px)}
+#vista-maqueta.acercada img {width:min(240%,1536px);max-width:none}
+@media (max-width:510px) {
+  .barra-maqueta {gap:.4rem;padding:.2rem .55rem}
+  .barra-maqueta button {padding:.45rem}
+  #compra .button {width:100%;text-align:center}
+}
