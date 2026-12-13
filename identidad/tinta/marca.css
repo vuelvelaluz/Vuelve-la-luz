@@ -36,3 +36,6 @@ footer.pie .container .logo img.logo-img {
   .portada .cabecera .nav .explorar span { display: none; }
   .portada .cabecera .nav .explorar { text-wrap: balance; }
 }
+
+/* Fondo opaco para que el texto al desplazarse no atraviese la flor. */
+body header.cabecera { background-color: #fbf7f0; }
