@@ -14,12 +14,12 @@
   <meta property="og:image:alt" content="El oráculo Vuelve la Luz y las cartas de El Sol y La Luna">
   <meta property="og:url" content="https://vuelvelaluz.com/masterclass/">
   <title>Las cartas como compañeras de viaje · Vuelve la Luz</title>
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=36">
   <link rel="stylesheet" href="identidad/identidad.css">
   <link rel="stylesheet" href="/masterclass/legal.css?v=30">
   <link rel="stylesheet" href="/masterclass/maqueta.css?v=30">
   <script defer src="/masterclass/maqueta.js?v=30"></script>
-  <script defer src="/masterclass/preventa.js?v=35"></script>
+  <script defer src="/masterclass/preventa.js?v=36"></script>
 </head>
 <body>
   <header class="wrap top">
@@ -122,7 +122,7 @@
           <h3>Tu baraja en preventa</h3>
           <p><strong>22 € por baraja</strong>, con impuestos y envío a España peninsular incluidos. Con tu compra me ayudas a imprimir la primera tirada.</p>
           <a class="button" id="abrir" href="#pedido">Quiero mi baraja</a>
-          <p>Entrega del 1 de febrero al 31 de marzo de 2027. Pago único con tarjeta en Stripe. Para otros destinos te preparo un presupuesto antes de pagar.</p>
+          <p>Entrega del 1 de febrero al 31 de marzo de 2027. Pago único en Stripe con tarjeta o, en dispositivos compatibles, con Apple Pay o Google Pay. Para otros destinos te preparo un presupuesto antes de pagar.</p>
           <p class="order-note">Devolución gratuita durante 14 días desde la entrega. <a href="/masterclass/assets/garantia-ue-es.png" target="_blank" rel="noopener" aria-label="Garantía legal de 3 años, ver aviso oficial de la Unión Europea">Garantía legal de 3 años</a>.</p>
           <p class="order-note"><a href="/masterclass/condiciones.html">Condiciones de compra</a> · <a href="/masterclass/desistir.html">Desistir del contrato aquí</a></p>
         </div>
@@ -152,7 +152,7 @@
             <button type="button" class="accion-pago" id="copiar-compra">Copiar enlace de compra</button>
             <span id="copia-aviso" role="status"></span>
           </aside>
-          <form id="reserva" method="post" action="https://masterclass-vuelve-la-luz.asalamamonsalve.chatgpt.site/api/pedidos">
+          <form id="reserva" autocomplete="on" method="post" action="https://masterclass-vuelve-la-luz.asalamamonsalve.chatgpt.site/api/pedidos">
             <div class="pedido-inicio">
               <a class="ver-maqueta" href="/masterclass/assets/oraculo-vuelve-la-luz-maqueta.jpg" target="_blank" rel="noopener" aria-label="Ampliar la maqueta del oráculo en mi pedido">
                 <img src="/masterclass/assets/oraculo-vuelve-la-luz-maqueta.jpg" width="1536" height="1024" alt="Maqueta del oráculo Vuelve la Luz con la caja, el librito, las cartas El Sol y La Luna y los reversos con la flor de la vida." loading="lazy" decoding="async">
@@ -195,31 +195,38 @@
               <label><input type="radio" name="zona" value="otros"> Otro destino</label>
             </fieldset>
             <p id="aviso" role="status" class="resumen"></p>
-            <div class="datos">
-              <label class="ancho">Nombre y apellidos<input name="nombre" autocomplete="name" required minlength="2" maxlength="100"></label>
-              <label>Correo electrónico<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-              <label>Teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" maxlength="24"></label>
-              <label class="ancho" id="dir">Calle, número, piso y puerta<input name="direccion" autocomplete="street-address" maxlength="180" required></label>
-              <label id="pais" hidden>País<input name="pais" autocomplete="country-name" maxlength="80"></label>
-              <label>Localidad<input name="localidad" autocomplete="address-level2" required maxlength="120"></label>
-              <label>Código postal<span id="opcional" hidden> (si existe)</span><input name="cp" autocomplete="postal-code" maxlength="14" required></label>
-              <label id="prov">Provincia<input name="provincia" autocomplete="address-level1" maxlength="120" required></label>
-            </div>
+            <fieldset class="envio-rapido">
+              <legend id="etiqueta-envio">¿Dónde te envío la baraja?</legend>
+              <p class="order-note" id="ayuda-autorrelleno">Si tienes tus datos guardados, toca «Nombre y apellidos» y elige la sugerencia de tu navegador. Revisa la dirección antes de pagar.</p>
+              <div class="datos">
+                <label class="ancho" for="nombre">Nombre y apellidos<input id="nombre" name="nombre" autocomplete="shipping name" autocapitalize="words" enterkeyhint="next" required minlength="2" maxlength="100"></label>
+                <label for="email">Correo electrónico<input id="email" name="email" type="email" autocomplete="shipping email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required maxlength="254"></label>
+                <label for="telefono">Teléfono (opcional)<input id="telefono" name="telefono" type="tel" autocomplete="shipping tel" enterkeyhint="next" maxlength="24"></label>
+                <label class="ancho" id="dir" for="direccion">Calle, número, piso y puerta<input id="direccion" name="direccion" autocomplete="shipping street-address" autocapitalize="words" enterkeyhint="next" maxlength="180" required></label>
+                <label id="pais" hidden for="pais-envio">País<input id="pais-envio" name="pais" autocomplete="shipping country-name" autocapitalize="words" enterkeyhint="next" maxlength="80"></label>
+                <label for="cp">Código postal<span id="opcional" hidden> (si existe)</span><input id="cp" name="cp" autocomplete="shipping postal-code" inputmode="numeric" enterkeyhint="next" maxlength="5" required aria-describedby="ayuda-cp"></label>
+                <label for="localidad">Localidad<input id="localidad" name="localidad" autocomplete="shipping address-level2" autocapitalize="words" enterkeyhint="next" required maxlength="120"></label>
+                <label id="prov" class="ancho" for="provincia">Provincia<input id="provincia" name="provincia" autocomplete="shipping address-level1" autocapitalize="words" enterkeyhint="done" maxlength="120" required></label>
+              </div>
+              <p id="ayuda-cp" role="status" class="order-note"></p>
+              <button type="button" class="accion-pago" id="presupuesto-cp" hidden>Cambiar a «Otro destino»</button>
+            </fieldset>
             <label hidden>Web<input name="web" tabindex="-1" autocomplete="off"></label>
             <p class="order-note">Alejandra Salama Monsalve gestiona tu consulta o pedido, pago, envío y devoluciones para atender tu solicitud y cumplir el contrato y sus obligaciones legales. Intervienen proveedores de alojamiento, correo, transporte y pago. Puedes ejercer tus derechos en <a href="mailto:hola@vuelvelaluz.com">hola@vuelvelaluz.com</a>.</p>
-            <label class="politica"><input type="checkbox" name="privacidad" required><span>He leído la <a href="/masterclass/privacidad.html" target="_blank" rel="noopener">información de privacidad y mis derechos</a>.</span></label>
-            <label class="politica"><input type="checkbox" name="cartas"><span>Envíame el enlace para suscribirme a tus emails (opcional).</span></label>
+            <label class="politica"><input type="checkbox" autocomplete="off" name="privacidad" required><span>He leído la <a href="/masterclass/privacidad.html" target="_blank" rel="noopener">información de privacidad y mis derechos</a>.</span></label>
+            <label class="politica"><input type="checkbox" autocomplete="off" name="cartas"><span>Envíame el enlace para suscribirme a tus emails (opcional).</span></label>
             <div id="acuerdo">
-              <label class="politica"><input type="checkbox" name="condiciones" required><span>He leído y acepto las <a href="/masterclass/condiciones.html" target="_blank" rel="noopener">condiciones de compra y devolución</a>. <a href="/masterclass/condiciones-2026-12-13-b.txt" download>Guardar una copia</a>.</span></label>
-              <label class="politica"><input type="checkbox" name="entrega" required><span>Acepto el plazo de preventa del 1 de febrero al 31 de marzo de 2027, que puede superar 30 días.</span></label>
+              <label class="politica"><input type="checkbox" autocomplete="off" name="condiciones" required><span>He leído y acepto las <a href="/masterclass/condiciones.html" target="_blank" rel="noopener">condiciones de compra y devolución</a>. <a href="/masterclass/condiciones-2026-12-13-b.txt" download>Guardar una copia</a>.</span></label>
+              <label class="politica"><input type="checkbox" autocomplete="off" name="entrega" required><span>Acepto el plazo de preventa del 1 de febrero al 31 de marzo de 2027, que puede superar 30 días.</span></label>
             </div>
             <div class="resumen" id="revision"><strong id="total"></strong><p id="articulo"></p><p id="destino"></p><p id="pasarela"></p></div>
+            <p class="opciones-pago" id="opciones-pago">En Stripe puedes pagar con <strong>tarjeta</strong>. Si tu dispositivo lo permite, también verás <strong>Apple Pay</strong> o <strong>Google Pay</strong>.</p>
             <div class="ayuda-pago" id="ayuda-banco">
               <strong>¿Tu banco te pide confirmar?</strong>
               <p>Deja Stripe abierto. Autoriza el pago en la app de tu banco y vuelve a la misma pestaña para terminar. Si ya lo has autorizado, espera la confirmación antes de volver a pagar.</p>
             </div>
             <button type="submit" class="button" id="comprar">Continuar al pago de 22 €</button>
-            <p class="order-note" id="link-tarjeta">Si Stripe te pide un código de Link, puedes elegir «Pagar sin Link» para usar tu tarjeta.</p>
+            <p class="order-note" id="link-tarjeta">Si ya usas Link, puedes utilizar tus datos guardados. Si prefieres introducir la tarjeta, elige «Pagar sin Link».</p>
             <p role="alert" id="error"></p>
           </form>
           <div role="status" id="resultado" hidden></div>

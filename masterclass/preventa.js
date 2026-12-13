@@ -12,16 +12,57 @@ function selection(){
 }
 function summary(){
  const {n,g,total,valid}=selection(),other=fields.zona.value==="otros";
+ const fuera=!other&&!!provinciaPostal(fields.cp.value)?.presupuesto;
+ submit.hidden=fuera;
+ el("opciones-pago").hidden=el("link-tarjeta").hidden=el("ayuda-banco").hidden=other||fuera;
+ el("pasarela").textContent=fuera?"Elige «Otro destino» junto al código postal para pedir presupuesto.":other?"Solicitud sin compromiso.":"Revisa tus datos arriba. Al pulsar «Pagar» en Stripe confirmas la compra con obligación de pago.";
+ el("etiqueta-envio").textContent=other?"Datos para tu presupuesto":"¿Dónde te envío "+(n>1?"las barajas":"la baraja")+"?";
  for(const button of form.querySelectorAll("[data-paso]")){
   const f=fields[button.dataset.campo];
   button.disabled=button.dataset.paso==="-1"&&f.valueAsNumber<=Number(f.min);
  }
- el("aviso").textContent=valid?(n+" × 22 €"+(g?" + "+g+" × 11 € para Marta":"")+" = "+total+" €"+(other?" más envío por calcular":" · Envío incluido")):"Revisa las cantidades. Para un pedido de gran volumen, escríbeme.";
- el("total").textContent=!valid?"Revisa las cantidades":other?"Presupuesto · 0 € ahora":"Total a pagar · "+total+" €";
+ el("aviso").textContent=valid?(n+" × 22 €"+(g?" + "+g+" × 11 € para Marta":"")+" = "+total+" €"+(other||fuera?" más envío por calcular":" · Envío incluido")):"Revisa las cantidades. Para un pedido de gran volumen, escríbeme.";
+ el("total").textContent=!valid?"Revisa las cantidades":other||fuera?"Presupuesto · 0 € ahora":"Total a pagar · "+total+" €";
  const article=(n===1?"1 baraja":n+" barajas")+" × 22 €"+(g?" + "+g+(g===1?" aportación":" aportaciones")+" × 11 €":"")+".";
- el("articulo").textContent=valid?article+(g?" Vuelve la Luz aportará "+g*11+" € a Marta.":"")+(other?" Subtotal de "+total+" €. Te escribiré con el coste de envío y la entrega.":" Impuestos y envío peninsular incluidos. Entrega del 1 de febrero al 31 de marzo de 2027."):"";
+ el("articulo").textContent=valid?article+(g?" Vuelve la Luz aportará "+g*11+" € a Marta.":"")+(other||fuera?" Subtotal de "+total+" €. Te escribiré con el coste de envío y la entrega.":" Impuestos y envío peninsular incluidos. Entrega del 1 de febrero al 31 de marzo de 2027."):"";
  submit.textContent=other?"Pedir presupuesto sin pagar":valid?"Continuar al pago de "+total+" €":"Revisar cantidades";
 }
+// El código postal identifica la provincia, pero no siempre una localidad única.
+// La identificación se hace en esta página, sin enviar la dirección a un buscador.
+const provincias=["","Álava","Albacete","Alicante","Almería","Ávila","Badajoz","Illes Balears","Barcelona","Burgos",
+ "Cáceres","Cádiz","Castellón","Ciudad Real","Córdoba","A Coruña","Cuenca","Girona","Granada","Guadalajara",
+ "Gipuzkoa","Huelva","Huesca","Jaén","León","Lleida","La Rioja","Lugo","Madrid","Málaga",
+ "Murcia","Navarra","Ourense","Asturias","Palencia","Las Palmas","Pontevedra","Salamanca","Santa Cruz de Tenerife","Cantabria",
+ "Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Bizkaia","Zamora","Zaragoza","Ceuta","Melilla"];
+function provinciaPostal(cp){
+ if(!/^\d{5}$/.test(cp))return null;
+ const n=Number(cp.slice(0,2));
+ return provincias[n]?{nombre:provincias[n],presupuesto:[7,35,38,51,52].includes(n)}:null;
+}
+let sugerida="";
+function completarProvincia(){
+ const campo=fields.provincia,cp=fields.cp,otro=fields.zona.value==="otros";
+ const zona=otro?null:provinciaPostal(cp.value.trim());
+ const necesita=!!zona?.presupuesto;
+ const aviso=necesita?"Para "+zona.nombre+" te preparo primero un presupuesto sin cobrarte nada. Elige «Otro destino».":"";
+ const error=aviso||(!otro&&cp.value.length===5&&!zona?"Comprueba el código postal de cinco cifras.":"");
+ cp.setCustomValidity(error);
+ el("presupuesto-cp").hidden=!necesita;
+ if(campo.value!==sugerida)sugerida="";
+ if(!otro&&(!campo.value||sugerida)){
+  sugerida=zona&&!necesita?zona.nombre:"";
+  campo.value=sugerida;
+ }
+ const texto=error||(sugerida&&!otro?"He completado la provincia con tu código postal. Puedes cambiarla.":"");
+ if(el("ayuda-cp").textContent!==texto)el("ayuda-cp").textContent=texto;
+}
+el("presupuesto-cp").onclick=()=>{
+ if(!provinciaPostal(fields.cp.value)?.presupuesto)return;
+ fields.zona.value="otros";
+ if(!fields.pais.value)fields.pais.value="España";
+ destination();
+ fields.pais.focus();
+};
 function destination(){
  const other=fields.zona.value==="otros";
  for(const [id,name,hide] of [['dir','direccion',other],['prov','provincia',other],['pais','pais',!other]]){
@@ -30,13 +71,15 @@ function destination(){
  fields.cp.required=!other;
  fields.cp.inputMode=other?"text":"numeric";
  fields.cp.maxLength=other?14:5;
+ if(other)fields.cp.removeAttribute("pattern");else fields.cp.pattern="[0-9]{5}";
+ el("ayuda-autorrelleno").hidden=other;
+ completarProvincia();
  el('opcional').hidden=!other;
- el('acuerdo').hidden=el('link-tarjeta').hidden=el('ayuda-banco').hidden=other;
+ el('acuerdo').hidden=other;
  for(const f of [fields.condiciones,fields.entrega]){
    f.required=!other;f.disabled=other;if(other)f.checked=false;
  }
  summary();
- el('pasarela').textContent=other?"Solicitud sin compromiso.":"Revisa tus datos arriba. Al pulsar «Pagar» en Stripe confirmas la compra con obligación de pago.";
  el('error').textContent='';
  address();
 }
@@ -75,7 +118,17 @@ el("copiar-compra").onclick=async()=>{
  }catch{el("copia-aviso").textContent="Copia este enlace y ábrelo en Safari o Chrome. "+url}
 };
 for(const id of ['reservar-inicio','abrir'])el(id).addEventListener('click',openOrder);
-form.addEventListener("input",e=>{address();if(e.target.closest(".cantidades")){summary();el("error").textContent="";}});
+// Algunos navegadores rellenan varios campos y solo emiten un evento de cambio.
+function revisarEnvio(e){
+ if(e.target===fields.provincia&&fields.provincia.value!==sugerida)sugerida="";
+ if(e.target!==fields.provincia)completarProvincia();
+ else if(!sugerida)el("ayuda-cp").textContent=fields.cp.validationMessage;
+ if(submit.hidden===el("presupuesto-cp").hidden)summary();
+ address();
+}
+form.addEventListener("change",revisarEnvio);
+form.addEventListener("focusout",e=>{if(e.target.closest(".datos"))revisarEnvio(e)});
+form.addEventListener("input",e=>{revisarEnvio(e);if(e.target.closest(".cantidades")){summary();el("error").textContent="";}});
 form.querySelectorAll("[data-paso]").forEach(b=>b.onclick=()=>{
  const f=fields[b.dataset.campo],step=Number(b.dataset.paso);
  f.value=String(Math.max(Number(f.min),(Number.isSafeInteger(f.valueAsNumber)?f.valueAsNumber:Number(f.min))+step));
@@ -83,7 +136,7 @@ form.querySelectorAll("[data-paso]").forEach(b=>b.onclick=()=>{
 });
 form.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",destination));
 form.addEventListener('submit',async e=>{
- e.preventDefault();if(submit.disabled||form.hidden)return;
+ e.preventDefault();if(submit.disabled||submit.hidden||form.hidden)return;
  if(active||savedOrder()){openOrder();return}
  const data=Object.fromEntries(new FormData(form));data.privacidad=fields.privacidad.checked;
  const {n,g,total:euros,valid}=selection();

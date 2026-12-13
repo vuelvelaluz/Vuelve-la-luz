@@ -188,3 +188,11 @@ input[type=radio],input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:v
 .regalo-marta em{font-family:var(--serif);font-weight:500}
 .regalo-marta .enlace-historia{display:inline-block;margin:.6rem 0 0;padding:.25rem 0;color:var(--vll-verde);font-size:1rem}
 @media(max-width:480px){.regalo-marta{font-size:1rem}.regalo-marta+.cantidad{flex-wrap:wrap}.regalo-marta+.cantidad label{flex:1;min-width:8rem}.regalo-marta+.cantidad .contador{margin-left:auto}}
+
+.envio-rapido legend{font:600 1.38rem/1.26 var(--serif);margin-bottom:.55rem}
+.envio-rapido .order-note,.opciones-pago{line-height:1.45;font-size:1rem}
+.envio-rapido .datos{margin-top:1rem;margin-bottom:.6rem}
+#ayuda-cp:empty{display:none}
+.envio-rapido .datos input:focus{outline:2px solid var(--vll-verde);outline-offset:2px}
+.opciones-pago{margin:1rem 0 .45rem}
+.opciones-pago strong{white-space:nowrap}
