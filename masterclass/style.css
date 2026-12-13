@@ -196,3 +196,22 @@ input[type=radio],input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:v
 .envio-rapido .datos input:focus{outline:2px solid var(--vll-verde);outline-offset:2px}
 .opciones-pago{margin:1rem 0 .45rem}
 .opciones-pago strong{white-space:nowrap}
+
+/* Identidad de Vuelve la Luz */
+.top {padding-block:6px;align-items:center}
+.top img.marca-tinta {width:clamp(166px,22vw,205px);height:auto;flex:none}
+.top>a:first-child {flex-shrink:0}
+@media (max-width:680px) {
+  .top {gap:8px;justify-content:space-between}
+  .top img.marca-tinta {width:clamp(125px,39vw,158px)}
+  .top nav {margin-left:auto;justify-content:flex-end;column-gap:12px}
+  .top nav a {white-space:nowrap}
+  .top>a:nth-child(2) {flex:1;justify-content:flex-end;text-align:right}
+}
+@media (max-width:370px) {
+  .top.wrap {width:calc(100% - 24px)}
+}
+@media(max-width:600px){
+  header.wrap.top {flex-wrap:nowrap}
+  .top nav {min-width:0;flex:1}
+}

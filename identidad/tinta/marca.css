@@ -1,0 +1,38 @@
+/* Vuelve la Luz · Tinta. El símbolo y el nombre se escalan juntos. */
+html { scroll-padding-top: 116px; }
+.cabecera .nav { min-height: 110px; gap: 18px; padding-block: 5px; }
+.cabecera .nav .logo { display: flex; flex: none; align-items: center; }
+.cabecera .nav .logo img.logo-img { width: 205px; height: auto; max-width: none; display: block; }
+footer.pie .container .logo img.logo-img {
+  width: 318px; height: auto; max-width: 100%; mix-blend-mode: normal; border-radius: 0;
+}
+@media (min-width: 781px) and (max-width: 1060px) {
+  .cabecera .nav { min-height: 98px; gap: 12px; }
+  .cabecera .nav .logo img.logo-img { width: clamp(146px, 18.5vw, 194px); }
+  .cabecera .nav .nav-enlaces { gap: clamp(9px, 1.4vw, 16px); }
+  .cabecera .nav .nav-enlaces a { font-size: clamp(.74rem, 1.36vw, .78rem); letter-spacing: .028em; }
+  .cabecera .nav .nav-enlaces a[href*="contacto"] { padding-inline: 10px; }
+  .portada .cabecera .nav .nav-enlaces a { font-size: clamp(.86rem, 1.7vw, .98rem); letter-spacing: 0; }
+}
+@media (max-width: 780px) {
+  html { scroll-padding-top: 94px; }
+  .cabecera .nav { min-height: 90px; gap: 8px; }
+  .cabecera .nav .logo img.logo-img { width: 162px; }
+  .portada { padding-top: 85px; }
+  .portada .cabecera .nav { min-height: 84px; padding-block: 3px; }
+  .portada .cabecera .nav .logo img.logo-img { width: clamp(125px, 39vw, 158px); }
+  .portada .cabecera .nav .explorar { font-size: .9rem; line-height: 1.15; text-align:center; }
+  .portada .cabecera .nav .explorar span { margin-left: 1px; }
+  .portada .cabecera .nav .reserva-movil { padding-inline: 10px; min-height: 44px; display: grid; place-items: center; }
+  .portada .nav-enlaces { max-height: calc(100dvh - 85px); }
+  footer.pie .container .logo img.logo-img { width: min(282px, 82vw); }
+}
+@media (max-width: 399px) {
+  .portada .cabecera .nav { width: calc(100% - 24px); gap: 5px; }
+  .portada .cabecera .nav .explorar { font-size: .875rem; padding-inline: 1px; }
+  .portada .cabecera .nav .reserva-movil { padding-inline: 9px; }
+}
+@media (max-width: 360px) {
+  .portada .cabecera .nav .explorar span { display: none; }
+  .portada .cabecera .nav .explorar { text-wrap: balance; }
+}

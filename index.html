@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <link rel="icon" href="/favicon.ico?v=20261016" sizes="any">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=20261016">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261016">
+  <link rel="icon" href="/favicon.ico?v=tinta" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=tinta">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=tinta">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,13 +47,14 @@
       if (url.search !== original) history.replaceState(history.state, '', url.href);
     }
   </script>
+  <link rel="stylesheet" href="identidad/tinta/marca.css">
 </head>
 <body class="portada">
   <a class="skip-link" href="#por-donde">Saltar a las opciones</a>
   <header class="cabecera">
     <nav class="nav" aria-label="Principal">
       <a href="/" class="logo" aria-label="Vuelve la Luz, inicio" aria-current="page">
-        <img src="images/logo-sin-fondo.svg" alt="" class="logo-img" width="160" height="160">
+        <img src="identidad/tinta/cabecera.svg" alt="" class="logo-img" width="820" height="400">
       </a>
       <a class="explorar" href="#por-donde">Ver más opciones <span aria-hidden="true">↓</span></a>
       <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
@@ -175,7 +176,7 @@
 
   <footer class="pie">
     <div class="container">
-      <div class="logo"><img src="images/logo-320.webp" alt="Vuelve la Luz" class="logo-img" width="320" height="320" decoding="async"></div>
+      <div class="logo"><img src="identidad/tinta/pie.svg" alt="Vuelve la Luz" class="logo-img" width="1480" height="400" decoding="async"></div>
       <ul class="pie-enlaces">
         <li><a href="sobre-mi.html">Quién soy</a></li>
         <li><a href="recursos.html">Pódcast y meditaciones</a></li>
@@ -248,12 +249,12 @@
       const reserva = document.querySelector('.reservar');
       const opciones = enlace.cloneNode(true);
       const observador = new IntersectionObserver(([seccion]) => {
-        const debajo = seccion.boundingClientRect.bottom <= (seccion.rootBounds?.top ?? 65);
+        const debajo = seccion.boundingClientRect.bottom <= (seccion.rootBounds?.top ?? 85);
         enlace.classList.toggle('reserva-movil', debajo);
         enlace.href = debajo ? reserva.href : opciones.href;
         if (debajo) enlace.textContent = 'Reservar mi baraja';
         else enlace.replaceChildren(...opciones.cloneNode(true).childNodes);
-      }, { rootMargin: '-65px 0px 0px' });
+      }, { rootMargin: '-85px 0px 0px' });
       observador.observe(document.querySelector('.bienvenida'));
     }
   </script>
