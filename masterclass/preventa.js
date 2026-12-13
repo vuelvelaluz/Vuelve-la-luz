@@ -14,7 +14,7 @@ function summary(){
  const {n,g,total,valid}=selection(),other=fields.zona.value==="otros";
  const fuera=!other&&!!provinciaPostal(fields.cp.value)?.presupuesto;
  submit.hidden=fuera;
- el("opciones-pago").hidden=el("link-tarjeta").hidden=el("ayuda-banco").hidden=other||fuera;
+ el("opciones-pago").hidden=el("ayuda-banco").hidden=other||fuera;
  el("pasarela").textContent=fuera?"Elige «Otro destino» junto al código postal para pedir presupuesto.":other?"Solicitud sin compromiso.":"Revisa tus datos arriba. Al pulsar «Pagar» en Stripe confirmas la compra con obligación de pago.";
  el("etiqueta-envio").textContent=other?"Datos para tu presupuesto":"¿Dónde te envío "+(n>1?"las barajas":"la baraja")+"?";
  for(const button of form.querySelectorAll("[data-paso]")){
