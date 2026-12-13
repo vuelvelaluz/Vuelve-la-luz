@@ -54,7 +54,7 @@
     return b;
   }
 
-  for (const audio of audios) {
+  function prepararReproductor(audio) {
     const pista = audio.closest('.pista');
     const nombre = pista.querySelector('h3').textContent;
     const aviso = document.createElement('p');
@@ -186,4 +186,110 @@
   }
   window.addEventListener('hashchange', destino);
   destino();
+
+  // Las fichas editadas a mano conservan el texto, el vídeo y las copias de audio.
+  audios.forEach(prepararReproductor);
+
+  function crearPista(ep) {
+    const pista = document.createElement('article');
+    pista.className = 'pista';
+    pista.id = 'episodio-' + encodeURIComponent(ep.id);
+    pista.dataset.guid = ep.id;
+    pista.setAttribute('aria-labelledby', pista.id + '-titulo');
+    const texto = document.createElement('div');
+    texto.className = 'texto-pista';
+    const titulo = document.createElement('h3');
+    titulo.id = pista.id + '-titulo';
+    titulo.textContent = ep.titulo;
+    texto.append(titulo);
+    if (ep.resumen) {
+      const resumen = document.createElement('p');
+      resumen.textContent = ep.resumen;
+      texto.append(resumen);
+    }
+
+    const ficha = document.createElement('div');
+    ficha.className = 'ficha-pista';
+    if (ep.duracion) {
+      const duracion = document.createElement('time');
+      duracion.dateTime = 'PT' + ep.duracion + 'S';
+      duracion.textContent = reloj(ep.duracion);
+      ficha.append(duracion);
+    }
+    for (const [nombre, url] of [['Spotify', ep.spotify], ['Apple Podcasts', ep.apple]]) {
+      if (!url) continue;
+      const enlace = document.createElement('a');
+      enlace.href = url;
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      enlace.setAttribute('aria-label', 'Escuchar ' + ep.titulo + ' en ' + nombre);
+      enlace.textContent = nombre.split(' ')[0] + ' ↗';
+      ficha.append(enlace);
+    }
+    const audio = document.createElement('audio');
+    audio.preload = 'none';
+    audio.controls = true;
+    audio.setAttribute('aria-label', 'Escuchar ' + ep.titulo);
+    const fuente = document.createElement('source');
+    fuente.src = ep.audio;
+    audio.append(fuente);
+    pista.append(texto, ficha, audio);
+    audios.push(audio);
+    prepararReproductor(audio);
+    return pista;
+  }
+
+  function incorporar(nuevos) {
+    const conocidos = new Set([...document.querySelectorAll('.episodios [data-guid]')].map(p => p.dataset.guid));
+    const fuentes = new Set(audios.map(a => a.querySelector('source').src));
+    const meta = document.querySelector('script[type="application/ld+json"]');
+    const serie = JSON.parse(meta.textContent);
+    const datos = [];
+    // Se insertan de una vez por sección para respetar el orden del RSS.
+    for (const [i, panel] of secciones.entries()) {
+      const grupo = document.createDocumentFragment();
+      for (const ep of nuevos) {
+        if (ep.seccion !== panel.id || conocidos.has(ep.id) || fuentes.has(ep.audio)) continue;
+        conocidos.add(ep.id);
+        fuentes.add(ep.audio);
+        const pista = crearPista(ep);
+        grupo.append(pista);
+        const duracion = pista.querySelector('time')?.dateTime;
+        datos.push({
+          '@type': 'PodcastEpisode', name: ep.titulo, description: ep.resumen,
+          url: serie.url + '#' + pista.id, datePublished: new Date(ep.fecha).toISOString(),
+          partOfSeries: { '@id': serie['@id'] }, sameAs: [ep.spotify, ep.apple].filter(Boolean),
+          timeRequired: duracion,
+          associatedMedia: { '@type': 'AudioObject', contentUrl: ep.audio, duration: duracion }
+        });
+      }
+      if (!grupo.childElementCount) continue;
+      panel.querySelector('h2').after(grupo);
+      const n = panel.querySelectorAll('article').length;
+      enlaces[i].querySelector('small').textContent = n + (n === 1 ? ' episodio' : ' episodios');
+    }
+    if (!datos.length) return;
+    serie.episode.unshift(...datos);
+    meta.textContent = JSON.stringify(serie);
+    if (location.hash.startsWith('#episodio-')) destino();
+  }
+
+  async function sincronizar() {
+    try {
+      const [{ leerCanal }, respuesta] = await Promise.all([
+        import('./canal-podcast.js?v=20261213'),
+        fetch('https://vuelve-la-luz-beta.vercel.app/api/podcast', {
+          credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000)
+        })
+      ]);
+      if (!respuesta.ok) throw new Error('Canal no disponible');
+      const episodios = leerCanal(await respuesta.json());
+      if (!episodios.length) throw new Error('Canal vacío');
+      incorporar(episodios);
+    } catch {
+      // La selección original sigue disponible si falla el canal o la conexión.
+      document.getElementById('aviso-canal').hidden = false;
+    }
+  }
+  sincronizar();
 })();

@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/portada.css?v=cartita-20261213">
   <link rel="stylesheet" href="css/podcast.css?v=apple-20261213">
   <script src="js/analytics.js?v=2" defer></script>
-  <script src="js/podcast.js?v=apple-20261213" defer></script>
+  <script src="js/podcast.js?v=canal-20261213" defer></script>
   <link rel="stylesheet" href="identidad/tinta/marca.css">
 </head>
 <body class="portada escucha" id="podcast">
@@ -70,6 +70,8 @@
       </div>
     </section>
 
+    <p hidden id="aviso-canal" role="status">No hemos podido comprobar si hay nuevos episodios. Puedes escuchar los que aparecen aquí o abrir el programa en <a href="https://open.spotify.com/show/0ACIaTGMEiwe9MyrIYH69s" target="_blank" rel="noopener noreferrer">Spotify</a>.</p>
+
     <nav class="eleccion" aria-label="Tipos de episodio">
       <a href="#meditaciones" id="elegir-meditaciones">
         <span class="vll-motivo" data-motivo="sol" aria-hidden="true"></span>
@@ -83,7 +85,7 @@
 
     <section id="meditaciones" class="episodios" aria-labelledby="elegir-meditaciones">
       <h2>Meditaciones</h2>
-        <article class="pista" id="volver-a-ti" aria-labelledby="volver-a-ti-titulo">
+        <article class="pista" id="volver-a-ti" data-guid="c33eddfc-ef12-49e8-bc01-cdf1d5ada0e3" aria-labelledby="volver-a-ti-titulo">
           <div class="texto-pista">
             <h3 id="volver-a-ti-titulo">Volver a ti</h3>
             <p>Una pausa de cinco minutos para escucharte cuando hay demasiado ruido fuera.</p>
@@ -99,7 +101,7 @@
             <a href="audios/volver-a-ti.mp3">Escuchar Volver a ti</a>
           </audio>
         </article>
-        <article class="pista" id="descubrir-donde-te-has-ido" aria-labelledby="descubrir-donde-te-has-ido-titulo">
+        <article class="pista" id="descubrir-donde-te-has-ido" data-guid="de1fd233-2330-47c8-b8d6-bd543e36c687" aria-labelledby="descubrir-donde-te-has-ido-titulo">
           <div class="texto-pista">
             <h3 id="descubrir-donde-te-has-ido-titulo">Descubrir dónde te has ido</h3>
             <p>¿Has terminado de leer una página sin enterarte de nada? Prueba a volver al presente.</p>
@@ -115,7 +117,7 @@
             <a href="https://vuelve-la-luz-beta.vercel.app/audio/dia-08.m4a">Escuchar Descubrir dónde te has ido</a>
           </audio>
         </article>
-        <article class="pista" id="llegar" aria-labelledby="llegar-titulo">
+        <article class="pista" id="llegar" data-guid="0d22c3d4-7191-4824-a0e2-3395071a74d1" aria-labelledby="llegar-titulo">
           <div class="texto-pista">
             <h3 id="llegar-titulo">Llegar</h3>
             <p>¿Cuántas veces has dicho «bien» hoy sin pararte a pensarlo? Date un momento para responder.</p>
@@ -131,7 +133,7 @@
             <a href="https://vuelve-la-luz-beta.vercel.app/audio/dia-01.mp3">Escuchar Llegar</a>
           </audio>
         </article>
-        <article class="pista" id="ensonacion" aria-labelledby="ensonacion-titulo">
+        <article class="pista" id="ensonacion" data-guid="4c67db06-01a6-4f3f-9a9b-dff37198d1ab" aria-labelledby="ensonacion-titulo">
           <div class="texto-pista">
             <h3 id="ensonacion-titulo">Ensoñación · La vida que quiero crear</h3>
             <p>Imagina un día cualquiera de la vida que deseas. ¿Dónde estás? ¿Quién te acompaña?</p>
@@ -147,7 +149,7 @@
             <a href="https://vuelve-la-luz-beta.vercel.app/audio/dia-12-ensonacion.m4a">Escuchar Ensoñación · La vida que quiero crear</a>
           </audio>
         </article>
-        <article class="pista" id="hacer-espacio" aria-labelledby="hacer-espacio-titulo">
+        <article class="pista" id="hacer-espacio" data-guid="76d4539b-78cf-4312-b93b-596ac3eb4669" aria-labelledby="hacer-espacio-titulo">
           <div class="texto-pista">
             <h3 id="hacer-espacio-titulo">Hacer espacio a lo que siento</h3>
             <p>A veces notas un nudo en la garganta antes de saber qué te pasa. Empieza por ahí.</p>
@@ -163,7 +165,7 @@
             <a href="https://vuelve-la-luz-beta.vercel.app/audio/dia-07-final.mp3">Escuchar Hacer espacio a lo que siento</a>
           </audio>
         </article>
-        <article class="pista" id="conecta-con-tus-raices" aria-labelledby="conecta-raices-titulo">
+        <article class="pista" id="conecta-con-tus-raices" data-guid="d8e01e78-4959-454e-ba3f-b8d034fa571f" aria-labelledby="conecta-raices-titulo">
           <div class="texto-pista">
             <h3 id="conecta-raices-titulo">Conecta con tus raíces</h3>
             <p>Una meditación bailada para sentir la tierra bajo tus pies. <a class="leer" href="meditacion-conecta-con-tus-raices.html" aria-label="Sobre la práctica Conecta con tus raíces">Sobre la práctica</a></p>
@@ -179,7 +181,7 @@
             <a href="audios/conecta-con-tus-raices.m4a">Escuchar Conecta con tus raíces</a>
           </audio>
         </article>
-        <article class="pista" id="conecta-con-tu-nino-interior" aria-labelledby="conecta-con-tu-nino-interior-titulo">
+        <article class="pista" id="conecta-con-tu-nino-interior" data-guid="57b071a0-2481-45e2-8718-f7a07a79c90e" aria-labelledby="conecta-con-tu-nino-interior-titulo">
           <div class="texto-pista">
             <h3 id="conecta-con-tu-nino-interior-titulo">Conecta con tu niño interior</h3>
             <p>Si pudieras sentarte un rato al lado de quien eras de pequeño, ¿qué te gustaría decirle? <a class="leer" href="meditacion-nino-interior.html" aria-label="Sobre la práctica Conecta con tu niño interior">Sobre la práctica</a></p>
@@ -195,7 +197,7 @@
             <a href="audios/conecta-con-tu-nino-interior.m4a">Escuchar Conecta con tu niño interior</a>
           </audio>
         </article>
-        <article class="pista" id="nadi-shodhana" aria-labelledby="nadi-shodhana-titulo">
+        <article class="pista" id="nadi-shodhana" data-guid="b8fc7dad-4d5c-4c0b-9828-a925e34bf22b" aria-labelledby="nadi-shodhana-titulo">
           <div class="texto-pista">
             <h3 id="nadi-shodhana-titulo">Nadi Shodhana · Respiración alterna</h3>
             <p>Busca una postura cómoda. Te guío paso a paso en esta práctica de respiración del yoga. <a class="leer" href="nadi-shodhana-respiracion-alterna.html" aria-label="Sobre la práctica Nadi Shodhana · Respiración alterna">Sobre la práctica</a></p>
@@ -215,7 +217,7 @@
 
     <section id="reflexiones" class="episodios" aria-labelledby="elegir-reflexiones">
       <h2>Reflexiones y aprendizajes</h2>
-      <article class="pista clase-podcast" id="las-cartas" aria-labelledby="clase-titulo">
+      <article class="pista clase-podcast" id="las-cartas" data-guid="a7a962e1-9bbf-4661-87e0-16b351d04919" aria-labelledby="clase-titulo">
         <div class="texto-pista">
           <h3 id="clase-titulo">Las cartas como compañeras de viaje</h3>
           <p>¿Qué ves cuando miras una carta por primera vez? En esta masterclass te cuento cómo un viaje a Glastonbury acabó convirtiéndose en una carta del oráculo.</p>
