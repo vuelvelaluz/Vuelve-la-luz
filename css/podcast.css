@@ -1,0 +1,213 @@
+/* El pódcast comparte papel, tipografía y motivos con la portada. */
+.escucha .programa {
+  width: min(1000px, 90%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 52px) 0 64px;
+  color: var(--tinta);
+}
+.programa [hidden] { display: none !important; }
+.programa :is(h1,h2,h3,p) { color: inherit; margin: 0; }
+.programa :is(h1,h2,h3) { text-wrap: balance; letter-spacing: -.03em; }
+.programa a { font-weight: 750; color: var(--vll-terracota); text-decoration: underline; text-underline-offset: .22em; }
+.programa a:hover { color: var(--tinta); }
+.programa button { color: inherit; font: inherit; cursor: pointer; }
+.programa :focus-visible { outline-offset: 4px; }
+.presentacion {
+  display: grid;
+  grid-template-columns: min(27%, 244px) 1fr;
+  grid-template-areas: "arte titulo" "arte resumen" "arte escucha";
+  align-items: center;
+  column-gap: clamp(30px, 5vw, 62px);
+  row-gap: 14px;
+  margin: 0 2% clamp(32px, 3.8vw, 48px);
+}
+.caratula {
+  grid-area: arte;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--tinta);
+  border-radius: 9px;
+  transform: rotate(-2deg);
+  box-shadow: 4px 5px 0 var(--tinta);
+}
+.autora { grid-area: titulo; align-self: end; }
+.autora p { color: var(--vll-terracota); font-size: .86rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.autora h1 { font-size: clamp(2.95rem, 5.2vw, 4.65rem); line-height: 1; letter-spacing: -.055em; margin-top: 6px; }
+.autora em { color: var(--vll-terracota); }
+.sinopsis { grid-area: resumen; max-width: 52ch; font-size: 1.14rem; line-height: 1.5; text-wrap: pretty; }
+.plataformas { grid-area: escucha; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; align-self: start; }
+.plataformas a, .programa .ver-clase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 800;
+  background: var(--tinta);
+  text-decoration: none;
+}
+.plataformas a:hover, .programa .ver-clase:hover { color: white; background: var(--vll-terracota); }
+.plataformas .en-apple { background: transparent; color: var(--tinta); border: 1px solid; }
+.ayuda-apple {
+  display: none;
+  grid-column: 1/-1;
+  border-radius: 14px;
+  padding: clamp(16px, 3vw, 28px);
+  background: #e6e1ef;
+  line-height: 1.47;
+}
+.ayuda-apple:target, .ayuda-apple.abierta { display: block; }
+.ayuda-apple h2 { font-size: 1.4rem; }
+.ayuda-apple p { margin: 10px 0; font-size: 1rem; }
+.enlace-rss { display: flex; flex-wrap: wrap; gap: 8px; max-width: 650px; }
+.enlace-rss input, .enlace-rss button {
+  border: 1px solid var(--tinta);
+  padding: 10px 12px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+.enlace-rss input { width: 100%; min-width: 0; flex: 1 1 320px; }
+.enlace-rss button { color: white; font-weight: 750; background: var(--tinta); }
+.ayuda-apple .abrir-apple { color: var(--tinta); font-size: .98rem; }
+.eleccion { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.eleccion a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: relative;
+  padding: 16px 21px;
+  color: var(--tinta);
+  background: #fffdf8;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  text-decoration: none;
+  font: 600 clamp(1.38rem, 2.15vw, 1.72rem)/1.12 var(--fuente-titulos);
+  letter-spacing: -.035em;
+}
+.eleccion .vll-motivo { width: 58px; height: 58px; }
+.eleccion small { display: block; font: 700 .91rem/1.26 var(--fuente-texto); letter-spacing: normal; margin-top: 5px; }
+.eleccion a:is(:hover,[aria-selected="true"]) { border-color: var(--tinta); }
+.eleccion a[aria-selected="true"] { box-shadow: 2px 3px 0 var(--tinta); background: #f7e5a9; }
+.eleccion #elegir-reflexiones[aria-selected="true"] { background: #e1daee; }
+.episodios { margin-top: 16px; }
+.episodios[role="tabpanel"] > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pista {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px 22px;
+  padding: 24px 16px;
+  scroll-margin-top: 20px;
+}
+.pista + .pista { border-top: 1px solid var(--linea); }
+.pista.con-play { grid-template-columns: 54px minmax(0, 1fr) auto; }
+.texto-pista h3 { font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.58rem); line-height: 1.2; text-wrap: pretty; }
+.texto-pista p { max-width: 65ch; text-wrap: pretty; font-size: 1rem; line-height: 1.45; color: var(--vll-tinta-suave); margin-top: 6px; }
+.ficha-pista { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); white-space: nowrap; font-size: .94rem; }
+.ficha-pista a { padding-block: 10px; }
+.ficha-pista time, .transcurso { font-variant-numeric: tabular-nums; font-weight: 750; }
+.pista audio { grid-column: 1 / -1; width: 100%; }
+.programa .reproducir {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: var(--vll-papel);
+  background: var(--tinta);
+  border-radius: 50%;
+  border: 0;
+}
+.reproducir::before { content: ""; margin-left: 4px; border-block: 9px solid transparent; border-left: 15px solid; }
+.reproducir[aria-pressed="true"]::before { width: 6px; height: 18px; margin: 0; border: 0; border-inline: 5px solid; }
+.reproducir[aria-pressed="true"], .reproducir:hover { background: var(--vll-terracota); }
+.pista.activa { background: #f5efdf; border-radius: 14px; }
+.reproductor { grid-column: 2/-1; display: flex; gap: 12px; align-items: center; min-width: 0; }
+.reproductor button { min-width: 44px; min-height: 44px; border: 1px solid var(--linea); border-radius: 50%; background: var(--vll-papel); font-weight: 800; font-size: .91rem; }
+.reproductor button:hover { background: var(--vll-amarillo); }
+.reproductor input { flex: 1; min-width: 50px; width: 100%; height: 36px; accent-color: var(--vll-terracota); cursor: pointer; }
+.transcurso { font-size: .9rem; }
+.pista .aviso { grid-column: 1/-1; font-size: .96rem; }
+.video-podcast, .mas-clase { grid-column: 1/-1; }
+.clase-podcast .reproductor { grid-row: 2; }
+.video-podcast { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.video-podcast iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background: var(--tinta); }
+.mas-clase { font-size: .98rem; }
+.tambien { margin-top: 32px; border-block: 1px solid var(--linea); }
+.tambien details + details { border-top: 1px solid var(--linea); }
+.tambien summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.tambien summary::-webkit-details-marker { display: none; }
+.tambien summary::after { content: "+"; font-size: 1.55rem; line-height: 1; }
+.tambien [open] summary::after { content: "−"; }
+.tambien summary:hover, .tambien [open] summary { color: var(--vll-terracota); }
+.tambien ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; list-style: none; padding: 0 16px 16px; }
+.tambien details > p { padding: 0 16px 16px; }
+.tambien .pista { padding-top: 8px; }
+@media (max-width: 860px) {
+  .presentacion { margin-inline: 0; }
+  .eleccion a { font-size: 1.27rem; padding: 12px; gap: 8px; }
+  .eleccion .vll-motivo { width: 45px; height: 45px; }
+  .ficha-pista { flex-direction: column; gap: 0; }
+  .pista { padding-inline: 10px; column-gap: 15px; }
+}
+@media (max-width: 650px) {
+  .escucha .programa { width: calc(100% - 36px); padding-top: 22px; }
+  .presentacion {
+    grid-template-columns: min(33%, 145px) 1fr;
+    grid-template-areas: "arte titulo" "resumen resumen" "escucha escucha";
+    gap: 18px 20px;
+    margin: 0 2px 23px;
+  }
+  .autora { align-self: center; }
+  .autora h1 { font-size: clamp(2.05rem, 8.5vw, 3rem); margin-top: 7px; }
+  .autora p { font-size: .73rem; letter-spacing: .09em; line-height: 1.45; text-wrap: balance; }
+  .caratula { box-shadow: 2px 3px 0 var(--tinta); }
+  .sinopsis { font-size: 1rem; line-height: 1.4; }
+  .plataformas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+  .plataformas a { font-size: .91rem; padding: 10px 6px; gap: 5px; line-height: 1.2; }
+  .clase-podcast .reproductor { grid-row: 3; }
+  .enlace-rss button { width: 100%; }
+  .eleccion { gap: 10px; }
+  .eleccion a { padding: 10px 6px; gap: 4px; flex-direction: column; text-align: center; justify-content: center; font-size: clamp(1.02rem, 4.7vw, 1.25rem); }
+  .eleccion a > span + span { display: flex; flex-direction: column; justify-content: center; text-wrap: balance; flex: 1; }
+  .eleccion small { font-size: .8rem; }
+  .eleccion .vll-motivo { width: 33px; height: 33px; }
+  .episodios { margin-top: 7px; }
+  .pista, .pista.con-play { grid-template-columns: minmax(0, 1fr); gap: 7px 12px; padding: 19px 6px; }
+  .pista.con-play { grid-template-columns: 46px minmax(0, 1fr); align-items: start; }
+  .programa .reproducir { width: 46px; height: 46px; grid-row: 1/3; }
+  .texto-pista h3 { font-size: 1.28rem; }
+  .texto-pista p { font-size: .95rem; line-height: 1.4; }
+  .ficha-pista { flex-direction: row; gap: 20px; font-size: .88rem; }
+  .ficha-pista a { padding-block: 5px; }
+  .reproductor { grid-column: 1/-1; gap: 9px; }
+  .tambien { margin-top: 20px; }
+  .tambien summary { padding-inline: 6px; line-height: 1.4; }
+  .tambien ul { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 365px) {
+  .escucha .programa { width: calc(100% - 28px); }
+  .presentacion { gap: 14px; }
+  .autora h1 { font-size: 1.91rem; }
+  .eleccion a { font-size: 1rem; }
+}
