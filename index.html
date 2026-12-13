@@ -34,7 +34,8 @@
   <script src="js/analytics.js?v=2" defer></script>
   <meta name="msvalidate.01" content="064AC9A2DD40EEA9DDDBEF76F6376627">
   <link rel="stylesheet" href="identidad/identidad.css">
-  <link rel="stylesheet" href="css/portada.css?v=baraja-20261213">
+  <link rel="stylesheet" href="css/portada.css?v=cartita-20261213">
+  <script defer src="js/cartita.js?v=20261213"></script>
   <script>
     // Instagram añade estos identificadores incluso a una bio sin parámetros.
     if (location.search && location.protocol !== 'file:') {
@@ -88,9 +89,13 @@
         <p class="deseo">Ojalá, al abrir la caja, encuentres una carta que te hable de lo que estás viviendo tú.</p>
         <div class="acciones">
           <a class="reservar" href="https://vuelvelaluz.com/masterclass/#pedido">Reservar mi baraja por 22 € <span aria-hidden="true">→</span></a>
-          <a class="detalles" href="https://vuelvelaluz.com/masterclass/#preventa">Ver detalles</a>
+          <a class="sacar-cartita" href="#carta-del-dia" aria-haspopup="dialog">
+            <img src="images/reverso-vuelve-la-luz.png" width="509" height="700" alt="">
+            Saca una cartita
+          </a>
         </div>
-        <p class="entrega">Entrega prevista entre febrero y marzo de 2027.<br>Envío incluido a España peninsular.</p>
+        <p class="entrega">Entrega prevista entre febrero y marzo de 2027.<br>Envío incluido a España peninsular. <a class="detalles" href="https://vuelvelaluz.com/masterclass/#preventa">Ver detalles</a></p>
+        <noscript><p>Activa JavaScript para sacar tu carta del día.</p></noscript>
       </div>
     </section>
 
@@ -116,9 +121,9 @@
     </section>
 
     <section class="practicas" aria-label="Más experiencias gratuitas">
-      <a href="https://vuelve-la-luz-beta.vercel.app/oraculo/lectura">
+      <a href="#carta-del-dia" aria-haspopup="dialog">
         <span class="vll-motivo" data-motivo="copa" aria-hidden="true"></span>
-        <h2>Saca una carta</h2><p>Descubre tu carta del día en la web.</p>
+        <h2>Tu carta del día</h2><p>Saca una cartita y lee su mensaje aquí mismo.</p>
       </a>
       <a href="https://taller.vuelvelaluz.com/primera-carta?lang=es">
         <span class="vll-motivo" data-motivo="ramo" aria-hidden="true"></span>
@@ -203,6 +208,37 @@
       <p>&copy; 2026 Vuelve la Luz — Alejandra Salama Monsalve. Hecho con calma y presencia.</p>
     </div>
   </footer>
+
+  <dialog id="carta-del-dia" aria-labelledby="cartita-titulo">
+    <div class="cartita-barra">
+      <h2 id="cartita-titulo">Tu carta de hoy</h2>
+      <button type="button" class="cartita-cerrar" autofocus>Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="cartita-espera">
+      <img src="images/reverso-vuelve-la-luz.png" width="509" height="700" alt="">
+      <p role="status">Sacando tu carta…</p>
+      <button type="button" hidden>Volver a intentar</button>
+    </div>
+    <article class="cartita-lectura" aria-labelledby="nombre-carta" hidden>
+      <figure>
+        <img class="cartita-ilustracion" width="850" height="1190" referrerpolicy="no-referrer" alt="">
+        <figcaption>Ilustración de Herom</figcaption>
+        <button type="button" class="cartita-reintentar" hidden>Volver a cargar la ilustración</button>
+      </figure>
+      <div>
+        <h3 id="nombre-carta" aria-live="polite"></h3>
+        <div class="cartita-mensaje"></div>
+        <aside class="cartita-apoyo" hidden>
+          <h4>Cuídate después de esta práctica</h4>
+          <p>Si algo te ha removido, puedes parar, abrir los ojos, sentir los pies en el suelo y darte tiempo. No tienes que comprenderlo ni atravesarlo todo hoy.</p>
+          <p>Si necesitas compartir cómo te has sentido, <a href="contacto.html#escribirme">puedes escribirme</a>.</p>
+          <small>Te responderé personalmente cuando me sea posible. Este canal no ofrece atención inmediata ni sustituye el acompañamiento profesional.</small>
+        </aside>
+        <p class="cartita-volver">Si vuelves hoy desde este navegador, encontrarás la misma carta.</p>
+        <a class="cartita-reserva" href="https://vuelvelaluz.com/masterclass/#pedido">Reservar mi baraja por 22 € <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </dialog>
 
   <script src="js/main.js?v=collage-20261113"></script>
   <script>
