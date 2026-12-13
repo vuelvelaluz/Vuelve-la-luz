@@ -34,7 +34,8 @@
   <script src="js/analytics.js?v=2" defer></script>
   <meta name="msvalidate.01" content="064AC9A2DD40EEA9DDDBEF76F6376627">
   <link rel="stylesheet" href="identidad/identidad.css">
-  <link rel="stylesheet" href="css/portada.css?v=cartita-20261213">
+  <link rel="stylesheet" href="css/portada.css?v=escucha-20261213">
+  <script type="module" src="js/ultimo-episodio.js?v=20261213"></script>
   <script defer src="js/cartita.js?v=20261213b"></script>
   <script>
     // Instagram añade estos identificadores incluso a una bio sin parámetros.
@@ -121,6 +122,29 @@
       </div>
     </section>
 
+    <section class="estreno" id="ultimo-episodio" aria-labelledby="episodio-titulo">
+      <img class="estreno-arte" src="images/vuelve-la-luz-podcast.webp" alt="Pódcast Vuelve la Luz, con Alejandra Salama" width="800" height="800" loading="lazy">
+      <div class="estreno-cabecera">
+        <p class="estreno-etiqueta">Pódcast Vuelve la Luz</p>
+        <h2 id="episodio-titulo">Ensoñación · La vida que quiero crear</h2>
+      </div>
+      <p class="estreno-resumen">¿Cómo sería un día cualquiera en la vida que deseas? En esta visualización guiada de 10 minutos te invito a cruzar una puerta e imaginarlo con detalle.</p>
+      <div class="estreno-audio">
+        <audio controls preload="none" aria-labelledby="episodio-titulo">
+          <source src="https://anchor.fm/s/11b5d5c48/podcast/play/131284213/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-13%2F1d6a3410-95d4-802f-df42-b7faed510a0f.m4a" type="audio/mp4">
+          <source src="https://vuelve-la-luz-beta.vercel.app/audio/dia-12-ensonacion.m4a" type="audio/mp4">
+        </audio>
+        <div class="estreno-controles" hidden>
+          <button type="button" aria-label="Escuchar Ensoñación · La vida que quiero crear" aria-pressed="false"></button>
+          <span class="estreno-tiempo">00:00</span>
+          <input type="range" min="0" max="596" value="0" aria-label="Posición en el episodio" disabled>
+          <span class="estreno-total">09:56</span>
+        </div>
+        <p class="estreno-aviso" role="status" hidden>El audio no se ha podido cargar. <a href="https://open.spotify.com/episode/6szeKlRETvDQM3YaxJzr1U" target="_blank" rel="noopener noreferrer">Escúchalo en Spotify</a>.</p>
+      </div>
+      <a class="estreno-todos" href="recursos.html#podcast"><span>Todos los episodios</span> <span aria-hidden="true">→</span></a>
+    </section>
+
     <section class="practicas" aria-label="Más experiencias gratuitas">
       <a href="#carta-del-dia" aria-haspopup="dialog">
         <span class="vll-motivo" data-motivo="copa" aria-hidden="true"></span>
@@ -129,10 +153,6 @@
       <a href="https://taller.vuelvelaluz.com/primera-carta?lang=es">
         <span class="vll-motivo" data-motivo="ramo" aria-hidden="true"></span>
         <h2>Crea tu propio oráculo</h2><p>Diseña y descarga gratis tu primera carta.</p>
-      </a>
-      <a href="recursos.html#podcast">
-        <span class="vll-motivo" data-motivo="gatos" aria-hidden="true"></span>
-        <h2>Pódcast Vuelve la Luz</h2><p>Escucha meditaciones, reflexiones y aprendizajes.</p>
       </a>
       <a href="recetas-magicas.html">
         <span class="vll-motivo" data-motivo="tetera" aria-hidden="true"></span>
