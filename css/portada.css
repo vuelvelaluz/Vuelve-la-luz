@@ -109,12 +109,15 @@
 }
 .maqueta a { display: block; cursor: zoom-in; }
 .foto-baraja { width: 100%; height: auto; border-radius: 1px; }
-.maqueta .corazon {
+.maqueta .dualidad {
   position: absolute;
-  width: 11%;
-  top: -6%;
-  right: -3.4%;
-  transform: rotate(14deg);
+  width: clamp(74px, 20%, 128px);
+  height: auto;
+  aspect-ratio: 1;
+  top: -11%;
+  right: -5.8%;
+  mix-blend-mode: normal;
+  transform: rotate(-5deg);
   pointer-events: none;
 }
 .maqueta figcaption {
@@ -183,6 +186,7 @@
   border-radius: 24px;
 }
 .acerca figure {
+  position: relative;
   border: 1px solid var(--tinta);
   padding: 8px 8px 24px;
   background: #fffdf7;
@@ -190,6 +194,15 @@
   transform: rotate(-4deg);
   max-width: 268px;
   margin: auto;
+}
+.acerca .corazon {
+  position: absolute;
+  right: -4%;
+  bottom: -6%;
+  width: 22%;
+  height: auto;
+  transform: rotate(14deg);
+  pointer-events: none;
 }
 .acerca p { max-width: 52ch; margin-top: 16px; }
 .acerca ul, .lecturas ul, .otros { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; }
@@ -358,8 +371,8 @@ html:has(#carta-del-dia[open]) { overflow: hidden; }
   .edicion .vll-motivo { width: 36px; height: 36px; margin: 0; }
   .saludo h1 { font-size: clamp(1.74rem, 8.18vw, 2.85rem); margin: 4px 0 2px; }
   .saludo h1 em { display: inline; }
-  .maqueta { transform: none; padding: 5px 5px 0; width: min(100%, 430px); margin: 0 auto 4px; box-shadow: 2px 3px 0 var(--tinta); }
-  .maqueta .corazon { width: 10%; right: -2%; top: -4%; }
+  .maqueta { transform: none; padding: 5px 5px 0; width: min(100%, 430px); margin: 6px auto 4px; box-shadow: 2px 3px 0 var(--tinta); }
+  .maqueta .dualidad { width: clamp(62px, 22%, 88px); right: -12px; top: -10%; }
   .maqueta figcaption { padding-block: 10px; padding-left: 5px; }
   .ampliar { min-height: 38px; }
   .reserva { text-align: center; }
