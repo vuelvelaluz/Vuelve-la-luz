@@ -241,6 +241,17 @@
 
   function incorporar(nuevos) {
     const conocidos = new Set([...document.querySelectorAll('.episodios [data-guid]')].map(p => p.dataset.guid));
+    // Una sustitución mantiene el GUID. Respetar la escucha y las pausas en curso.
+    const porId = new Map(nuevos.map(ep => [ep.id, ep]));
+    for (const audio of audios) {
+      const ep = porId.get(audio.closest('[data-guid]')?.dataset.guid);
+      const fuente = audio.querySelector('source');
+      if (!ep || !fuente || ep.audio === fuente.src) continue;
+      if (!audio.ended && (!audio.paused || audio.currentTime > 0)) continue;
+      fuente.removeAttribute('type');
+      fuente.src = ep.audio;
+      audio.load();
+    }
     const fuentes = new Set(audios.map(a => a.querySelector('source').src));
     const meta = document.querySelector('script[type="application/ld+json"]');
     const serie = JSON.parse(meta.textContent);
