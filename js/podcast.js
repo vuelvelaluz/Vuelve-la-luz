@@ -173,10 +173,11 @@
       enlaces[indice].focus();
     });
   });
+  let inicial = secciones.findIndex(s => s.id === 'reflexiones');
   function destino() {
     const elemento = document.getElementById(location.hash.slice(1));
     const indice = secciones.findIndex(seccion => seccion.contains(elemento));
-    elegir(Math.max(0, indice));
+    elegir(indice >= 0 ? indice : Math.max(0, inicial));
     const detalle = elemento?.closest('details');
     if (detalle) detalle.open = true;
     if (elemento && (indice >= 0 || detalle)) {
@@ -297,6 +298,11 @@
       const episodios = leerCanal(await respuesta.json());
       if (!episodios.length) throw new Error('Canal vacío');
       incorporar(episodios);
+      // Respetar enlaces directos y no interrumpir una escucha iniciada.
+      inicial = secciones.findIndex(s => [...s.querySelectorAll('[data-guid]')].some(p => p.dataset.guid === episodios[0].id));
+      if ((!location.hash || location.hash === '#podcast') && inicial >= 0 &&
+          secciones[inicial].hidden && !video.querySelector('iframe') &&
+          !audios.some(a => !a.paused || a.currentTime > 0)) elegir(inicial);
     } catch {
       // La selección original sigue disponible si falla el canal o la conexión.
       document.getElementById('aviso-canal').hidden = false;
