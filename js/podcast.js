@@ -30,7 +30,7 @@
     evento.preventDefault();
     pararOtros();
     const marco = document.createElement('iframe');
-    marco.src = 'https://www.youtube-nocookie.com/embed/xGeU9T7TRss?playsinline=1&autoplay=1';
+    marco.src = 'https://www.youtube-nocookie.com/embed/LKAdcDRykGk?playsinline=1&autoplay=1';
     marco.title = 'Las cartas como compañeras de viaje';
     marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     marco.allowFullscreen = true;
