@@ -2,6 +2,7 @@ const el=id=>document.getElementById(id);
 const form=el('reserva'),fields=form.elements,box=el('pedido'),submit=el('comprar');
 let clave=crypto.randomUUID(),last="";
 function show(){
+ if(!form.hidden)trackStep('formulario');
  box.classList.add('abierta');
  box.scrollIntoView({block:'start'});
  el('encabezado').focus({preventScroll:true});
@@ -111,7 +112,7 @@ function reset(){
 }
 const inApp=/Instagram|FBAN|FBAV|WhatsApp|; wv\)/i.test(navigator.userAgent);
 el("copiar-compra").onclick=async()=>{
- const url=location.origin+"/masterclass/#pedido";
+ const url=trackStep("copiar")||location.origin+"/masterclass/#pedido";
  try{
   await navigator.clipboard.writeText(url);
   el("copia-aviso").textContent="Ya lo tienes. Pégalo en Safari o Chrome.";
@@ -147,13 +148,14 @@ form.addEventListener('submit',async e=>{
  if(last&&signature!==last)clave=crypto.randomUUID();
  last=signature;const label=submit.textContent;form.querySelectorAll("fieldset").forEach(f=>f.disabled=true);submit.disabled=true;submit.textContent="Un momento…";el('error').textContent="";
  try{
-  const j=await post("/api/pedidos",{...data,clave});
+  const j=await post("/api/pedidos",{...data,clave,medicion:trackStep("datos")});
   if(j.state==="presupuesto"){result("Ya tengo tu solicitud","Tu referencia es "+j.reference+". Te escribiré con el presupuesto de envío para "+n+(n===1?" baraja.":" barajas.")+" De momento no tienes que pagar nada. Gracias por querer llevarte las cartas a casa.");clave=crypto.randomUUID();form.reset();destination()}
   else if(j.state==="pagado"){active={reference:j.reference};settled(j)}
   else if(j.amount===total&&data.zona==="peninsula"&&validRef(j.reference)&&stripeUrl(j.url)){
    active={reference:j.reference,clave,started:Date.now()};
    try{sessionStorage.setItem(storageKey,JSON.stringify(active))}catch{}
    history.replaceState(null,"","/masterclass/#pedido");
+   trackStep("begin_checkout",{reference:j.reference,amount:j.amount,units:n,gifts:g});
    location.assign(j.url);return
   }
   else throw Error("No hemos podido abrir Stripe. Escríbenos a hola@vuelvelaluz.com.");
@@ -185,7 +187,7 @@ function controls({check=false,resume=false,fresh=false,mail=false}={}){
 }
 function settled(j){
  finished=true;
- if(j.state==="pagado")confirmed(j);
+ if(j.state==="pagado"){trackStep("purchase",j);confirmed(j)}
  else{
   const title={caducado:"El enlace de pago ha caducado",desistido:"Ya tengo tu desistimiento",reembolsado:"He registrado tu reembolso"}[j.state];
   const message=j.state==="caducado"?"Si ves un cargo en tu banco, escríbeme antes de hacer otro pedido.":"No vuelvas a pagar este pedido.";
@@ -250,6 +252,8 @@ document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&!el('seguimiento').hidden&&!finished&&location.hash==="#pedido")checkOrder();
 });
 destination();reset();
+let visitorStats=null;
+function trackStep(action,detail){try{return visitorStats?.(action,detail)}catch{}}
 const params=new URLSearchParams(location.search);
 const reference=params.get("pedido"),session=params.get("sesion"),back=params.get("volver");
 if(validRef(reference)&&/^cs_live_[0-9A-Za-z_]{8,180}$/.test(session)){
@@ -259,6 +263,8 @@ if(validRef(reference)&&/^cs_live_[0-9A-Za-z_]{8,180}$/.test(session)){
  active=saved?.reference===back?saved:{reference:back};
 }
 if(active)history.replaceState(null,"","/masterclass/#pedido");
+try{visitorStats=initStats(params,!!active||!!savedOrder())}catch{}
+
 if(location.hash==="#pedido")openOrder();
 
 // La historia solo se abre por petición expresa. Conservamos la selección de compra.
@@ -280,3 +286,116 @@ el("volver-pedido").addEventListener("click",()=>{
  historiaMarta.open=false;
  show();
 });
+
+// Independiente de Stripe y de la recuperación de pedidos. El panel utiliza los cobros del servidor.
+function initStats(query,returning){
+ const onWeb=location.hostname==="vuelvelaluz.com";
+ const codes=["1559718547227629","1566974729835344"];
+ const consent="vll-analytics-consent-v1",exclude="vll-analytics-excluded-v1";
+ const adKey="vll-origen-v1",userKey="vll-navegador-v1",visitKey="vll-visita-v1",txKey="vll-compra-v1";
+ const day=86400000,ga="G-C7VNMRWLS2",banner=el("medir"),optional=el("procedencia");
+ const read=(key,store=localStorage)=>{try{return JSON.parse(store.getItem(key))}catch{return null}};
+ const write=(key,value,store=localStorage)=>{try{store.setItem(key,JSON.stringify(value))}catch{}};
+ const fresh=(v,ttl)=>v&&Number.isFinite(v.t)&&v.t<=Date.now()&&Date.now()-v.t<ttl;
+ const excluded=()=>{try{return localStorage.getItem(exclude)==="1"}catch{return true}};
+ const pref=()=>{const v=read(consent);return v&&v.time<=Date.now()&&Date.now()-v.time<180*day&&(v.value==="rejected"||v.preventa===1)?v.value:null};
+ let incoming=query.get("utm_content");
+ if(!codes.includes(incoming))incoming="";
+ if(!returning&&location.search)history.replaceState(null,"",location.pathname+location.hash);
+ let visit=null,sent=false,opened=false,loaded=false;
+ function allowed(){return pref()==="accepted"&&!excluded()}
+ function stop(){
+  visit=null;optional.hidden=true;el("recuerdo").value="";incoming="";
+  try{for(const k of [adKey,userKey,visitKey])localStorage.removeItem(k);sessionStorage.removeItem(txKey)}catch{}
+  if(onWeb){
+   window["ga-disable-"+ga]=true;
+   window.gtag?.("consent","update",{analytics_storage:"denied"});
+   for(const c of document.cookie.split(";")){
+    const key=c.split("=")[0].trim();
+    if(/^_ga(?:_|$)/.test(key))for(const suffix of ["","; Domain="+location.hostname])
+     document.cookie=key+"=; Max-Age=0; Path=/"+suffix;
+   }
+  }
+ }
+ function google(){
+  if(!onWeb||!allowed())return;
+  window["ga-disable-"+ga]=false;
+  if(loaded){window.gtag("consent","update",{analytics_storage:"granted"});return}
+  loaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+  window.gtag("js",new Date());
+  let ref="";try{ref=new URL(document.referrer).origin+"/"}catch{}
+  window.gtag("config",ga,{page_location:location.origin+location.pathname,page_referrer:ref,send_page_view:!returning,
+   allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,cookie_update:false,
+   ...(incoming?{campaign_source:"meta",campaign_medium:"paid_social",campaign_name:"oraculo",campaign_content:incoming}:{})});
+  const script=document.createElement("script");script.async=true;script.referrerPolicy="no-referrer";
+  script.src="https://www.googletagmanager.com/gtag/js?id="+ga;document.head.append(script);
+ }
+ function emit(name,payload={}){
+  if(onWeb&&allowed()&&loaded)window.gtag("event",name,{origen_anuncio:visit?.origen||"sin-etiqueta",...payload,page_location:location.origin+location.pathname});
+ }
+ function record(paso){
+  if(!visit||!allowed())return;
+  post("/api/visita",{...visit,paso}).catch(()=>{});
+ }
+ function start(){
+  if(!allowed())return;
+  if(returning){google();return}
+  if(incoming)write(adKey,{ad:incoming,t:Date.now()});
+  const src=read(adKey);
+  if(src&&!fresh(src,7*day))try{localStorage.removeItem(adKey)}catch{}
+  const origin=incoming||(fresh(src,7*day)&&codes.includes(src.ad)?src.ad:"sin-etiqueta");
+  let browser=read(userKey);
+  if(!fresh(browser,30*day)){browser={id:crypto.randomUUID(),t:Date.now()};write(userKey,browser)}
+  let prev=read(visitKey);
+  if(!fresh(prev,1800000)||prev.origen!==origin||prev.navegador!==browser.id){
+   prev={id:crypto.randomUUID(),t:Date.now(),origen:origin,navegador:browser.id};write(visitKey,prev);
+  }
+  visit={permiso:true,id:prev.id,navegador:browser.id,origen:origin};
+  optional.hidden=origin!=="sin-etiqueta";
+  if(!sent){sent=true;record("entrada");google();emit("masterclass_view")}
+  if(box.classList.contains("abierta")&&!form.hidden)step("formulario");
+ }
+ function step(action,data){
+  if(!allowed())return;
+  if(action==="purchase"){
+   const tx=read(txKey,sessionStorage);
+   if(!tx||tx.ref!==data.reference||!fresh(tx,day)||tx.value!==data.amount||!onWeb)return;
+   sessionStorage.removeItem(txKey);
+   emit("purchase",{transaction_id:tx.id,...items(data),origen_anuncio:tx.origen});
+   return;
+  }
+  if(returning&&action==="formulario"&&!active){returning=false;start()}
+  if(!visit)return;
+  if(action==="formulario"&&!opened){opened=true;record("formulario");emit("reservation_open")}
+  if(action==="datos")return {...visit,recuerdo:optional.hidden?"":el("recuerdo").value};
+  if(action==="copiar"&&codes.includes(visit.origen))return location.origin+location.pathname+"?utm_content="+visit.origen+"#pedido";
+  if(action==="begin_checkout"&&onWeb){
+   const old=read(txKey,sessionStorage);
+   if(old?.ref===data.reference)return;
+   write(txKey,{ref:data.reference,id:crypto.randomUUID(),value:data.amount,t:Date.now(),origen:visit.origen},sessionStorage);
+   emit("begin_checkout",items(data));
+  }
+ }
+ function items(data){
+  const articles=[{item_id:"oraculo-44",item_name:"Oráculo Vuelve la Luz",price:22,quantity:data.units}];
+  if(data.gifts)articles.push({item_id:"aportacion",item_name:"Aportación opcional",price:11,quantity:data.gifts});
+  return {currency:"EUR",value:data.amount/100,items:articles};
+ }
+ function choose(value){
+  write(consent,{value,time:Date.now(),preventa:1});banner.hidden=true;
+  if(value==="accepted")start();else{stop();sent=false;opened=false}
+ }
+ if(onWeb)el("aviso-ga").textContent="Usamos nuestra tienda y Google Analytics. ";
+ el("permitir").onclick=()=>choose("accepted");
+ el("denegar").onclick=()=>choose("rejected");
+ el("preferencias").onclick=()=>{banner.hidden=false;el("permitir").focus({preventScroll:true})};
+ addEventListener("storage",e=>{if([consent,exclude,null].includes(e.key)&&!allowed()){stop();sent=false;opened=false}});
+ if(excluded()){el("preferencias").hidden=true;stop()}
+ else if(allowed())start();
+ else if(pref()==="rejected")stop();
+ else banner.hidden=returning;
+ return step;
+}

@@ -13,7 +13,7 @@
   var expires = 180 * 24 * 60 * 60 * 1000;
   try {
     var saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && Date.now() - saved.time < expires) choice = saved.value;
+    if (saved && saved.time <= Date.now() && Date.now() - saved.time < expires && (saved.value === 'rejected' || saved.preventa === 1)) choice = saved.value;
   } catch (_) {}
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -22,10 +22,27 @@
   function cleanURL(value) {
     try { var u = new URL(value); return u.origin + u.pathname; } catch (_) { return ''; }
   }
+  var ad = ['1559718547227629','1566974729835344'].includes(window.vllEntrada) ? window.vllEntrada : '';
+  function updateLinks() {
+    if (!ad) return;
+    document.querySelectorAll('a[href^="https://vuelvelaluz.com/masterclass/"]').forEach(function(link) {
+      var url = new URL(link.href);
+      if (choice === null && !excluded()) url.searchParams.set('utm_content', ad);
+      else url.searchParams.delete('utm_content');
+      link.href = url.href;
+    });
+  }
+  function promo(value) {
+    try {
+      if (value) localStorage.setItem('vll-origen-v1',JSON.stringify({ad:value,t:Date.now()}));
+      else ['vll-origen-v1','vll-navegador-v1','vll-visita-v1'].forEach(function(k){localStorage.removeItem(k)});
+    } catch (_) {}
+  }
   function start() {
     if (excluded()) { stop(); return; }
     window['ga-disable-' + measurementId] = false;
     gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (ad) promo(ad);
     if (loaded) return;
     loaded = true;
     gtag('js', new Date());
@@ -34,6 +51,7 @@
       allow_ad_personalization_signals: false,
       cookie_expires: 15552000,
       cookie_update: false,
+      ...(ad ? {campaign_source:'meta',campaign_medium:'paid_social',campaign_name:'oraculo',campaign_content:ad} : {}),
       page_location: cleanURL(location.href),
       page_referrer: cleanURL(document.referrer)
     });
@@ -43,6 +61,12 @@
     document.head.appendChild(tag);
   }
   function stop() {
+    if (choice === 'rejected' || excluded()) {
+      promo('');
+      try { sessionStorage.removeItem('vll-compra-v1'); } catch (_) {}
+      updateLinks();
+      ad = '';
+    }
     window['ga-disable-' + measurementId] = true;
     gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     document.cookie.split(';').forEach(function (entry) {
@@ -60,7 +84,7 @@
     var banner = document.createElement('section');
     banner.className = 'analytics-consent';
     banner.setAttribute('aria-label', 'Preferencias de estadísticas');
-    banner.innerHTML = '<p><strong>¿Nos ayudas a conocer este espacio?</strong> Con tu permiso, usamos Google Analytics para medir visitas y uso de las prácticas. Puedes aceptar o rechazar y cambiar tu decisión en cualquier momento. <a href="/cookies.html">Información sobre cookies</a>.</p><div class="analytics-actions"><button type="button" data-choice="accepted">Aceptar estadísticas</button><button type="button" data-choice="rejected">Rechazar estadísticas</button></div>';
+    banner.innerHTML = '<p><strong>¿Nos ayudas a conocer este espacio?</strong> Con tu permiso, medimos visitas, prácticas y pedidos con Google Analytics y nuestra tienda. Si compras, podemos asociar el anuncio a tu pedido. Puedes aceptar o rechazar y cambiar tu decisión en cualquier momento. <a href="/cookies.html">Información sobre cookies</a>.</p><div class="analytics-actions"><button type="button" data-choice="accepted">Aceptar estadísticas</button><button type="button" data-choice="rejected">Rechazar estadísticas</button></div>';
     if (excluded()) {
       banner.querySelector('p').innerHTML = 'Este navegador está excluido de las estadísticas. Puedes seguir escuchando tus meditaciones. <a href="/mis-visitas.html">Gestionar la exclusión</a>.';
     }
@@ -78,12 +102,14 @@
     banner.querySelectorAll('button').forEach(function (button) {
       button.addEventListener('click', function () {
         choice = button.dataset.choice;
-        try { localStorage.setItem(storageKey, JSON.stringify({value: choice, time: Date.now()})); } catch (_) {}
+        try { localStorage.setItem(storageKey, JSON.stringify({value: choice, time: Date.now(), preventa: 1})); } catch (_) {}
+        updateLinks();
         if (choice === 'accepted') start(); else stop();
         banner.hidden = true;
         settings.focus({preventScroll: true});
       });
     });
+    updateLinks();
     if (choice === 'accepted') start(); else stop();
     document.querySelectorAll('audio').forEach(function (audio) {
       var started = false;

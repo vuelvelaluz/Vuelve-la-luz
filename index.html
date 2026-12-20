@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://vuelvelaluz.com/images/oraculo-vuelve-la-luz-maqueta.jpg">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://vuelvelaluz.com/#website", "url": "https://vuelvelaluz.com/", "name": "Vuelve la Luz", "inLanguage": "es", "publisher": {"@id": "https://vuelvelaluz.com/#alejandra"}}, {"@type": "Person", "@id": "https://vuelvelaluz.com/#alejandra", "name": "Alejandra Salama Monsalve", "url": "https://vuelvelaluz.com/sobre-mi.html", "sameAs": ["https://www.instagram.com/vuelvelaluz"]}, {"@type": "WebPage", "@id": "https://vuelvelaluz.com/#webpage", "url": "https://vuelvelaluz.com/", "name": "El oráculo Vuelve la Luz | Alejandra Salama", "description": "Reserva la primera edición del oráculo Vuelve la Luz. 44 cartas ilustradas por Herom, un librito y una caja magnética. Descubre también Un viaje a tu interior.", "inLanguage": "es", "isPartOf": {"@id": "https://vuelvelaluz.com/#website"}}]}</script>
-  <script src="js/analytics.js?v=2" defer></script>
+  <script src="js/analytics.js?v=20261220a" defer></script>
   <meta name="msvalidate.01" content="064AC9A2DD40EEA9DDDBEF76F6376627">
   <link rel="stylesheet" href="identidad/identidad.css">
   <link rel="stylesheet" href="css/portada.css?v=dualidad-0dee8b35">
@@ -42,6 +42,9 @@
     if (location.search && location.protocol !== 'file:') {
       const url = new URL(location.href);
       const original = url.search;
+      const ad = new URLSearchParams(location.search).get('utm_content');
+      const code = ['1559718547227629','1566974729835344'].includes(ad) ? ad : '';
+      if (code) window.vllEntrada = code;
       for (const key of Array.from(url.searchParams.keys())) {
         if (/^(fbclid|igsh|igshid|utm_.+)$/i.test(key)) url.searchParams.delete(key);
       }

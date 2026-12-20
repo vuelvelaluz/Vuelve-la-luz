@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vuelve la Luz | Alejandra Salama</title>
   <link rel="canonical" href="https://vuelvelaluz.com/">
-  <script>location.replace('./' + location.hash);</script>
+  <script>
+      const ad = new URLSearchParams(location.search).get('utm_content');
+      const code = ['1559718547227629','1566974729835344'].includes(ad) ? ad : '';
+      location.replace('./' + (code ? '?utm_content=' + code : '') + location.hash);
+  </script>
   <noscript><meta http-equiv="refresh" content="0;url=./"></noscript>
 </head>
 <body>
