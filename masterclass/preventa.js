@@ -17,14 +17,14 @@ function summary(){
  submit.hidden=fuera;
  el("opciones-pago").hidden=el("ayuda-banco").hidden=other||fuera;
  el("pasarela").textContent=fuera?"Elige «Otro destino» junto al código postal para pedir presupuesto.":other?"Solicitud sin compromiso.":"Revisa tus datos arriba. Al pulsar «Pagar» en Stripe confirmas la compra con obligación de pago.";
- el("etiqueta-envio").textContent=other?"Datos para tu presupuesto":"¿Dónde te envío "+(n>1?"las barajas":"la baraja")+"?";
+ el("etiqueta-envio").textContent=other?"Datos para tu presupuesto":"¿Dónde te envío "+(n>1?"los ejemplares":"el libro con sus cartas")+"?";
  for(const button of form.querySelectorAll("[data-paso]")){
   const f=fields[button.dataset.campo];
   button.disabled=button.dataset.paso==="-1"&&f.valueAsNumber<=Number(f.min);
  }
  el("aviso").textContent=valid?(n+" × 22 €"+(g?" + "+g+" × 11 € para Marta":"")+" = "+total+" €"+(other||fuera?" más envío por calcular":" · Envío incluido")):"Revisa las cantidades. Para un pedido de gran volumen, escríbeme.";
  el("total").textContent=!valid?"Revisa las cantidades":other||fuera?"Presupuesto · 0 € ahora":"Total a pagar · "+total+" €";
- const article=(n===1?"1 baraja":n+" barajas")+" × 22 €"+(g?" + "+g+(g===1?" aportación":" aportaciones")+" × 11 €":"")+".";
+ const article=(n===1?"1 ejemplar":n+" ejemplares")+" × 22 €"+(g?" + "+g+(g===1?" aportación":" aportaciones")+" × 11 €":"")+".";
  el("articulo").textContent=valid?article+(g?" Vuelve la Luz aportará "+g*11+" € a Marta.":"")+(other||fuera?" Subtotal de "+total+" €. Te escribiré con el coste de envío y la entrega.":" Impuestos y envío peninsular incluidos. Entrega del 1 de febrero al 31 de marzo de 2027."):"";
  submit.textContent=other?"Pedir presupuesto sin pagar":valid?"Continuar al pago de "+total+" €":"Revisar cantidades";
 }
@@ -91,7 +91,7 @@ function address(){
 }
 function confirmed(j){
  const gift=j.gifts?(" Gracias por sumarte al regalo de Navidad. Aportaré "+j.gifts*11+" € a la campaña de Marta."):"";
- result(j.units===1?"Tu baraja ya está reservada":"Tus "+j.units+" barajas ya están reservadas","He recibido los "+j.amount/100+" €. Gracias por ayudarme a imprimir la primera tirada."+gift+" Tu referencia es "+j.reference+". Recibirás mi carta por correo. Entrega entre febrero y marzo de 2027.");
+ result(j.units===1?"Tu libro con cartas ya está reservado":"Tus "+j.units+" ejemplares ya están reservados","He recibido los "+j.amount/100+" €. Gracias por ayudarme a imprimir la primera tirada."+gift+" Tu referencia es "+j.reference+". Recibirás mi carta por correo. Entrega entre febrero y marzo de 2027.");
  el("gracias").hidden=!!j.gifts;
 }
 async function post(path,data){
@@ -108,7 +108,7 @@ function result(title,body){
 function reset(){
  el('seguimiento').hidden=true;
  el('navegador').hidden=!inApp;
- el("gracias").hidden=true;form.hidden=false;el('resultado').hidden=true;el('encabezado').textContent="Reserva tu oráculo";
+ el("gracias").hidden=true;form.hidden=false;el('resultado').hidden=true;el('encabezado').textContent="Reserva tu libro con cartas";
 }
 const inApp=/Instagram|FBAN|FBAV|WhatsApp|; wv\)/i.test(navigator.userAgent);
 el("copiar-compra").onclick=async()=>{
@@ -141,7 +141,7 @@ form.addEventListener('submit',async e=>{
  if(active||savedOrder()){openOrder();return}
  const data=Object.fromEntries(new FormData(form));data.privacidad=fields.privacidad.checked;
  const {n,g,total:euros,valid}=selection();
- if(!valid){el("error").textContent="Revisa el número de barajas y de regalos.";return}
+ if(!valid){el("error").textContent="Revisa el número de ejemplares y de regalos.";return}
  const total=euros*100;data.unidades=n;data.regalos=g;
  Object.assign(data,{version:"2026-12-13-b",cartas:fields.cartas.checked,condiciones:fields.condiciones.checked,entrega:fields.entrega.checked?"2027-03-31":null,total:data.zona==="peninsula"?total:null});
  const signature=JSON.stringify(data);
@@ -149,7 +149,7 @@ form.addEventListener('submit',async e=>{
  last=signature;const label=submit.textContent;form.querySelectorAll("fieldset").forEach(f=>f.disabled=true);submit.disabled=true;submit.textContent="Un momento…";el('error').textContent="";
  try{
   const j=await post("/api/pedidos",{...data,clave,medicion:trackStep("datos")});
-  if(j.state==="presupuesto"){result("Ya tengo tu solicitud","Tu referencia es "+j.reference+". Te escribiré con el presupuesto de envío para "+n+(n===1?" baraja.":" barajas.")+" De momento no tienes que pagar nada. Gracias por querer llevarte las cartas a casa.");clave=crypto.randomUUID();form.reset();destination()}
+  if(j.state==="presupuesto"){result("Ya tengo tu solicitud","Tu referencia es "+j.reference+". Te escribiré con el presupuesto de envío para "+n+(n===1?" ejemplar.":" ejemplares.")+" De momento no tienes que pagar nada. Gracias por querer llevarte las cartas a casa.");clave=crypto.randomUUID();form.reset();destination()}
   else if(j.state==="pagado"){active={reference:j.reference};settled(j)}
   else if(j.amount===total&&data.zona==="peninsula"&&validRef(j.reference)&&stripeUrl(j.url)){
    active={reference:j.reference,clave,started:Date.now()};
