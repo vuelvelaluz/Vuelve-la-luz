@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una carta para ti · Vuelve la Luz</title>
+  <meta name="description" content="Apúntate para recibir por correo las cartas de Alejandra Salama.">
+  <link rel="canonical" href="https://vuelvelaluz.com/cartas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una carta para ti · Vuelve la Luz">
+  <meta property="og:description" content="Apúntate para recibir por correo las cartas de Alejandra Salama.">
+  <meta property="og:url" content="https://vuelvelaluz.com/cartas/">
+  <style>
+    @font-face{font-family:Fraunces;src:url('/fonts/fraunces-normal.woff2') format('woff2');font-display:swap}
+    @font-face{font-family:'Nunito Sans';src:url('/fonts/nunito-sans-normal.woff2') format('woff2');font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3ede2;color:#2f4547;font:17px/1.53 'Nunito Sans',system-ui,sans-serif}
+    main{max-width:39rem;margin:clamp(18px,7vh,65px) auto;padding:0 16px}
+    article{border:1px solid #dfcfbd;border-top:4px solid #4f6645;background:#fbf7f0;padding:clamp(21px,5vw,47px);border-radius:8px;box-shadow:0 14px 36px #2f454714}
+    .brand{display:block;width:145px;height:auto;margin-bottom:20px}
+    h1{font:500 clamp(36px,7vw,57px)/1.07 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+    p{margin:0 0 17px}
+    label{display:block;margin:14px 0 6px;font-weight:700}
+    .controls{display:flex;gap:8px}
+    input[type=email]{font:inherit;min-width:0;flex:1;background:#fffdf9;border:1px solid #746e62;border-radius:6px;color:#2f4547;padding:10px 12px}
+    button{min-height:44px;background:#2f4547;color:#fffaf0;border:1px solid #2f4547;border-radius:6px;padding:9px 16px;font:700 16px/1.3 'Nunito Sans',system-ui,sans-serif;cursor:pointer}
+    button:hover{background:#405650}
+    button:disabled{opacity:.7;cursor:progress}
+    :focus-visible{outline:2px solid #8b5142;outline-offset:3px}
+    .note,.privacy{font-size:.875rem;color:#526361;margin-top:12px;margin-bottom:0}
+    .privacy a{color:inherit;text-underline-offset:2px}
+    .newsletter-status{margin:12px 0 0;border-left:3px solid #4f6645;padding-left:9px}
+    .newsletter-status[data-state=error]{color:#813e30;border-color:#813e30}
+    @media(max-width:480px){.controls{flex-direction:column}.brand{margin-bottom:15px}button{width:100%}}
+  </style>
+  <script defer src="/js/main.js?v=cartas-20261221"></script>
+</head>
+<body>
+  <main>
+    <article aria-labelledby="cartas-titulo">
+      <img class="brand" src="/identidad/tinta/cabecera.svg" alt="Vuelve la Luz" width="820" height="400">
+      <h1 id="cartas-titulo">Una carta para ti</h1>
+      <p>Si te apetece que te escriba de vez en cuando, déjame tu correo.</p>
+      <form class="newsletter-form" method="POST" action="https://8bead3da.sibforms.com/serve/MUIFAHtXzu5J9DOND5W1m_s428f5tpBbJRgEv57Hu-zXkQh_n5nRxzkXFHTFy_CUyc4R-G3pcopGgQM831xMx38PVJlZSNMpmPq1zdumBmJyFMBDTCx9k4EZpyHoEAe0r_qXKYKbUF-6x9BkqT_P_dG1jikAXEALv2CKvu1wZptqgvqe31WmihQMD8yAYO4W9H5ltpNYCWFiE38y1w==">
+        <label for="correo">Tu correo electrónico</label>
+        <div class="controls">
+          <input id="correo" name="EMAIL" type="email" placeholder="tu@email.com" autocomplete="email" inputmode="email" aria-describedby="confirmacion" required>
+          <button type="submit">Quiero recibir la carta</button>
+        </div>
+        <input type="text" name="email_address_check" value="" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="hidden" name="locale" value="es">
+        <input type="hidden" name="html_type" value="simple">
+      </form>
+      <p id="confirmacion" class="note">Te llegará un correo para confirmar el alta. Puedes darte de baja cuando quieras.</p>
+      <p class="privacy"><a href="/privacidad.html">Política de privacidad</a></p>
+    </article>
+  </main>
+</body>
+</html>
