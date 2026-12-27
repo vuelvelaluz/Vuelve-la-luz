@@ -2,6 +2,11 @@
 'use strict'
 const api="https://vuelve-la-luz-beta.vercel.app/api/entre-dos-anos",v='2026-12-27.1',root='https://vuelvelaluz.com/entre-dos-anos/';
 const opciones={cuaderno:['Los 12 umbrales','3 €','App web con doce historias, ejercicios, diario, PDF rellenable de 53 páginas y despedida en audio.'],mapa:['El mapa de tu año 2027','22,22 €','Tirada digital anual y doce mensuales con Tarot de Marsella y oráculo. Incluye la app, el PDF y el audio de Los 12 umbrales.'],ampliar:['Completa tu mapa 2027','19,22 €','Al precio de 22,22 € le descontamos los 3 € de tu cuaderno. Incluye una lectura digital anual y doce mensuales.']};
+// Los navegadores integrados pueden impedir incluso leer la propiedad de almacenamiento.
+function almacen(tipo){try{return window[tipo]}catch{return null}}
+const memoria=new Map()
+const sessionStorage=almacen('sessionStorage')||{getItem:k=>memoria.get(k),setItem:(k,v)=>memoria.set(k,v),removeItem:k=>memoria.delete(k)}
+const localStorage=almacen('localStorage')
 const tienda=el('tienda'),diario=el('diario'),interior=el('interior'),venta=el('venta');
 let datos,lectura={},prueba=false,guardar=false,uid='',musica='',momento='',llave='',despliegue=null
 const ver=(id)=>/^cs_live_[a-zA-Z0-9_]{12,210}$/.test(id||'')
@@ -15,14 +20,19 @@ function entrada(box,s,t){const f=texto('','input','',box);f.type=t;f.required=t
 function vista(t,tag='Entre dos años',box=interior){
  const modal=box.closest('dialog');if(!modal.open)modal.showModal()
  detener();box.replaceChildren();texto(tag,'small','',box)
- let h=texto(t,'h2','',box);h.tabIndex=-1;h.focus({preventScroll:true});modal.scrollTop=0
+ let h=texto(t,'h2','',box);h.id=box===venta?'titVenta':'titDiario';h.tabIndex=-1;h.focus({preventScroll:true});modal.scrollTop=0
 }
 function detener(){interior.querySelector('audio')?.pause();if(musica){URL.revokeObjectURL(musica);musica=''}}
-diario.onclose=detener
+diario.onclose=()=>{detener();interior.querySelector('[data-preparando]')?.remove()}
 async function peticion(body){
  let res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})
  if(!res.ok)throw Error(res.status===403?'No hemos podido validar tu acceso. Comprueba la clave o escríbenos antes de pagar de nuevo.':res.status===409?'Stripe aún está confirmando el pago. Espera un momento y vuelve a comprobarlo, sin hacer otro pago.':'No se ha podido conectar con la tienda. Si ya pagaste, conserva la clave y vuelve a comprobarlo antes de repetir.')
- return ['audio','pdf'].includes(body.accion)?res.blob():res.json()
+ const mime={pdf:'application/pdf',audio:'audio/mpeg'}[body.accion]
+ if(!mime)return res.json()
+ if(!res.headers.get('content-type')?.startsWith(mime))throw Error('Archivo pendiente')
+ const blob=await res.blob()
+ if(!blob.size)throw Error('Archivo vacío')
+ return blob
 }
 const ayuda=(box=venta)=>link('Escribir a Alex','mailto:hola@vuelvelaluz.com?subject=Entre%20dos%20a%C3%B1os%20%C2%B7%20Ayuda',box)
 function copia(t,n,type='text/plain'){descarga(new Blob([t],{type:type+';charset=utf-8'}),n)}
@@ -32,7 +42,7 @@ function recibo(id,clave,ref){
 }
 function pagar(plan,desde=false,directo=false){
  const previo=get('compra',sessionStorage)||get('compra')
- if(!desde&&previo&&plan!=='ampliar')return abrir(previo)
+ if(!desde&&previo&&plan!=='ampliar')return abrir(previo,plan==='mapa')
  if(get('pendiente',sessionStorage))return abrir(get('pendiente',sessionStorage))
  let [titulo,precio,res]=opciones[plan]
  vista(titulo,'Pago único · '+precio,venta);texto(res,'p','',venta)
@@ -72,7 +82,7 @@ function acceso(){
  btn('Probar el primer umbral',()=>{tienda.close();demo()},'link',venta)
 }
 let peticionActual=0
-async function abrir(id){
+async function abrir(id,verMapa=false){
  const pedido=++peticionActual;
  vista('Un momento…','Comprobando tu compra',venta)
  try{
@@ -99,12 +109,12 @@ async function abrir(id){
   const espacio='diario.2027.'+(c.cuaderno||c.ref),otra=uid!==espacio
   datos=c;uid=espacio;prueba=false
   if(otra){guardar=!!get(uid);lectura={};if(guardar)try{lectura=JSON.parse(get(uid))}catch{}}
-  tienda.close();if(primera&&datos.mapa)mapa(0,false,true);else inicio(primera)
+  tienda.close();if(datos.mapa&&(primera||verMapa))mapa(0,false,primera);else inicio(primera)
  }catch(e){
   if(!tienda.open||pedido!==peticionActual)return
   vista('Vamos a recuperarlo','Mi cuaderno',venta)
   texto(e.message?.length>55&&!e.message.includes('fetch')?e.message:'No pudimos comprobar tu compra. Si has pagado, no repitas el pago.','p','fallo',venta)
-  btn('Comprobar de nuevo',()=>abrir(id),'cta',venta);btn('Usar otra clave',acceso,'link',venta);ayuda()
+  btn('Comprobar de nuevo',()=>abrir(id,verMapa),'cta',venta);btn('Usar otro enlace de compra',acceso,'link',venta);ayuda()
  }
 }
 function recordar(){
@@ -165,7 +175,6 @@ function inicio(bienvenida=false){
  prueba=false;vista('Los 12 umbrales','Entre dos años · Mi cuaderno')
  if(bienvenida===true)texto('Gracias por estar aquí. Tu compra está confirmada. Te llegará un correo con tu enlace para volver.','p','saludo')
  texto('Puedes dedicarle una mañana a cada puerta. Cuando llegue la noche, vuelve a la pregunta que te dejé. Si hoy necesitas quedarte en una, aquí te espero.')
- if(datos.mapa)btn('Mi mapa de 2027',()=>mapa(0))
  if(actual!==undefined&&!lectura.ultimo){
   const i=proximo(actual),recomendado=datos.libro.puertas[i]
   if(recomendado){
@@ -173,18 +182,24 @@ function inicio(bienvenida=false){
    const img=imagen(recomendado.n,'',b);img.alt=''
   }
  }
- if(Number.isInteger(Number(lectura.ultimo))&&Number(lectura.ultimo)>=1&&Number(lectura.ultimo)<=12)btn('Seguir en el umbral '+lectura.ultimo,()=>puerta(+lectura.ultimo-1),'link')
+ if(Number.isInteger(Number(lectura.ultimo))&&Number(lectura.ultimo)>=1&&Number(lectura.ultimo)<=12)btn('Seguir en el umbral '+lectura.ultimo,()=>puerta(+lectura.ultimo-1))
+ else if(actual===undefined)btn('Abrir el primer umbral',()=>puerta(0))
+ if(datos.mapa)btn('Mi mapa de 2027',()=>mapa(0))
+ const accesosRapidos=texto('','div','atajos')
+ btn('Escuchar la despedida',()=>archivo('audio'),'link',accesosRapidos)
+ btn('Descargar el PDF de 53 páginas',()=>archivo('pdf'),'link',accesosRapidos)
+ btn('Mi acceso y comprobante',()=>accesos(),'link',accesosRapidos)
+ if(!datos.mapa)btn('Completar mi mapa · 19,22 €',()=>{diario.close();pagar('ampliar',true)},'link')
  const menu=texto('','div','menu')
  datos.libro.puertas.forEach((p,i)=>{
   let b=btn('',()=>puerta(i),'op',menu);imagen(p.n,'',b);let x=texto('','b','',b);texto('Umbral '+(i+1),'span','',x);texto('','br','',x);x.append(p.titulo);if(lectura['n'+i])texto('Escrito','em','',b)
  })
  btn('Una carta para mí · 31 de enero',despedida)
- texto('','br');btn('Audio de Alex · Antes de que te vayas',()=>archivo('audio'),'link')
- texto('','br');btn('Descargar el PDF de 53 páginas',()=>archivo('pdf'),'link')
+
  texto('','br');btn('Mis notas y copia de seguridad',ajustes,'link')
- texto('','br');btn('Mi acceso y comprobante',()=>accesos(),'link')
+
  instalar()
- if(!datos.mapa){texto('Si quieres añadir las trece lecturas, descontamos los 3 € que ya has pagado.','p','discreto');btn('Completar mi mapa · 19,22 €',()=>{diario.close();pagar('ampliar',true)})}
+
 }
 function puerta(i){const p=datos.libro.puertas[i];if(!p)return inicio()
  vista(p.titulo,(prueba?'Muestra gratuita':'Mi cuaderno')+' · Umbral '+(i+1))
@@ -212,20 +227,36 @@ function despedida(){
  datos.libro.despedida.forEach(p=>texto(p));btn('Volver al índice',inicio,'link')
 }
 async function archivo(accion){
- const lugar=texto('Preparando…','p','priv');try{let blob=await peticion({accion,id:datos.id});if(!lugar.isConnected)return;lugar.remove()
- if(accion==='audio'){detener();musica=URL.createObjectURL(blob);let audio=texto('','audio');audio.src=musica;audio.controls=true;btn('Guardar el audio',()=>descarga(blob,'Antes-de-que-te-vayas.mp3'),'link');audio.scrollIntoView({block:'center'});audio.play().catch(()=>{})}
+ const destino=interior.querySelector('.atajos')||interior
+ if(destino.querySelector('[data-preparando]'))return
+ const lugar=texto('Preparando…','p','priv',destino);lugar.dataset.preparando=accion;lugar.setAttribute('role','status')
+ try{let blob=await peticion({accion,id:datos.id});if(!lugar.isConnected||!diario.open)return;lugar.remove()
+ if(accion==='audio'){
+  detener();el('escucharAlex')?.remove()
+  const audioBox=texto('','div','reproductor');audioBox.id='escucharAlex'
+  if(interior.querySelector('.atajos'))interior.querySelector('.atajos').after(audioBox)
+  texto('Antes de que te vayas · La carta completa','p','cab',audioBox)
+  musica=URL.createObjectURL(blob);let audio=texto('','audio','',audioBox);audio.src=musica;audio.controls=true;audio.setAttribute('aria-label','Despedida en la voz de Alex')
+  btn('Guardar el audio',()=>descarga(blob,'Antes-de-que-te-vayas.mp3'),'link',audioBox);audioBox.scrollIntoView({block:'center'});audio.play().catch(()=>{})
+ }
  else descarga(blob,'Los-12-umbrales.pdf')
- }catch{lugar.textContent='No se ha descargado. Comprueba la conexión e inténtalo de nuevo.';lugar.scrollIntoView()}
+ }catch{delete lugar.dataset.preparando;lugar.textContent='No se ha descargado. Comprueba la conexión e inténtalo de nuevo.';lugar.scrollIntoView()}
 }
 function mapa(i,ej=false,nuevo=false){
  let m=ej?muestra.mapa[0]:datos.mapa[i];vista(m.mes,ej?'Ejemplo · Tu tirada será distinta':'Mapa 2027 · '+(i+1)+' de 13')
  if(nuevo)texto('Tu compra está confirmada. Te llegará un correo con tu enlace para volver.','p','saludo')
  if(!ej)btn('Mi cuaderno',inicio,'link')
- imagen(m.n);texto(m.arcano,'h3');texto('Tarot de Marsella · Grimaud','p','priv');texto(m.lectura)
- texto(m.nombre,'h3');texto(m.frase,'p','cita');texto(m.pregunta)
- texto('Una propuesta','h3');texto(m.consejo);texto(m.cierre,'p','cita')
- if(ej){texto('Cada mapa se crea digitalmente una vez y conserva sus trece lecturas. El tarot se interpreta por escrito. Las ilustraciones pertenecen al oráculo.','p','priv');btn('Volver',()=>diario.close(),'link');return}
+ const tarot=texto('','div','parMapa')
+ texto('Tarot de Marsella · Grimaud','small','',tarot);texto(m.arcano,'h3','',tarot);texto(m.lectura,'p','',tarot)
+ const oraculo=texto('','div','parMapa oraculoMapa')
+ texto('Oráculo Vuelve la Luz','small','',oraculo);imagen(m.n,'mini',oraculo);texto(m.nombre,'h3','',oraculo)
+ texto(m.frase,'p','',oraculo);texto(m.pregunta,'p','',oraculo)
+ texto('Un gesto para probar','h3');texto(m.consejo);texto(m.cierre,'p','cita')
+ if(ej){texto('Cada mapa se crea digitalmente una vez y conserva sus trece lecturas. El tarot se interpreta por escrito. Las ilustraciones pertenecen al oráculo.','p','priv');if(!datos?.mapa)btn('Quiero el mapa y el cuaderno · 22,22 €',()=>{diario.close();pagar('mapa')})
+ btn('Volver',()=>diario.close(),'link');return}
  personal();escribirAqui('m'+i,'Al juntar las dos cartas, ¿qué ves?')
+ if(i<12)btn('Seguir con '+datos.mapa[i+1].mes.toLowerCase(),()=>mapa(i+1),'cta')
+ texto('Mis trece lecturas','h3')
  const menu=texto('','div','menu');datos.mapa.forEach((f,j)=>btn(f.mes+' · '+f.arcano,()=>mapa(j),'',menu))
  btn('Guardar todas las lecturas en texto',()=>copia('VUELVE LA LUZ · 2027\n\n'+datos.mapa.map(x=>[x.mes,x.arcano,x.lectura,x.nombre,x.frase,x.pregunta,x.consejo,x.cierre].join('\n')).join('\n\n'),'Mis-13-lecturas-2027.txt'))
  btn('Mi cuaderno',inicio,'link')

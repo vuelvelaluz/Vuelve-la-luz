@@ -27,13 +27,13 @@ function mostrar(n){
 }
 barajar()
 try{const n=sessionStorage.getItem('vll-2027');if(n!==null&&mazo[+n]){mostrar(+n);bolsa=[]}}catch{}
-el('otra').onclick=()=>{try{sessionStorage.removeItem('vll-2027')}catch{}barajar();fan.firstChild.focus()}
+el('otra').onclick=()=>{actual=undefined;try{sessionStorage.removeItem('vll-2027')}catch{}barajar();fan.firstChild.focus()}
 el('guardar').onclick=()=>{
  const a=document.createElement('a');a.download='Vuelve-la-Luz-'+mazo[actual][0]+'.webp';a.href=ruta(actual);a.click()
 }
 function ver(n){
  pag=Math.min(total,Math.max(1,n))
- el('hoja').src='paginas/'+archivo+'-'+String(pag)+'.jpg'+(archivo==='r'&&pag===6?'?ed=6':'')
+ el('hoja').src='paginas/'+archivo+'-'+String(pag)+'.jpg'+(archivo==='r'&&pag===6?'?ed=7':'')
  el('hoja').alt='Página '+pag+' de '+total
  el('pagina').textContent=pag+' / '+total;el('anterior').disabled=pag===1;el('siguiente').disabled=pag===total
 }
