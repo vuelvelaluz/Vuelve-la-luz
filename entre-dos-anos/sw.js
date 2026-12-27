@@ -1,4 +1,4 @@
-const nombre='vll-entre-2027-v4'
+const nombre='vll-entre-2027-v5'
 const url=new URL(self.registration.scope)
 const core=['./','index.html','app.webmanifest','cabecera.svg','flor.svg','icon-192.png','icon-512.png','mazo.js','cuaderno.js','muestra.js','ritual.js','ritual.css','ciclo.css','fonts/nunito-sans-normal.woff2','fonts/fraunces-normal.woff2','fonts/fraunces-italic.woff2','reverso-flor-de-la-vida-original.jpeg','cartas/01.webp','cartas/18.webp','cartas/29.webp','cartas/41.webp','cartas/42.webp']
 self.addEventListener('install',e=>e.waitUntil(caches.open(nombre).then(c=>c.addAll(core))))

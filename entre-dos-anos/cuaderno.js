@@ -51,7 +51,7 @@ function pagar(plan,desde=false,directo=false){
    if(!ver(r.id)||!r.url?.startsWith('https://checkout.stripe.com/'))throw Error()
    put('pendiente',r.id,sessionStorage);put('llave.'+r.id,clave,sessionStorage)
    if(!tienda.open||!b.isConnected){b.disabled=false;error.textContent='Tu pago está pendiente.';return}
-   if(directo)location.replace(r.url);else location.assign(r.url)
+   if(directo===true)location.replace(r.url);else location.assign(r.url)
   }catch(e){b.disabled=false;error.textContent=e.message.includes('tienda')?e.message:'No pudimos abrir Stripe. Vuelve a intentarlo o escríbenos.'}
  }
  ayuda(form)
@@ -166,6 +166,13 @@ function inicio(bienvenida=false){
  if(bienvenida===true)texto('Gracias por estar aquí. Tu compra está confirmada. Te llegará un correo con tu enlace para volver.','p','saludo')
  texto('Puedes dedicarle una mañana a cada puerta. Cuando llegue la noche, vuelve a la pregunta que te dejé. Si hoy necesitas quedarte en una, aquí te espero.')
  if(datos.mapa)btn('Mi mapa de 2027',()=>mapa(0))
+ if(actual!==undefined&&!lectura.ultimo){
+  const i=proximo(actual),recomendado=datos.libro.puertas[i]
+  if(recomendado){
+   const b=btn('Con «'+mazo[actual][0]+'» · Abrir el umbral '+(i+1)+' · '+recomendado.titulo,()=>puerta(i),'amanecer')
+   const img=imagen(recomendado.n,'',b);img.alt=''
+  }
+ }
  if(Number.isInteger(Number(lectura.ultimo))&&Number(lectura.ultimo)>=1&&Number(lectura.ultimo)<=12)btn('Seguir en el umbral '+lectura.ultimo,()=>puerta(+lectura.ultimo-1),'link')
  const menu=texto('','div','menu')
  datos.libro.puertas.forEach((p,i)=>{
@@ -187,7 +194,13 @@ function puerta(i){const p=datos.libro.puertas[i];if(!p)return inicio()
  personal();p.preguntas.forEach((q,j)=>escribirAqui('p'+i+'-'+j,q))
  texto('Un gesto para hoy','h3');texto(p.gesto);escribirAqui('g'+i,'Hoy voy a…')
  texto('Antes de dormir','h3');escribirAqui('n'+i,p.noche)
- if(prueba){btn('Ver las dos opciones',()=>{diario.close();location.hash='enero';el('enero').scrollIntoView()});return}
+ if(prueba){
+  btn('Guardar mis respuestas en un archivo',()=>guardarMuestra(p),'link')
+  texto('Si has escrito, guarda tu copia antes de salir o ir al pago.','p','priv')
+  siguientePuerta(interior,null,true)
+  btn('Volver a mi ritual',()=>diario.close(),'link')
+  return
+ }
  btn('Guardar una frase de este día para mi mapa de recuerdos',()=>{let x=lectura['p'+i+'-0']||lectura['n'+i]||'';if(!el('ed-r'+i)){escribirAqui('r'+i,'Quiero recordar…');el('ed-r'+i).value=lectura['r'+i]||x;lectura['r'+i]=el('ed-r'+i).value;persistir()}el('ed-r'+i).focus()},'link')
  let row=texto('','div','rama');btn('Índice',inicio,'link',row);btn(i===11?'Mi despedida':'Abrir el siguiente',()=>i===11?despedida():puerta(i+1),'cta',row)
 }
@@ -224,6 +237,76 @@ function instalar(){
  texto('La primera vez que abras la app, pega tu enlace o tu clave. Necesitas conexión para comprobar el pago. Si has escrito en el navegador, guarda una copia de tus notas para llevarlas a la app.','p','',d)
  if(despliegue)btn('Instalar',()=>despliegue.prompt(),'cta',d)
 }
+// Cada dibujo sugiere un capítulo del libro. Los textos del diario se quedan fuera del pago.
+const camino=[
+ 1,10,1,7,9,5,3,9,2,11,11,3,3,9,1,6,5,4,12,4,3,11,
+ 11,6,7,6,6,7,2,8,2,9,9,2,8,5,6,1,12,10,10,4,10,12
+]
+const invitaciones=[
+ [1,'Atreverme a empezar','Busca en el móvil una foto que hiciste sin saber muy bien para qué. ¿Qué viste tú ahí que hizo que te pararas?','En un prado de Asturias me pasó algo así. Había dejado mi libreta en casa. Menos mal que tenía el móvil…'],
+ [9,'La historia que llevo conmigo','Elige un objeto de casa que te recuerde a alguien. Si ahora me lo enseñaras, ¿qué sería lo primero que me contarías de esa persona?','Yo te enseñaría una baraja. Y para explicarte por qué, tendría que llevarte conmigo a Ibiza, a las cinco de la mañana, a cantar mantras.'],
+ [13,'El cansancio de demostrar','Cuando termines mañana eso que tanto te ha costado, antes de ponerte con lo siguiente, párate y di «¡Mira lo que he hecho!». ¿Qué tal te suena?','En este umbral te llevo a la cocina de un barco. ¡Si supieras lo que me cansé de demostrar lo que valía!'],
+ [20,'Hacer las paces con mi soledad','Mañana pon una canción que te vuelva loca. La que pondrías si supieras que nadie te está viendo. ¿Qué hace tu cuerpo en cuanto empieza?','En el cuarto umbral te cuento lo que significó para mí volver a bailar en casa. Bueno, y para mis gatos…'],
+ [36,'Soltar el orgullo','Piensa en el último plan al que dijiste que no. ¿Te apetecía ir o te apetecía que contaran contigo? A mí esta pregunta me da para un rato.','En este umbral nos sentamos a la mesa. Hay cenas que dan para mucho más de lo que parece.'],
+ [27,'Aprender a recibir','Haz una prueba mañana. Si alguien se ofrece a echarte una mano, espera un segundo antes de decir «No, si ya lo hago yo». ¿Qué te apetecería contestar?','A mí me pilló con dos gatos y un tren que salía en dos horas. En el sexto umbral te cuento qué pasó.'],
+ [4,'Habitar mi cuerpo','Cuando te duches mañana, quédate un ratito sintiendo el agua. Si pudieras preguntarle a tu cuerpo qué le apetece hoy, ¿qué te diría?','En el séptimo umbral nos vamos a bucear al mar Rojo. Hay cosas que entendí mucho mejor debajo del agua.'],
+ [30,'Mi relación con el dinero y el merecimiento','Píllate mañana diciendo «Si esto no me cuesta nada». Y ahora cuéntame, ¿cuánto tiempo te ha llevado aprender a hacerlo así de bien?','A mí me tocó hacerme esa pregunta cuando tuve que ponerle precio a mi oráculo.'],
+ [33,'Darle voz a lo que callo','Mañana, antes de preguntar «¿Y tú qué prefieres?», prueba a decir en voz alta «A mí me encantaría…». A ver qué sale.','De pequeña cantaba en el coro del colegio. Bueno, a veces solo movía los labios. Por ahí empieza este umbral.'],
+ [2,'Reconocer mi propia magia','Mañana, al acostarte, piensa en el instante del día que te habría encantado guardar en una foto. ¿Qué se vería en ella?','Y para hablarte de magia, fíjate tú, en este umbral me ha dado por contarte cómo hacíamos el pan de molde.'],
+ [22,'Lo que nace de mis cenizas','Mira la puerta que tienes más cerca. Si mañana se abriera al lugar de tus sueños, ¿qué sería lo primero que verías al entrar?','Yo veo un hotel. En el cuaderno te cuento cómo se me ocurrió soñar con él y dibujamos tu puerta.'],
+ [39,'Atreverme a ser quien soy','Mañana, al despertarte, imagina que vas a recibir en casa a alguien a quien adoras. ¿Qué detalle prepararías? ¿Y si hoy fuera para ti?','Al final de estos doce días te invito a desayunar en el hotel que sueño. Ya sé hasta cómo quiero que te sientas allí.']
+]
+function proximo(n){return camino[n]-1}
+function paraManana(n){
+ const i=proximo(n),[,nombre,gesto]=invitaciones[i]
+ return 'PARA MAÑANA · '+mazo[n][0]+'\n'+gesto+'\n\nLos 12 umbrales · '+(i+1)+' · '+nombre+'\nPrueba gratis el primer umbral en '+root+'#muestra'
+}
+function siguientePuerta(box,n,esMuestra=false){
+ const i=esMuestra?1:proximo(n),[num,nombre,gesto,pista]=invitaciones[i]
+ const s=texto('','div','manana',box);s.tabIndex=-1
+ if(esMuestra){
+  texto('Umbral 2 · '+nombre,'small','',s)
+  texto('¿Te imaginas quién me compró la primera baraja?','h3','',s)
+ }else{
+  texto('Un gesto para ti','small','',s)
+  texto('¿Y si mañana seguimos un ratito?','h3','',s)
+ }
+ if(!esMuestra)texto(gesto,'p','gesto',s)
+ const invitacion=texto('','div','invitacionLibro',s)
+ const dibujo=imagen(num,'',invitacion)
+ if(!esMuestra&&num===n+1){dibujo.src='paginas/c-1.jpg';dibujo.alt='Los 12 umbrales'}
+ const bloque=texto('','div','',invitacion)
+ if(!esMuestra)texto('Con «'+mazo[n][0]+'» yo abriría el umbral '+(i+1)+'…','p','hilo',bloque)
+ if(!esMuestra)texto(nombre,'h4','',bloque)
+ texto(esMuestra?'Para contártelo me tengo que ir a Ibiza, a las cinco de la mañana, a cantar mantras. ¡Fíjate tú qué tendrá que ver una cosa con la otra!':pista,'p','',bloque)
+ texto(esMuestra?'Nos quedan once historias y once cartas. El 31 de enero volvemos a leer lo que escribiste hoy. A ver qué ha pasado con aquello que te apetecía empezar.':'¿Me dejas acompañarte doce días? Cada mañana, una historia mía, una carta y un gesto para probar. Cada noche, una pregunta para tu diario.','p','',s)
+ const previo=get('compra',sessionStorage)||get('compra')
+ btn(previo?'Abrir mi cuaderno':'Quiero los 12 umbrales · 3 €',()=>{
+  if(previo)return entrar()
+  pagar('cuaderno',false,'continuar')
+ },'cta',s)
+ texto(previo?'Tu acceso ya está guardado en este dispositivo.':'Pago único · App, PDF de 53 páginas y despedida en audio. Acceso por email.','p','priv',s)
+ if(!previo&&!esMuestra)btn('Leer gratis el primer umbral',()=>{if(tienda.open)tienda.close();demo()},'link',s)
+ if(!previo)link('Condiciones de compra','condiciones.html',s)
+}
+document.addEventListener('ritual:fin',()=>{
+ const box=el('continuacion')
+ if(!box)return
+ box.replaceChildren()
+ siguientePuerta(box,actual??17)
+ box.dataset.recordatorio=paraManana(actual??17)
+})
+el('sugerencia')?.addEventListener('click',()=>{
+ if(actual===undefined)return
+ vista(mazo[actual][0],'Tu carta',venta)
+ siguientePuerta(venta,actual)
+})
+function guardarMuestra(p){
+ const pares=[...p.preguntas.map((q,j)=>[q,lectura['p0-'+j]]),['Hoy voy a…',lectura.g0],[p.noche,lectura.n0]]
+ const texto=pares.filter(([,a])=>a?.trim()).map(([q,a])=>q+'\n'+a).join('\n\n')
+ copia('LOS 12 UMBRALES · '+p.titulo+'\n\n'+texto+'\n\n'+p.gesto+'\n\nVuelve a la muestra gratuita · '+root+'#muestra','Mi-primer-umbral.txt')
+}
+
 function demo(){if(datos&&!prueba)return inicio();prueba=true;datos=muestra;lectura={};uid='muestra';guardar=false;puerta(0)}
 diario.addEventListener('close',()=>{if(prueba){prueba=false;datos=null;lectura={};uid=''}})
 el('prueba').onclick=demo;el('ejemplo').onclick=()=>mapa(0,true);

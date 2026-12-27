@@ -16,3 +16,32 @@ dialog{background:var(--paper);color:var(--ink)}dialog::backdrop{background:#0e2
 @media print{body:has(#diario[open])>header,body:has(#diario[open]) main>*:not(#diario),body:has(#diario[open]) footer,#diario button,#diario audio,#diario input{display:none!important}body:has(#diario[open]){overflow:visible}#diario[open]{position:static;overflow:visible;height:auto;max-height:none;display:block;width:auto;max-width:none;padding:0}#diario::backdrop{background:white}}
 
 #tienda .link,#diario>.link,#diario #interior>.link,#pasos .link:not(#atras){display:block;width:fit-content}#tienda form .cta{display:block;margin:12px 0}.hojas .rama .link{margin:0}.hojas .cita{overflow-wrap:anywhere}.hojas .link{min-height:44px}.hojas .mini{margin-top:11px}@media(max-width:375px){.noche .invitacion h1{font-size:41px}nav{font-size:12px;gap:12px}#pasos .mover .cta{max-width:71%}.hojas .cta{font-size:15px;white-space:normal}}
+.manana{clear:both;margin:28px 0 0;padding:24px clamp(15px,4vw,27px) 18px;background:linear-gradient(165deg,#e1ebdf,#f0eadc 89%);border-radius:68px 68px 16px 16px;text-align:center;overflow-wrap:anywhere;line-height:1.45;font-size:17px}
+.hojas .manana h3{margin:8px auto 15px;max-width:380px;color:var(--ink);font:italic 29px/1.12 F}
+.hojas .manana small{display:block;max-width:86%;margin:auto;letter-spacing:1.1px;font-size:11px}
+.hojas .manana .gesto{margin:14px auto 20px;max-width:30em}
+.invitacionLibro{margin:auto;padding:20px 0 12px;border-block:1px solid #94724859;display:flex;align-items:center;text-align:left;gap:clamp(16px,4vw,24px)}
+.invitacionLibro>img{width:24%;max-width:106px;flex-shrink:0;height:auto;border-radius:6px;transform:rotate(-5deg);box-shadow:0 6px 12px #203c402e}
+.hojas .invitacionLibro .hilo{font-size:14px;color:#794132;line-height:1.32}
+.invitacionLibro h4{font:normal 24px/1.1 F;margin:0;color:#833e2e;text-wrap:balance}
+.hojas .invitacionLibro p{font-size:16px;line-height:1.38;margin:0 0 9px}
+.invitacionLibro h4+p{padding-top:8px}
+.hojas .manana .cta{margin:3px auto 0;padding:15px 20px;line-height:1.32;max-width:100%;text-wrap:balance}
+.hojas .manana .priv{font-size:14px;max-width:385px;margin:9px auto 4px}
+#tienda .manana .link,#pasos .manana .link:not(#atras),#diario .manana .link{display:block;margin:0 auto;text-align:center;font-size:15px}
+#pasos .manana a.link,#tienda .manana a.link,#diario .manana a.link{font-size:13px;font-weight:400}
+#sugerencia{display:block;font-size:16px;line-height:1.38}
+#pasos .manana+button.link{margin:16px auto 0}
+#pasos .manana .cta,#diario .manana .cta,#tienda .manana .cta{background:#284442;color:#fff}
+#diario .amanecer{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f4e4cc;color:var(--ink);padding:14px 15px;border-radius:13px;margin:15px auto;font:700 16px/1.33 N}
+.amanecer img{width:48px;transform:rotate(-4deg);border-radius:4px;order:-1}
+@media(max-width:480px){.manana{font-size:16px;margin-inline:-7px}.hojas .manana h3{font-size:26px}.invitacionLibro h4{font-size:21px}.hojas .invitacionLibro p{font-size:15px}.hojas .manana .cta{padding-inline:13px;font-size:15px}}
+@media(max-width:350px){.invitacionLibro{display:block}.invitacionLibro>img{float:left;margin:5px 15px 10px 0}.manana{margin-inline:-10px}.hojas .manana h3{font-size:23px}}
+
+.hojas .manana{display:block;scroll-margin-block-start:18px}
+.hojas .manana:focus{outline:none}
+#pasos .hojas .salto{font:italic 20px/1.26 F;text-decoration-thickness:1px;text-underline-offset:4px;padding-block:9px}
+#pasos .hojas .salto+.link{margin-block:0;padding:5px 0}
+#pasos .hojas .salto+.link+.priv{margin:0 0 7px}
+#continuacion .manana{margin-top:20px}
+.hojas .manana a.link{line-height:1.3}

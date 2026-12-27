@@ -107,6 +107,7 @@ function sonido(src,name){
 }
 const titulos=['Un altar en casa','Recuerda','El agua se lo lleva','Una carta en la puerta','Vamos a soñar','Baila la vida','Cierra el círculo','Esto me lo llevo'];
 function dibujar(){
+ if(el('continuacion'))el('continuacion').hidden=paso!==7
  contenedor.querySelector('audio')?.pause();contenedor.replaceChildren();el('barra').value=Math.min(7,paso+1)
  el('etapa').textContent=paso<7?(paso+1)+' de 7   ·   '+['2 min','3 min','3 min','1 min','1 min','2 min','3 min'][paso]:'Entre dos años · 2026 / 2027'
  el('titPaso').textContent=titulos[paso];el('atras').textContent=paso?'Atrás':'Cerrar'
@@ -159,9 +160,12 @@ function dibujar(){
  }else{
   foto((actual??17)+1);for(const [k,val] of resumen()){linea('p',k,'cab');linea('p',val,'anota')}
   v('Gracias por cruzar conmigo. Y ahora… ¡a bailar la vida!');p('Con todo mi amor, Alex.')
-  const fin=linea('button','Ver y guardar mi carta','link');fin.onclick=()=>{panel.close();el('historia').click()}
-  linea('p','La imagen para Stories lleva la carta y su mensaje. Tus respuestas quedan fuera.','priv')
-  const borrar=linea('button','Borrar mis respuestas','link');borrar.onclick=()=>{if(confirm('¿Borrar lo que has escrito?')){respuestas.fill('');paso=0;dibujar()}}
+  const pista=linea('button','¿Qué me propone mi carta para mañana? ↓','link salto')
+  pista.onclick=()=>{const destino=el('continuacion')?.querySelector('.manana');if(destino){destino.focus({preventScroll:true});destino.scrollIntoView({block:'start'})}}
+  const fin=linea('button','Ver y guardar mi carta','link');fin.onclick=()=>{el('historia').click()}
+  linea('p','Solo se comparte la carta. Tus respuestas son privadas.','priv')
+  document.dispatchEvent(new Event('ritual:fin'))
+  const borrar=linea('button','Borrar mis respuestas','link');el('continuacion')?.append(borrar);borrar.onclick=()=>{if(confirm('¿Borrar lo que has escrito?')){respuestas.fill('');paso=0;dibujar()}}
  }
  panel.scrollTop=0;el('titPaso').focus({preventScroll:true})
 }
@@ -170,7 +174,9 @@ el('atras').onclick=()=>{if(!paso)return panel.close();paso--;dibujar()}
 el('avanza').onclick=()=>{
  if(paso===3&&actual===undefined)mostrar(17)
  if(paso<7){paso++;dibujar();return}
- let t='ENTRE DOS AÑOS   ·   2026 / 2027\n\n'+resumen().map(([k,v])=>k+'\n'+v).join('\n\n')+'\n\nVuelve la Luz · Alejandra Salama\n'
+ let t='ENTRE DOS AÑOS   ·   2026 / 2027\n\n'+resumen().map(([k,v])=>k+'\n'+v).join('\n\n')+'\n\n'+(el('continuacion')?.dataset.recordatorio||'')+'\n\nVuelve la Luz · Alejandra Salama\n'
  descarga(new Blob([t],{type:'text/plain;charset=utf-8'}),'Mi-ritual-2027.txt')
+ el('avanza').textContent='Guardar otra copia'
+ el('continuacion')?.scrollIntoView({block:'nearest'})
 }
 panel.onclose=()=>{contenedor.querySelector('audio')?.pause();if(paso)document.querySelectorAll('[data-inicio]').forEach(b=>b.textContent=paso===7?'Ver mi resumen':'Seguir con mi ritual')}
