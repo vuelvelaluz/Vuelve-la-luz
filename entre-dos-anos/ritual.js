@@ -33,7 +33,7 @@ el('guardar').onclick=()=>{
 }
 function ver(n){
  pag=Math.min(total,Math.max(1,n))
- el('hoja').src='paginas/'+archivo+'-'+String(pag)+'.jpg'
+ el('hoja').src='paginas/'+archivo+'-'+String(pag)+'.jpg'+(archivo==='r'&&pag===6?'?ed=6':'')
  el('hoja').alt='Página '+pag+' de '+total
  el('pagina').textContent=pag+' / '+total;el('anterior').disabled=pag===1;el('siguiente').disabled=pag===total
 }
