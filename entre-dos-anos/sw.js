@@ -1,6 +1,6 @@
-const nombre='vll-entre-2027-v7'
+const nombre='vll-entre-2027-v8'
 const url=new URL(self.registration.scope)
-const core=['./','index.html','app.webmanifest','cabecera.svg','flor.svg','icon-192.png','icon-512.png','mazo.js','cuaderno.js?ed=7','muestra.js','ritual.js?ed=7','ritual.css','ciclo.css?ed=7','fonts/nunito-sans-normal.woff2','fonts/fraunces-normal.woff2','fonts/fraunces-italic.woff2','reverso-flor-de-la-vida-original.jpeg','cartas/01.webp','cartas/18.webp','cartas/29.webp','cartas/41.webp','cartas/42.webp']
+const core=['./','index.html','app.webmanifest','cabecera.svg','flor.svg','icon-192.png','icon-512.png','mazo.js','cuaderno.js?ed=7','muestra.js','ritual.js?ed=7','ritual.css?ed=7','ciclo.css?ed=7','fonts/nunito-sans-normal.woff2','fonts/fraunces-normal.woff2','fonts/fraunces-italic.woff2','reverso-flor-de-la-vida-original.jpeg','cartas/01.webp','cartas/18.webp','cartas/29.webp','cartas/41.webp','cartas/42.webp']
 self.addEventListener('install',e=>e.waitUntil(caches.open(nombre).then(c=>c.addAll(core.map(file=>new Request(new URL(file,url),{cache:"reload"})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('vll-entre-')&&n!==nombre).map(n=>caches.delete(n))))))
 self.addEventListener('fetch',e=>{
