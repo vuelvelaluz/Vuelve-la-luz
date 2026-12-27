@@ -1,0 +1,11 @@
+const nombre='vll-entre-2027-v4'
+const url=new URL(self.registration.scope)
+const core=['./','index.html','app.webmanifest','cabecera.svg','flor.svg','icon-192.png','icon-512.png','mazo.js','cuaderno.js','muestra.js','ritual.js','ritual.css','ciclo.css','fonts/nunito-sans-normal.woff2','fonts/fraunces-normal.woff2','fonts/fraunces-italic.woff2','reverso-flor-de-la-vida-original.jpeg','cartas/01.webp','cartas/18.webp','cartas/29.webp','cartas/41.webp','cartas/42.webp']
+self.addEventListener('install',e=>e.waitUntil(caches.open(nombre).then(c=>c.addAll(core))))
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('vll-entre-')&&n!==nombre).map(n=>caches.delete(n))))))
+self.addEventListener('fetch',e=>{
+ let u=new URL(e.request.url)
+ if(e.request.method!=='GET'||u.origin!==url.origin||!u.pathname.startsWith(url.pathname)||u.search||u.hash||e.request.headers.has('range'))return
+ if(!core.map(s=>new URL(s,url).pathname).includes(u.pathname))return
+ e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))
+})

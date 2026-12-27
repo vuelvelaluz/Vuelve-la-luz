@@ -1,0 +1,44 @@
+@font-face{font-family:F;src:url(fonts/fraunces-normal.woff2)}@font-face{font-family:F;src:url(fonts/fraunces-italic.woff2);font-style:italic}@font-face{font-family:N;src:url(fonts/nunito-sans-normal.woff2)}
+*{box-sizing:border-box}body{--ink:#2f4547;--red:#924b37;--paper:#fbf7f0;margin:0;color:var(--ink);background:var(--paper);font:18px/1.57 N,sans-serif}
+header,section,footer{padding-inline:max(6vw,(100vw - 1140px)/2)}header,nav,.fila,.controles{display:flex;align-items:center;justify-content:space-between}header{padding-block:16px;border-bottom:1px solid #924b3726}nav{gap:32px;font-size:16px}nav a{text-decoration:none}a,button{color:inherit;text-underline-offset:4px}button{font:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #bd722b;outline-offset:4px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding-block:94px}
+.hero{min-height:640px;background:radial-gradient(ellipse at 76% 57%,#f8eaca99,transparent 46%)}small{font:bold 12px N;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+h1,h2{font:normal clamp(40px,4.2vw,60px)/1.07 F,Georgia;letter-spacing:-.04em;margin:19px 0}h1{font-size:clamp(78px,7.7vw,114px);line-height:.96}h1 i{display:block}i{color:var(--red)}.hero>div:first-child p{font-size:21px;max-width:440px}
+.cta{display:inline-block;background:var(--ink);color:white;border-radius:32px;text-decoration:none;padding:15px 26px;font:bold 16px N;margin-top:12px}.cta:hover{background:#924b37}.oraculo{text-align:center}.oraculo h2{font-size:33px;margin:12px 0}.oraculo p{margin:8px 0;font-size:17px}
+.baraja{position:relative;height:min(27vw,350px);margin-bottom:20px;isolation:isolate}
+.carta{--a:calc(var(--i)*12deg);position:absolute;left:34%;width:32%;aspect-ratio:5/7;bottom:2%;transform-origin:50% 138%;transform:rotate(var(--a)) translateY(0);transition:transform .35s;background:#fbf7f0 url(reverso-flor-de-la-vida-original.jpeg) center/cover;border:4px solid #fff9eb;border-radius:10px;box-shadow:0 6px 16px #2e281f3b}
+.carta:hover,.carta:focus-visible{transform:rotate(var(--a)) translateY(-14%);z-index:2}
+#obra{width:min(190px,52vw);border-radius:9px;box-shadow:0 10px 24px #46301d28;margin-bottom:12px;animation:mostrar .65s ease-out}#pregunta{font:italic 21px/1.35 F;color:var(--red)}@keyframes mostrar{from{transform:perspective(500px) rotateY(85deg);opacity:0}}
+#regalo{background:#e5ebdb}.portada{text-align:center}.portada img{width:100%;display:block;box-shadow:0 16px 32px #32291426}.portada button{width:min(79%,352px);transform:rotate(-4deg)}#enero .portada button{transform:rotate(4deg)}.link{text-decoration:underline;color:var(--red);font-weight:bold;font-size:16px;margin:6px 0}
+form{margin-top:20px;font-size:16px}.fila{gap:8px;margin:8px 0 15px}.fila input{width:100%;min-width:0;padding:14px;border:1px solid #748277;background:var(--paper);border-radius:9px;font:inherit}.fila button{flex:none;margin:0}.consent{display:flex;gap:7px;align-items:start;font-size:14px}aside{font-size:14px;margin-top:14px}footer{background:var(--ink);color:var(--paper);padding-block:32px;text-align:center;font-size:14px}
+dialog{background:var(--paper);color:inherit;border:0;max-width:94vw;padding:0}dialog::backdrop{background:#172a2be6}#hoja{display:block;width:min(93vw,57vh);max-height:81vh;object-fit:contain}.controles{padding:0 16px}.controles button,.cerrar{font-size:28px;width:46px;height:46px}.cerrar{position:absolute;right:2px;top:2px;background:var(--paper);border-radius:50%}.controles button:disabled{opacity:.25}#pago{padding:38px;width:460px}#pago h2{font-size:36px}
+@media(max-width:800px){header img{width:130px}nav{gap:12px;font-size:14px}section{grid-template-columns:1fr;gap:30px;padding:56px 7vw}.hero{padding-top:32px;text-align:center}.hero>div:first-child p{font-size:17px;margin:12px auto}.hero h1{font-size:clamp(40px,11vw,70px)}h1 i{display:inline}.baraja{width:min(80vw,400px);height:min(53vw,268px);margin:0 auto 18px}.oraculo h2{font-size:27px}.hero .cta{margin-top:5px}.portada{order:-1}.portada button{width:54%}#regalo,#enero{font-size:17px}.fila{flex-direction:column;align-items:stretch}small{font-size:10px}#lectura{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#obra{aspect-ratio:5/7;object-fit:contain}#titulo:focus{outline:none}.baraja{margin-bottom:clamp(34px,4vw,60px)}
+#visor .cerrar{position:static;float:right;line-height:1;height:32px;font-size:24px}#hoja{clear:both;width:min(93vw,54vh)}
+@media(max-width:800px){.baraja{height:min(47vw,240px);margin-bottom:40px}}
+@media(max-width:355px){header img{width:109px}nav{gap:9px;font-size:13px}}
+#historia{margin:12px auto 8px}#story{width:min(92vw,730px);border-radius:16px;padding:38px 28px 22px}
+.storyWrap{display:grid;grid-template-columns:46% 1fr;gap:26px;align-items:center;font-size:16px;line-height:1.4}
+#story h2{font-size:clamp(25px,3vw,34px);margin:0}
+#vertical{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;max-height:76vh}
+#story .cta{margin:0 auto 8px}#story .link{display:block}
+#story [hidden]{display:none}#aviso{color:var(--red)}
+@media(max-width:620px){#story{padding:18px 22px;text-align:center;max-height:94dvh}.storyWrap{display:block;font-size:14px}#vertical{height:42vh;height:42dvh;margin:0 auto 12px;width:auto;max-width:100%}#story p{margin:9px auto}#story .link{margin:4px auto}}
+
+.hero{padding-block:58px 75px}.hero>div:first-child p{font-size:19px;max-width:31em}.hero>div:first-child .lead{font:italic 27px/1.26 F;color:var(--red);max-width:460px;margin:22px 0 16px}
+.hero>div:first-child .detalle,.detalle,.acciones{font-size:16px}.detalle a,.acciones a{font-weight:bold;color:var(--red)}
+.acciones{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.nota{padding-block:64px;background:#f7ecdd;font-size:18px}.nota>div:first-child{text-align:center}.gracias{width:min(72%,320px);transform:rotate(-6deg);box-shadow:0 12px 30px #44331129;border-radius:12px}.sign{font:italic 26px F;color:var(--red)}
+.cartas{text-align:center;padding:58px 7vw}.cartas h2{font-size:clamp(28px,4vw,42px)}.cartas p{max-width:32em;margin:12px auto}.cartas .link{font-size:19px}.cartas .detalle{font-size:14px}
+#pasos{width:min(94vw,680px);border-radius:16px;max-height:92dvh;overscroll-behavior:contain}
+.hojas{padding:42px min(6vw,50px) 25px}.hojas .cerrar{right:7px;top:7px}.hojas h2{outline:0;font:normal clamp(30px,5vw,43px)/1.07 F;letter-spacing:-.03em}.hojas p{margin:13px 0}
+progress{display:block;width:100%;margin:12px 0 24px;height:7px;accent-color:var(--red)}
+#detallePaso{font-size:18px;line-height:1.46}.mini{float:right;width:112px;margin:6px 6px 14px 18px;transform:rotate(4deg);border-radius:6px;box-shadow:0 7px 18px #3a281727}
+.hojas label,.cita{display:block;clear:both;margin:18px 0 10px;color:var(--red);font:italic 23px/1.26 F}
+.hojas textarea{display:block;min-height:84px;font:17px/1.4 N;width:100%;color:var(--ink);border:1px solid #87978b;border-radius:9px;padding:12px;resize:vertical;background-color:#fffdf9}
+.hojas textarea:focus{outline:2px solid #924b37}.mover{display:flex;align-items:baseline;gap:14px;justify-content:space-between;margin:9px 0;clear:both}
+.priv{font-size:14px;color:#4d6260;line-height:1.4}.hojas .anota{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}.hojas .cab{margin:18px 0 0;font-weight:bold;color:#924b37}.hojas .opcion{background:#e5ebdb;padding:14px 20px;border-radius:12px;margin:16px 0}.opcion .link{text-align:left}
+.hojas .mano{display:flex;gap:6px;max-width:412px;margin:18px auto 23px}.mano button{min-width:0;flex:1;aspect-ratio:5/7;border-radius:4px;background:#fff url(reverso-flor-de-la-vida-original.jpeg) center/cover;box-shadow:0 3px 8px #3a28172f;transform:rotate(var(--g))}.mano button:hover,.mano button:focus-visible{outline:2px solid #924b37;transform:translateY(-4px)}
+body:has(dialog[open]){overflow:hidden}.baraja{max-width:500px;margin-inline:auto}a,button{touch-action:manipulation}
+@media(max-width:800px){.hero{padding-block:32px 38px;gap:38px}.hero>div:first-child p{font-size:17px}.hero>div:first-child .lead{font-size:22px;margin:15px auto}.hero h1{font-size:clamp(40px,11vw,70px)}header img{width:117px}.nota{padding-block:42px}.gracias{width:144px}.nota h2{margin-block:12px}.acciones{gap:15px}header{padding-inline:5%}nav{gap:11px;font-size:13px}#detallePaso{font-size:17px}.hojas .mini{width:85px}.hojas label,.cita{font-size:21px}.hojas .cta{font-size:15px;padding:13px 18px}.hojas{padding-top:36px}.hojas small{letter-spacing:1px}.cartas{padding-block:40px}}
