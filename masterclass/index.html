@@ -852,7 +852,7 @@ if (vistaMaqueta && typeof vistaMaqueta.showModal === "function") {
 }
 
 </script>
-<script data-archivo="preventa.js" data-version="149be06a9733">
+<script data-archivo="preventa.js" data-version="7c4c15dc84d0">
 const el=id=>document.getElementById(id);
 const form=el('reserva'),fields=form.elements,box=el('pedido'),submit=el('comprar');
 let clave=crypto.randomUUID(),last="";
@@ -949,10 +949,10 @@ function confirmed(j){
  result(j.units===1?"Tu libro con cartas ya está reservado":"Tus "+j.units+" ejemplares ya están reservados","He recibido los "+j.amount/100+" €. Gracias por ayudarme a imprimir la primera tirada."+gift+" Tu referencia es "+j.reference+". Recibirás mi carta por correo. Entrega entre febrero y marzo de 2027.");
  el("gracias").hidden=!!j.gifts;
 }
-async function post(path,data){
- const r=await fetch("https://masterclass-vuelve-la-luz.asalamamonsalve.chatgpt.site"+path,{credentials:"omit",redirect:"error",method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+async function post(operation,data){
+ const r=await fetch("https://masterclass-vuelve-la-luz.asalamamonsalve.chatgpt.site/api/"+operation,{credentials:"omit",redirect:"error",method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
  const j=await r.json();
- if(!r.ok){if(path==='/api/pedidos'&&r.status===409)clave=crypto.randomUUID();throw new Error((j.error||"Revisa los datos.")+(j.reference?" Referencia "+j.reference:""))}
+ if(!r.ok){if(operation==='pedidos'&&r.status===409)clave=crypto.randomUUID();throw new Error((j.error||"Revisa los datos.")+(j.reference?" Referencia "+j.reference:""))}
  return j;
 }
 function result(title,body){
@@ -1003,7 +1003,7 @@ form.addEventListener('submit',async e=>{
  if(last&&signature!==last)clave=crypto.randomUUID();
  last=signature;const label=submit.textContent;form.querySelectorAll("fieldset").forEach(f=>f.disabled=true);submit.disabled=true;submit.textContent="Un momento…";el('error').textContent="";
  try{
-  const j=await post("/api/pedidos",{...data,clave,medicion:trackStep("datos")});
+  const j=await post("pedidos",{...data,clave,medicion:trackStep("datos")});
   if(j.state==="presupuesto"){result("Ya tengo tu solicitud","Tu referencia es "+j.reference+". Te escribiré con el presupuesto de envío para "+n+(n===1?" ejemplar.":" ejemplares.")+" De momento no tienes que pagar nada. Gracias por querer llevarte las cartas a casa.");clave=crypto.randomUUID();form.reset();destination()}
   else if(j.state==="pagado"){active={reference:j.reference};settled(j)}
   else if(j.amount===total&&data.zona==="peninsula"&&validRef(j.reference)&&stripeUrl(j.url)){
@@ -1063,7 +1063,7 @@ async function checkOrder(resume=false){
  el("comprobar").disabled=true;
  el("aviso-estado").textContent="Consultando el pago…";
  try{
-  const j=session?await post("/api/estado",{reference,session}):await post("/api/retomar",{reference,clave});
+  const j=session?await post("estado",{reference,session}):await post("retomar",{reference,clave});
   if(j.reference!==reference)throw Error();
   if(["pagado","caducado","desistido","reembolsado"].includes(j.state)){settled(j);return}
   if(j.state!=="pendiente")throw Error();
@@ -1193,7 +1193,7 @@ function initStats(query,returning){
  }
  function record(paso){
   if(!visit||!allowed())return;
-  post("/api/visita",{...visit,paso}).catch(()=>{});
+  post("visita",{...visit,paso}).catch(()=>{});
  }
  function start(){
   if(!allowed())return;
