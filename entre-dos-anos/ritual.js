@@ -1,3 +1,42 @@
+// El enlace compartido solo contiene el número público de la carta. No se reutiliza la URL de acceso del comprador.
+function enlaceCarta(n) {
+  return 'https://vuelvelaluz.com/entre-dos-anos/#carta=' + String(n + 1).padStart(2, '0')
+}
+function mostrarEntrada(revelada) {
+  el('regalo').classList.toggle('conCarta', revelada)
+  el('puentes').hidden = !revelada
+  el('cartas').hidden = !revelada
+  el('elige').hidden = revelada
+  el('lectura').hidden = !revelada
+  const altar = document.querySelector('#altar [data-inicio]')
+  if (altar) altar.textContent = revelada ? 'Empezar la ceremonia' : 'Elegir mi carta para empezar'
+}
+function irArriba(obj) {
+  if (!document.querySelector('dialog[open]')) {
+    el('regalo').scrollTop=0
+    window.scrollTo({top:0,left:0,behavior:'instant'})
+    obj.focus({preventScroll:true})
+  }
+}
+function retirarFragmentoCarta() {
+  if (/^#carta=/.test(location.hash)) {
+    try {history.replaceState(null, '', location.pathname + location.search)} catch {}
+  }
+}
+function recibirCarta() {
+  const match=/^#carta=(0[1-9]|[1-3][0-9]|4[0-4])$/.exec(location.hash)
+  if (!match) return false
+  mostrar(Number(match[1])-1)
+  bolsa=[]
+  retirarFragmentoCarta()
+  irArriba(el('titulo'))
+  return true
+}
+function irACartas(){
+  el('tituloCorreo').focus({preventScroll:true})
+  el('cartas').scrollIntoView({block:'center'})
+}
+
 const el=id=>document.getElementById(id),fan=document.querySelector('.baraja')
 let bolsa=[],mano=[],actual,archivo,pag,total
 function barajar(){
@@ -10,24 +49,36 @@ function barajar(){
  fan.replaceChildren()
  mano.forEach((valor,i)=>{
  const b=document.createElement('button');b.className='carta';b.style.setProperty('--i',i-2);b.setAttribute('aria-label','Sacar carta '+(i+1)+' de 5')
- b.onclick=()=>{bolsa.push(...mano.filter(n=>n!==valor));mostrar(valor);el('titulo').focus({preventScroll:true});el('lectura').scrollIntoView({block:'center'})}
+ b.onclick=()=>{bolsa.push(...mano.filter(n=>n!==valor));mostrar(valor);irArriba(el('titulo'))}
  fan.append(b)
  })
- el('elige').hidden=false;el('lectura').hidden=true
+ mostrarEntrada(false)
 }
 const ruta=n=>'cartas/'+String(n+1).padStart(2,'0')+'.webp'
 function mostrar(n){
  actual=n
  const [titulo,frase,pregunta]=mazo[n]
- el('obra').src=ruta(n);el('obra').alt=titulo+' · Oráculo Vuelve la Luz'
- el('numero').textContent='Carta '+(n+1)+' / 44 · Entre dos años'
+ const pieza = new Image(830,1162)
+ pieza.id='obra'
+ pieza.alt=titulo+' · Oráculo Vuelve la Luz'
+ pieza.fetchPriority='high'
+ pieza.className='pendiente'
+ pieza.onload=()=>{pieza.className=''}
+ pieza.onerror=()=>{pieza.onerror=null;pieza.alt='Reverso del oráculo · '+titulo;pieza.src='reverso-flor-de-la-vida-original.jpeg'}
+ el('obra').replaceWith(pieza)
+ pieza.src=ruta(n)
+ el('numero').textContent='Entre dos años · Carta '+String(n+1).padStart(2,'0')+' de 44'
  el('titulo').textContent=titulo;el('mensaje').textContent=frase;el('pregunta').textContent=pregunta
- el('elige').hidden=true;el('lectura').hidden=false
+ mostrarEntrada(true)
  try{sessionStorage.setItem('vll-2027',n)}catch{}
 }
 barajar()
 try{const n=sessionStorage.getItem('vll-2027');if(n!==null&&mazo[+n]){mostrar(+n);bolsa=[]}}catch{}
-el('otra').onclick=()=>{actual=undefined;try{sessionStorage.removeItem('vll-2027')}catch{}barajar();fan.firstChild.focus()}
+el('otra').onclick=()=>{
+ if (paso>0 && !confirm('Vas a elegir otra carta y volver al principio del ritual. Se conservan tus respuestas. ¿Barajamos?')) return
+ paso=0
+ el('lectura').querySelector('[data-inicio]').textContent='Hacer el ritual gratis · 15 min'
+ actual=undefined;try{sessionStorage.removeItem('vll-2027')}catch{}retirarFragmentoCarta();barajar();irArriba(fan.firstChild)}
 el('guardar').onclick=()=>{
  const a=document.createElement('a');a.download='Vuelve-la-Luz-'+mazo[actual][0]+'.webp';a.href=ruta(actual);a.click()
 }
@@ -107,14 +158,14 @@ function sonido(src,name){
 }
 const titulos=['Un altar en casa','Recuerda','El agua se lo lleva','Una carta en la puerta','Vamos a soñar','Baila la vida','Cierra el círculo','Esto me lo llevo'];
 function dibujar(){
- if(el('continuacion'))el('continuacion').hidden=paso!==7
+ el('finCarta').hidden=paso!==7;el('continuacion').hidden=paso!==7
  contenedor.querySelector('audio')?.pause();contenedor.replaceChildren();el('barra').value=Math.min(7,paso+1)
  el('etapa').textContent=paso<7?(paso+1)+' de 7   ·   '+['2 min','3 min','3 min','1 min','1 min','2 min','3 min'][paso]:'Entre dos años · 2026 / 2027'
  el('titPaso').textContent=titulos[paso];el('atras').textContent=paso?'Atrás':'Cerrar'
- el('avanza').textContent=['Abrir el círculo','Ir al agua','Elegir mi carta','Abrir la puerta','Cruzar el umbral','Cerrar el círculo','Leer lo que me llevo','Guardar mi resumen'][paso]
+ el('avanza').textContent=['Abrir el círculo','Ir al agua','Volver a mi carta','Abrir la puerta','Cruzar el umbral','Cerrar el círculo','Leer lo que me llevo','Guardar mi resumen'][paso]
  let p=t=>linea('p',t),v=t=>linea('p',t,'cita')
  if(paso===0){
-  foto(1);p('Elige una puerta de casa. A este lado deja un cuenco con agua, un boli y dos papelitos. Al otro, pon una luz y un objeto que te encante. Puede ser una concha de aquel viaje o tu taza favorita.')
+  foto((actual??0)+1);p('Elige una puerta de casa. A este lado deja un cuenco con agua, un boli y dos papelitos. Al otro, pon una luz y un objeto que te encante. Puede ser una concha de aquel viaje o tu taza favorita.')
   p('Si lo prefieres, hazlo en la mesa. Una mano representa el año que se va. La otra, el que empieza.')
   p('Enciende la luz. Dibuja con el dedo un círculo en el agua. Mientras vuelve a quedarse quieta, di tu nombre en voz alta.')
   v('«Estoy aquí. Este ratito es mío. Abro el círculo».')
@@ -137,7 +188,7 @@ function dibujar(){
    mano.forEach((valor,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Elegir la carta '+(i+1)+' de 5');b.style.setProperty('--g',(i-2)*2+'deg');b.onclick=()=>{bolsa.push(...mano.filter(n=>n!==valor));mostrar(valor);dibujar()};opciones.append(b)})
    p('Si prefieres quedarte con La Luna, la carta del PDF, sigue adelante con ella.')
   }
-  let n=actual??17;const img=linea('img','','centro');img.src=ruta(n);img.alt=mazo[n][0];linea('h3',mazo[n][0]);p(mazo[n][1]);v(mazo[n][2])
+  if(actual!==undefined)p('Vuelve a mirar tu carta. ¿Qué detalle ves ahora que antes se te había escapado?');let n=actual??17;const img=linea('img','','centro');img.src=ruta(n);img.alt=mazo[n][0];linea('h3',mazo[n][0]);p(mazo[n][1]);v(mazo[n][2])
  }else if(paso===4){
   foto((actual??17)+1);p('Pide algo que te haga ilusión de verdad. Incluso eso que te da un poco de corte decir en voz alta.')
   p('Cierra los ojos si te apetece. Es un martes cualquiera de 2027 y ya hay un poquito de eso en tu vida. ¿Dónde estás? ¿A qué huele? ¿Cómo te mueves? ¿Qué haces distinto nada más levantarte?')
@@ -169,7 +220,7 @@ function dibujar(){
  }
  panel.scrollTop=0;el('titPaso').focus({preventScroll:true})
 }
-document.querySelectorAll('[data-inicio]').forEach(btn=>btn.onclick=()=>{panel.showModal();dibujar()})
+document.querySelectorAll('[data-inicio]').forEach(btn=>btn.onclick=()=>{if(actual===undefined){irArriba(fan.firstChild);return}panel.showModal();dibujar()})
 el('atras').onclick=()=>{if(!paso)return panel.close();paso--;dibujar()}
 el('avanza').onclick=()=>{
  if(paso===3&&actual===undefined)mostrar(17)
@@ -180,3 +231,142 @@ el('avanza').onclick=()=>{
  el('continuacion')?.scrollIntoView({block:'nearest'})
 }
 panel.onclose=()=>{contenedor.querySelector('audio')?.pause();if(paso)document.querySelectorAll('[data-inicio]').forEach(b=>b.textContent=paso===7?'Ver mi resumen':'Seguir con mi ritual')}
+
+el('finCorreo').onclick=()=>{
+  panel.close()
+  requestAnimationFrame(irACartas)
+}
+el('aplazar').onclick=()=>{
+  if(actual==null)return
+  const carta=mazo[actual], url=enlaceCarta(actual)
+  el('copiado').hidden=true
+  el('enlacePublico').hidden=true
+  el('enlacePublico').value=url
+  el('queGuardas').textContent='Guarda este enlace para volver a «'+carta[0]+'» y hacer el ritual cuando te apetezca.'
+  const tema='Mi ritual de fin de año · '+carta[0]
+  const cuerpo=['Entre dos años · Vuelve la Luz',carta[0],carta[1],carta[2],'Mi carta y el ritual de 15 minutos',url,'El ritual en PDF','https://vuelvelaluz.com/entre-dos-anos/Entre-dos-anos.pdf?ed=9'].join('\r\n\r\n')
+  el('mailRitual').href='mailto:?subject='+encodeURIComponent(tema)+'&body='+encodeURIComponent(cuerpo)
+  el('recuerdo').showModal()
+  el('recuerdo').scrollTop=0
+}
+el('copiarRitual').onclick=async()=>{
+  const input=el('enlacePublico'),estado=el('copiado')
+  try{
+    await navigator.clipboard.writeText(input.value)
+    estado.textContent='Enlace copiado. Pégalo en tus notas o en un mensaje para ti.'
+    input.hidden=true
+  }catch{
+    input.hidden=false
+    input.focus()
+    input.select()
+    estado.textContent='Mantén pulsado el enlace para copiarlo.'
+  }
+  estado.hidden=false
+}
+window.addEventListener('hashchange',recibirCarta)
+if (!recibirCarta() && actual!==undefined) mostrarEntrada(true)
+
+// Brevo: enhance only newsletter forms; the native HTML submission remains a fallback.
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.body.hasAttribute('data-ensayo')) return;
+  if (!window.fetch || !window.FormData || !window.AbortController) return;
+
+  document.querySelectorAll('.newsletter-form').forEach(function (form, index) {
+    var email = form.querySelector('input[name="EMAIL"]');
+    var button = form.querySelector('button[type="submit"]');
+    if (!email || !button) return;
+    var busy = false;
+    var originalLabel = button.textContent;
+    var status = document.createElement('p');
+    status.id = 'newsletter-status-' + index;
+    status.className = 'newsletter-texto newsletter-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('aria-atomic', 'true');
+    status.hidden = true;
+    form.appendChild(status);
+    email.setAttribute('aria-describedby', ((email.getAttribute('aria-describedby') || '') + ' ' + status.id).trim());
+
+    function message(text, error) {
+      status.textContent = text;
+      status.hidden = false;
+      status.setAttribute('data-state', error ? 'error' : 'success');
+    }
+
+    email.addEventListener('input', function () {
+      email.setCustomValidity('');
+      email.removeAttribute('aria-invalid');
+      status.hidden = true;
+    });
+    email.addEventListener('invalid', function () {
+      email.setAttribute('aria-invalid', 'true');
+      message('Escribe una dirección de correo válida, por ejemplo nombre@dominio.com.', true);
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (busy) return;
+      email.value = email.value.trim();
+      if (!form.reportValidity()) return;
+      var payload = new FormData(form);
+      // This flag is only for Brevo's non-JavaScript HTML response.
+      payload.delete('html_type');
+      var endpoint = new URL(form.action);
+      endpoint.searchParams.set('isAjax', '1');
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 20000);
+      busy = true;
+      button.disabled = true;
+      button.textContent = 'Enviando…';
+      form.setAttribute('aria-busy', 'true');
+      message('Estamos enviando tu solicitud…', false);
+      try {
+        var response = await fetch(endpoint.href, {
+          method: 'POST', body: payload, credentials: 'omit', signal: controller.signal
+        });
+        var data = await response.json();
+        if (response.ok && data && data.success === true) {
+          // Double opt-in: acceptance is not proof of a confirmed subscription.
+          message('¡Gracias! Revisa tu correo y pulsa el enlace para confirmar. Si no lo ves, mira en spam. Si ya recibías mis cartas, no hace falta que hagas nada más.', false);
+          form.reset();
+          email.removeAttribute('aria-invalid');
+        } else {
+          var fieldError = data && data.errors && data.errors.EMAIL;
+          if (typeof fieldError === 'string') {
+            email.setAttribute('aria-invalid', 'true');
+            email.setCustomValidity(fieldError);
+          }
+          var detail = fieldError || (data && data.message);
+          message(typeof detail === 'string' && detail.trim() ? detail.slice(0,500) : 'No se ha podido aceptar la solicitud. Revisa el correo e inténtalo de nuevo más tarde.', true);
+        }
+      } catch (error) {
+        // A network failure may happen after Brevo accepts the email: never claim success.
+        message('No hemos podido comprobar el resultado del envío. Revisa si te ha llegado el correo de confirmación antes de volver a intentarlo.', true);
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+        button.disabled = false;
+        button.textContent = originalLabel;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  });
+});
+
+// El servidor recibe únicamente el nombre del paso. Sin identificadores,
+// enlaces de compra, respuestas, cookies ni número de carta.
+function contarPaso(paso){
+ if(document.body.hasAttribute('data-ensayo')||!['https://vuelvelaluz.com','https://www.vuelvelaluz.com'].includes(location.origin))return
+ if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
+ try{
+  fetch('https://vuelve-la-luz-beta.vercel.app/api/entre-dos-anos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'paso',paso}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ }catch{}
+}
+const accionesVistas=new Set()
+function contarUnaVez(paso){if(!accionesVistas.has(paso)){accionesVistas.add(paso);contarPaso(paso)}}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.baraja button'))contarUnaVez('carta')
+ if(e.target.closest('a[href^="https://www.instagram.com/vuelvelaluz/"]'))contarUnaVez('instagram')
+ if(e.target.closest('[data-inicio]')&&panel.open)contarUnaVez('ritual')
+})
+document.addEventListener('ritual:fin',()=>contarUnaVez('fin'))

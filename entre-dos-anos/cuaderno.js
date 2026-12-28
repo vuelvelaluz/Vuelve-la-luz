@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const api="https://vuelve-la-luz-beta.vercel.app/api/entre-dos-anos",v='2026-12-27.1',root='https://vuelvelaluz.com/entre-dos-anos/';
-const opciones={cuaderno:['Los 12 umbrales','3 €','App web con doce historias, ejercicios, diario, PDF rellenable de 53 páginas y despedida en audio.'],mapa:['El mapa de tu año 2027','22,22 €','Tirada digital anual y doce mensuales con Tarot de Marsella y oráculo. Incluye la app, el PDF y el audio de Los 12 umbrales.'],ampliar:['Completa tu mapa 2027','19,22 €','Al precio de 22,22 € le descontamos los 3 € de tu cuaderno. Incluye una lectura digital anual y doce mensuales.']};
+const opciones={cuaderno:['Tu tirada de 2027 · Los 12 umbrales','3 €','Tres cartas del oráculo, tu palabra para el año y un primer gesto. Lectura digital automática. Incluye el cuaderno en la app, el PDF de 53 páginas y el audio.'],mapa:['El mapa de tu año 2027','22,22 €','Tirada digital anual y doce mensuales con Tarot de Marsella y oráculo. Incluye la app, el PDF y el audio de Los 12 umbrales.'],ampliar:['Completa tu mapa 2027','19,22 €','Al precio de 22,22 € le descontamos los 3 € de tu cuaderno. Incluye una lectura digital anual y doce mensuales.']};
 // Los navegadores integrados pueden impedir incluso leer la propiedad de almacenamiento.
 function almacen(tipo){try{return window[tipo]}catch{return null}}
 const memoria=new Map()
@@ -56,11 +56,13 @@ function pagar(plan,desde=false,directo=false){
  form.onsubmit=async ev=>{
   ev.preventDefault();if(b.disabled)return;b.disabled=true;error.textContent='Abriendo Stripe…'
   try{
+   if(plan==='cuaderno')contarPaso('oferta')
    const r=await peticion({accion:'pagar',plan,anterior:plan==='ampliar'?datos?.id:undefined,condiciones:v,clave})
    if(r.reabrir)return abrir(r.reabrir)
    if(!ver(r.id)||!r.url?.startsWith('https://checkout.stripe.com/'))throw Error()
    put('pendiente',r.id,sessionStorage);put('llave.'+r.id,clave,sessionStorage)
    if(!tienda.open||!b.isConnected){b.disabled=false;error.textContent='Tu pago está pendiente.';return}
+   if(plan==='cuaderno')contarPaso('stripe')
    if(directo===true)location.replace(r.url);else location.assign(r.url)
   }catch(e){b.disabled=false;error.textContent=e.message.includes('tienda')?e.message:'No pudimos abrir Stripe. Vuelve a intentarlo o escríbenos.'}
  }
@@ -73,7 +75,7 @@ function entrar(){
  acceso()
 }
 function acceso(){
- vista('Abre tu cuaderno','Tu acceso personal',venta)
+ vista('Abre tu compra','Tu acceso personal',venta)
  texto('En tu correo de compra, pulsa el botón de acceso o pega aquí tu enlace privado. También puedes copiarlo desde «Mi acceso» en otro dispositivo.','p','',venta)
  let f=texto('','form','',venta);let inp=entrada(f,'Clave o enlace privado','text');inp.autocomplete='off'
  texto('Abrir mi compra','button','cta',f).type='submit'
@@ -109,7 +111,10 @@ async function abrir(id,verMapa=false){
   const espacio='diario.2027.'+(c.cuaderno||c.ref),otra=uid!==espacio
   datos=c;uid=espacio;prueba=false
   if(otra){guardar=!!get(uid);lectura={};if(guardar)try{lectura=JSON.parse(get(uid))}catch{}}
-  tienda.close();if(datos.mapa&&(primera||verMapa))mapa(0,false,primera);else inicio(primera)
+  tienda.close()
+  if(datos.mapa&&(primera||verMapa))mapa(0,false,primera)
+  else if(datos.plan==='cuaderno'&&datos.tirada)miTirada(primera)
+  else inicio(primera)
  }catch(e){
   if(!tienda.open||pedido!==peticionActual)return
   vista('Vamos a recuperarlo','Mi cuaderno',venta)
@@ -129,7 +134,7 @@ function accesos(nuevo=false){
  let b=btn('Copiar enlace privado',async()=>{try{await navigator.clipboard.writeText(root+'#abrir='+datos.id);b.textContent='Enlace copiado'}catch{texto(root+'#abrir='+datos.id,'p','llave')}},'link')
  btn('Guardar mi acceso y comprobante',()=>copia(opciones[datos.plan].join('\n')+'\n'+new Date(datos.date*1000).toLocaleDateString('es-ES')+'\nPago único confirmado. Impuestos incluidos. Desistimiento en 14 días desde la compra. Alejandra Salama Monsalve · Paseo del General Martínez Campos 15, 28010 Madrid. hola@vuelvelaluz.com\n'+recibo(datos.id,llave,datos.ref),'Mi-acceso-privado.txt'))
  recordar();link('Condiciones y desistimiento','condiciones.html')
- texto('','br');btn('Entrar en mi cuaderno',inicio)
+ texto('','br');if(datos.tirada)btn('Volver a mi tirada',()=>miTirada());btn('Entrar en mi cuaderno',inicio)
  instalar();if(!nuevo){texto('','br');btn('Cerrar mi acceso en este dispositivo',()=>{if(!confirm('¿Tienes tu enlace guardado? Las notas seguirán en este dispositivo.'))return;for(let s of [localStorage,sessionStorage]){if(get('compra',s)===datos.id)put('compra','',s);put('llave.'+datos.id,'',s)}diario.close();datos=null;uid='';llave='';lectura={};interior.replaceChildren()},'link')}
 }
 function persistir(){if(guardar&&!prueba&&!put(uid,JSON.stringify(lectura))){guardar=false;alert('El navegador no ha guardado tus notas. Haz una copia antes de salir.')}}
@@ -171,6 +176,39 @@ function ajustes(){
  }catch{texto('La copia no se pudo abrir. Elige el archivo .json de tu diario.','p','fallo')}}
  texto('','br');btn('Borrar todas mis notas',()=>{if(confirm('¿Borrar definitivamente el diario de este dispositivo?')){lectura={};guardar=false;put(uid,'');inicio()}},'link');texto('','br');btn('Volver a mi cuaderno',inicio)
 }
+function miTirada(bienvenida=false){
+ if(!datos?.tirada?.cartas?.length)return inicio()
+ const t=datos.tirada
+ prueba=false
+ vista('Tu tirada de 2027','Vuelve la Luz · Tres cartas')
+ if(bienvenida)texto(document.body.hasAttribute('data-ensayo')?'Vista privada · Una lectura de ejemplo. No se ha cobrado ni enviado nada.':'Gracias por hacerme un huequito en tu año. Guarda el enlace que te llegará por email para volver a estas tres cartas.','p','saludo')
+ const trio=texto('','div','trioLectura')
+ for(const [i,c] of t.cartas.entries()){
+  let b=btn('',()=>{const p=interior.querySelector('[data-num="'+i+'"]');p.focus({preventScroll:true});p.scrollIntoView({block:'start'})},'miraCarta',trio)
+  imagen(c.n,'',b);texto(['Suelto','Abro','Empiezo'][i],'span','',b)
+ }
+ texto('Tu palabra · '+t.palabra,'h3','palabraAnual')
+ texto(t.frase,'p','cita')
+ for(const [i,c] of t.cartas.entries()){
+  const parte=texto('','div','parteTirada')
+  parte.tabIndex=-1;parte.dataset.num=i
+  texto((i+1)+' · '+c.titulo,'small','',parte)
+  imagen(c.n,'mini',parte)
+  const carta=mazo[c.n-1]
+  texto(carta[0],'h3','',parte)
+  texto(c.lectura,'p','',parte)
+ }
+ btn('Guardar mi lectura',()=>copia(['VUELVE LA LUZ · TU TIRADA DE 2027',t.palabra,t.frase,...t.cartas.map(c=>[c.titulo,mazo[c.n-1][0],c.lectura].join('\n'))].join('\n\n'),'Mi-tirada-2027.txt'))
+ btn('Abrir mi cuaderno de regalo',()=>inicio(),'link')
+ btn('Mi acceso y comprobante',()=>accesos(),'link')
+ if(datos.mapa)btn('Mi mapa de 2027',()=>mapa(0))
+ else{
+  const caja=texto('','div','saludo')
+  texto('¿Y si sacas cartas para cada mes?','h3','',caja)
+  texto('En el mapa se encuentran el Tarot de Marsella de Grimaud y el oráculo. Una lectura anual y doce mensuales. Ya has pagado 3 € de los 22,22 €.','p','',caja)
+  btn('Completar mi mapa · 19,22 €',()=>{diario.close();pagar('ampliar',true)},'cta',caja)
+ }
+}
 function inicio(bienvenida=false){
  prueba=false;vista('Los 12 umbrales','Entre dos años · Mi cuaderno')
  if(bienvenida===true)texto('Gracias por estar aquí. Tu compra está confirmada. Te llegará un correo con tu enlace para volver.','p','saludo')
@@ -184,6 +222,7 @@ function inicio(bienvenida=false){
  }
  if(Number.isInteger(Number(lectura.ultimo))&&Number(lectura.ultimo)>=1&&Number(lectura.ultimo)<=12)btn('Seguir en el umbral '+lectura.ultimo,()=>puerta(+lectura.ultimo-1))
  else if(actual===undefined)btn('Abrir el primer umbral',()=>puerta(0))
+ if(datos.tirada)btn('Ver mi tirada de 2027',()=>miTirada())
  if(datos.mapa)btn('Mi mapa de 2027',()=>mapa(0))
  const accesosRapidos=texto('','div','atajos')
  btn('Escuchar la despedida',()=>archivo('audio'),'link',accesosRapidos)
@@ -245,7 +284,7 @@ async function archivo(accion){
 function mapa(i,ej=false,nuevo=false){
  let m=ej?muestra.mapa[0]:datos.mapa[i];vista(m.mes,ej?'Ejemplo · Tu tirada será distinta':'Mapa 2027 · '+(i+1)+' de 13')
  if(nuevo)texto('Tu compra está confirmada. Te llegará un correo con tu enlace para volver.','p','saludo')
- if(!ej)btn('Mi cuaderno',inicio,'link')
+ if(!ej){btn('Mi cuaderno',inicio,'link');if(datos.tirada)btn('Mi tirada de tres cartas',()=>miTirada(),'link')}
  const tarot=texto('','div','parMapa')
  texto('Tarot de Marsella · Grimaud','small','',tarot);texto(m.arcano,'h3','',tarot);texto(m.lectura,'p','',tarot)
  const oraculo=texto('','div','parMapa oraculoMapa')
@@ -312,11 +351,12 @@ function siguientePuerta(box,n,esMuestra=false){
  texto(esMuestra?'Para contártelo me tengo que ir a Ibiza, a las cinco de la mañana, a cantar mantras. ¡Fíjate tú qué tendrá que ver una cosa con la otra!':pista,'p','',bloque)
  texto(esMuestra?'Nos quedan once historias y once cartas. El 31 de enero volvemos a leer lo que escribiste hoy. A ver qué ha pasado con aquello que te apetecía empezar.':'¿Me dejas acompañarte doce días? Cada mañana, una historia mía, una carta y un gesto para probar. Cada noche, una pregunta para tu diario.','p','',s)
  const previo=get('compra',sessionStorage)||get('compra')
- btn(previo?'Abrir mi cuaderno':'Quiero los 12 umbrales · 3 €',()=>{
+ texto('Tu tirada de 2027 incluye tres cartas para ver qué soltar, a qué hacerle sitio y por dónde empezar. Te llevas también el cuaderno.','p','',s)
+ btn(previo?'Abrir mi compra':'Comprar mi tirada · 3 €',()=>{
   if(previo)return entrar()
   pagar('cuaderno',false,'continuar')
  },'cta',s)
- texto(previo?'Tu acceso ya está guardado en este dispositivo.':'Pago único · App, PDF de 53 páginas y despedida en audio. Acceso por email.','p','priv',s)
+ texto(previo?'Tu acceso ya está guardado en este dispositivo.':'Pago único · Tirada digital automática y acceso por email. Incluye app, PDF y audio.','p','priv',s)
  if(!previo&&!esMuestra)btn('Leer gratis el primer umbral',()=>{if(tienda.open)tienda.close();demo()},'link',s)
  if(!previo)link('Condiciones de compra','condiciones.html',s)
 }
@@ -342,6 +382,10 @@ function demo(){if(datos&&!prueba)return inicio();prueba=true;datos=muestra;lect
 diario.addEventListener('close',()=>{if(prueba){prueba=false;datos=null;lectura={};uid=''}})
 el('prueba').onclick=demo;el('ejemplo').onclick=()=>mapa(0,true);
 document.querySelectorAll('.acceso').forEach(b=>b.onclick=entrar)
+document.querySelectorAll('[data-tirada]').forEach(b=>b.onclick=()=>{
+ if(tienda.open)return
+ pagar('cuaderno',false,'continuar')
+})
 document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>pagar(b.dataset.plan))
 function volver(){
  const h=location.hash;
